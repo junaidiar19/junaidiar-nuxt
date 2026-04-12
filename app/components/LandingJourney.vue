@@ -13,10 +13,7 @@ const { lang } = useLang()
         <!-- Left: Visual Story -->
         <div class="lg:col-span-5 order-2 lg:order-1">
           <div class="relative">
-            <!-- Path line -->
-            <div class="absolute left-1/2 top-10 bottom-10 w-px border-l-2 border-dashed border-gray-200 hidden md:block"></div>
-
-            <div class="space-y-12">
+            <div class="space-y-0">
               <!-- Origin Card -->
               <div class="relative group">
                 <div class="flex items-center space-x-6">
@@ -28,13 +25,22 @@ const { lang } = useLang()
                     <h4 class="text-2xl font-black text-[#1a202c]">Banjarmasin, ID</h4>
                   </div>
                 </div>
+                <!-- Garis bawah: Origin → badge -->
+                <div class="flex justify-center mt-2 mb-0">
+                  <div class="w-px h-16 border-l-2 border-dashed border-gray-300"></div>
+                </div>
               </div>
 
               <!-- Growth Indicator -->
-              <div class="py-8 pl-10 md:pl-0 flex justify-center">
-                <div class="px-6 py-2 bg-gray-100 rounded-full text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">
+              <div class="flex justify-center">
+                <div class="px-6 py-2 bg-gray-100 rounded-full text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] z-10 relative">
                   {{ lang === 'id' ? 'BERTUMBUH & BERGERAK' : 'EVOLVING & MOVING' }}
                 </div>
+              </div>
+
+              <!-- Garis atas: badge → Current Base -->
+              <div class="flex justify-center mt-0 mb-2">
+                <div class="w-px h-16 border-l-2 border-dashed border-gray-300"></div>
               </div>
 
               <!-- Current Base Card -->
