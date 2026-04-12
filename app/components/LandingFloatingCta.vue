@@ -1,0 +1,64 @@
+<script setup lang="ts">
+defineProps<{
+  contact: {
+    whatsapp_url: string
+  }
+}>()
+
+const { lang } = useLang()
+const show = ref(false)
+const visible = ref(true)
+let lastScroll = 0
+
+onMounted(() => {
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY
+    show.value = currentScroll > 500
+
+    if (currentScroll > lastScroll && currentScroll > 200) {
+      visible.value = false
+    } else {
+      visible.value = true
+    }
+    lastScroll = currentScroll
+  })
+})
+</script>
+
+<template>
+  <Transition
+    enter-active-class="transition ease-out duration-300"
+    enter-from-class="opacity-0 translate-y-10 scale-90"
+    enter-to-class="opacity-100 translate-y-0 scale-100"
+    leave-active-class="transition ease-in duration-200"
+    leave-from-class="opacity-100 translate-y-0 scale-100"
+    leave-to-class="opacity-0 translate-y-10 scale-90"
+  >
+    <div
+      v-if="show"
+      class="fixed bottom-8 right-6 z-[100] lg:hidden"
+      :class="{ 'translate-y-0 opacity-100': visible, 'translate-y-20 opacity-0': !visible }"
+      style="transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"
+    >
+      <a
+        :href="contact.whatsapp_url"
+        target="_blank"
+        class="flex items-center space-x-3 bg-[#FF2D20] text-white p-2 pr-6 rounded-full shadow-2xl shadow-red-500/40 group active:scale-95 transition-transform relative"
+      >
+        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#FF2D20] shadow-inner">
+          <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[10px] font-black uppercase tracking-widest leading-none opacity-80">{{ lang === 'id' ? 'TANYA SAYA' : 'ASK ME ANYTHING' }}</span>
+          <span class="text-sm font-black tracking-tight">{{ lang === 'id' ? 'Chat Sekarang' : 'Chat Now' }}</span>
+        </div>
+
+        <!-- Pulsing decorator -->
+        <span class="absolute -top-1 -right-1 flex h-4 w-4">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-white"></span>
+        </span>
+      </a>
+    </div>
+  </Transition>
+</template>
