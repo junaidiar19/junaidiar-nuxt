@@ -57,8 +57,8 @@ const scrollRight = () => galleryRef.value?.scrollBy({ left: 350, behavior: 'smo
             </div>
 
             <!-- Permanent Badge for Mobile -->
-            <div class="absolute bottom-4 left-4 right-4 md:hidden">
-              <div class="bg-black/40 backdrop-blur-md px-3 py-2 rounded-xl text-[10px] text-white font-medium line-clamp-1">
+            <div class="absolute bottom-0 left-0 right-0 md:hidden">
+              <div class="bg-gradient-to-t from-black/70 via-black/40 to-transparent px-4 pt-6 pb-4 rounded-b-3xl text-[11px] text-white font-semibold leading-snug line-clamp-2">
                 {{ lang === 'id' ? activity.title.id : activity.title.en }}
               </div>
             </div>

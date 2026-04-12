@@ -43,7 +43,8 @@ onMounted(() => {
       <a
         :href="contact.whatsapp_url"
         target="_blank"
-        class="flex items-center space-x-3 bg-[#FF2D20] text-white p-2 pr-6 rounded-full shadow-2xl shadow-red-500/40 group active:scale-95 transition-transform relative"
+        class="flex items-center space-x-3 bg-[#FF2D20] text-white p-2 pr-6 rounded-full group active:scale-95 transition-transform relative"
+        style="box-shadow: 0 8px 30px rgba(255, 45, 32, 0.45);"
       >
         <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#FF2D20] shadow-inner">
           <i class="fa-brands fa-whatsapp text-2xl"></i>

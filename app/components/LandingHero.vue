@@ -38,7 +38,7 @@ onMounted(() => {
           <span>{{ lang === 'id' ? 'Tersedia untuk Proyek Baru' : 'Available for New Projects' }}</span>
         </div>
 
-        <h1 class="text-6xl lg:text-7xl font-extrabold text-[#1a202c] leading-[1.1] mb-8 tracking-tight h-[200px] md:h-[320px]">
+        <h1 class="text-5xl lg:text-7xl font-extrabold text-[#1a202c] leading-[1.1] mb-8 tracking-tight h-[200px] md:h-[320px]">
           <div class="relative overflow-hidden h-full">
             <TransitionGroup
               enter-active-class="transition ease-out duration-500"

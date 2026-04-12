@@ -31,7 +31,7 @@ const { lang } = useLang()
             {{ lang === 'id' ? 'Saya selalu terbuka untuk mendiskusikan tantangan bisnis Anda dan bagaimana teknologi dapat menyelesaikannya secara elegan dan terukur.' : "I'm always open to discussing your business challenges and how technology can solve them elegantly and scalably." }}
           </p>
 
-          <div class="flex flex-col sm:flex-row items-center gap-6">
+          <div class="flex flex-col sm:flex-row items-center gap-6 mb-16 sm:mb-4">
             <a :href="`mailto:${contact.email}`" class="w-full sm:w-auto px-10 py-5 bg-[#FF2D20] text-white rounded-2xl font-bold hover:bg-[#e02a1d] transition-all shadow-lg shadow-red-900/20 flex items-center justify-center space-x-3">
               <i class="fa-solid fa-envelope text-xl"></i>
               <span>{{ lang === 'id' ? 'Email Saya' : 'Email Me' }}</span>
