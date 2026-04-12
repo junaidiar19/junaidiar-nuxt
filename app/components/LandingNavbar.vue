@@ -42,8 +42,8 @@ onMounted(() => {
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <!-- Logo -->
       <a href="/" class="flex items-center space-x-2 group relative z-[100]">
-        <div class="w-10 h-10 bg-[#FF2D20] rounded-xl flex items-center justify-center text-white shadow-lg shadow-red-200 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
-          <i class="devicon-laravel-original text-2xl"></i>
+        <div class="w-10 h-10 bg-red-500 rounded-xl p-1.5 shadow-lg shadow-gray-200 border border-gray-100 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
+          <img src="/favicon.png" alt="Junaidi" class="w-full h-full rounded object-contain">
         </div>
         <span class="text-xl font-black text-[#1a202c] tracking-tight">Junaidi<span class="text-[#FF2D20]">.</span></span>
       </a>

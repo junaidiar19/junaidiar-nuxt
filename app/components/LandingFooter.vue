@@ -22,8 +22,8 @@ const year = new Date().getFullYear()
         <!-- Brand -->
         <div>
           <a href="/" class="flex items-center space-x-3 mb-6 group">
-            <div class="w-10 h-10 bg-[#FF2D20] rounded-xl flex items-center justify-center text-white shadow-lg shadow-red-900/40 group-hover:rotate-12 transition-transform">
-              <i class="devicon-laravel-original text-xl"></i>
+            <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-red-900/40 group-hover:rotate-12 transition-transform">
+              <img src="/favicon.png" alt="Junaidi" class="w-full h-full object-cover">
             </div>
             <span class="text-2xl font-black text-white tracking-tight">Junaidi<span class="text-[#FF2D20]">.</span></span>
           </a>
