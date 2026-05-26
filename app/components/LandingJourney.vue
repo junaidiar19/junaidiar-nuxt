@@ -69,21 +69,21 @@ const { lang } = useLang()
               {{ lang === 'id' ? 'TENTANG SAYA' : 'ABOUT ME' }}
             </span>
             <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] mb-10 tracking-tight leading-tight">
-              {{ lang === 'id' ? 'Dari Baris Kode ke Solusi Bisnis.' : 'From Lines of Code to Business Solutions.' }}
+              {{ lang === 'id' ? 'Dari Programmer ke Technical Leader.' : 'From Programmer to Technical Leader.' }}
             </h2>
 
             <div class="space-y-8 text-lg lg:text-xl text-gray-600 leading-relaxed font-medium">
-              <p v-if="lang === 'id'">Perjalanan saya dimulai dari kegemaran membangun sesuatu melalui pemrograman. Seiring waktu, pandangan saya berevolusi: <span class="text-[#1a202c] font-black">software hebat bukan hanya soal kode bersih, tapi soal menjawab tantangan nyata.</span></p>
-              <p v-else>My journey began with a passion for building through code. Over time, my perspective evolved: <span class="text-[#1a202c] font-black">great software isn't just about clean code, it's about solving real-world challenges.</span></p>
+              <p v-if="lang === 'id'">Saya memulai perjalanan sebagai programmer yang terbiasa membangun sistem dari kebutuhan nyata. Seiring waktu, fokus saya berkembang: bukan hanya menulis kode, tapi membangun software yang jelas, andal, dan berdampak.</p>
+              <p v-else>My journey started as a programmer building systems from real-world needs. Over time, my focus evolved: not just writing code, but building software that is clear, reliable, and impactful.</p>
 
-              <p v-if="lang === 'id'">Pengalaman memimpin tim engineering dan merancang sistem berskala besar telah mengasah insting saya. Saya tak lagi sekadar melihat barisan logika, melainkan bagaimana logika tersebut menggerakkan roda bisnis Anda.</p>
-              <p v-else>Leading engineering teams and architecting large-scale systems has sharpened my instincts. I no longer just see lines of logic; I see how that logic accelerates your business growth.</p>
+              <p v-if="lang === 'id'">Hari ini saya memadukan pengalaman software engineering, cara kerja AI-native, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.</p>
+              <p v-else>Today, I combine software engineering experience, AI-native development workflows, and technical leadership to help development move faster, cleaner, and with better direction.</p>
 
               <div class="pt-8 border-t border-gray-100 mt-12">
                 <div class="flex items-center space-x-4">
                   <div class="w-12 h-1 bg-[#FF2D20]"></div>
                   <p class="text-[#1a202c] font-black italic text-2xl tracking-tight">
-                    {{ lang === 'id' ? 'Coding dengan Hati, Merancang dengan Strategi.' : 'Code with Heart, Scale with Strategy.' }}
+                    Build with Clarity, Lead with Direction.
                   </p>
                 </div>
               </div>

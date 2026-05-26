@@ -5,16 +5,14 @@ const { lang } = useLang()
 
 const active = ref(0)
 const itemsId = [
-  { title: 'Fullstack Developer', desc: 'Solusi Web ', accent: 'End-to-End' },
-  { title: 'Laravel Expert', desc: 'Membangun Sistem ', accent: 'Terukur' },
-  { title: 'Coding with AI', desc: 'Meningkatkan Efisiensi ', accent: 'Engineering' },
-  { title: 'Engineering Leader', desc: 'Membimbing Tim ', accent: 'Berdampak' },
+  { title: 'Software Engineer', desc: 'Membangun Sistem ', accent: 'Andal' },
+  { title: 'AI-Native Developer', desc: 'Bekerja Lebih Cepat ', accent: 'dengan AI' },
+  { title: 'Technical Leader', desc: 'Membantu Tim ', accent: 'Bekerja Terarah' },
 ]
 const itemsEn = [
-  { title: 'Fullstack Developer', desc: 'End-to-End ', accent: 'Web Solutions' },
-  { title: 'Laravel Expert', desc: 'Building ', accent: 'Scalable Systems' },
-  { title: 'Coding with AI', desc: 'Boosting ', accent: 'Engineering Efficiency' },
-  { title: 'Engineering Leader', desc: 'Leading ', accent: 'High-Impact Teams' },
+  { title: 'Software Engineer', desc: 'Building ', accent: 'Reliable Systems' },
+  { title: 'AI-Native Developer', desc: 'Working Faster ', accent: 'with AI' },
+  { title: 'Technical Leader', desc: 'Helping Teams ', accent: 'Build Better' },
 ]
 
 const currentItems = computed(() => lang.value === 'id' ? itemsId : itemsEn)
@@ -63,8 +61,8 @@ onMounted(() => {
         </h1>
 
         <p class="text-lg text-gray-500 leading-relaxed mb-12 max-w-xl">
-          <span v-if="lang === 'id'">Saya membantu bisnis merampingkan operasional, mengotomatisasi proses, dan membuat keputusan yang lebih baik melalui sistem yang terstruktur dengan baik.</span>
-          <span v-else>I help businesses streamline operations, automate processes, and make better decisions through well-structured systems.</span>
+          <span v-if="lang === 'id'">Saya membangun sistem web yang andal, memanfaatkan AI dalam proses development, dan membantu tim teknis bekerja lebih rapi, cepat, dan terarah.</span>
+          <span v-else>I build reliable web systems, use AI to improve development workflows, and help technical teams deliver better software with clarity and speed.</span>
         </p>
 
         <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">

@@ -114,7 +114,7 @@ export const usePortfolio = () => {
       },
     },
     {
-      title: 'Founder',
+      title: 'Technical Writer & Educator',
       company: 'bariskoding.com',
       period: 'Feb 2023 – Present',
       logo: '/img/logo/bariskoding.jpg',

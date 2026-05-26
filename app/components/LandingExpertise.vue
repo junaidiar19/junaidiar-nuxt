@@ -15,10 +15,10 @@ const { lang } = useLang()
               {{ lang === 'id' ? 'KEAHLIAN SAYA' : 'MY EXPERTISE' }}
             </span>
             <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] mb-8 tracking-tight leading-tight">
-              {{ lang === 'id' ? 'Kekuatan Teknis & Strategis' : 'Technical & Strategic Power' }}
+              {{ lang === 'id' ? 'Tiga Pilar Cara Saya Bekerja' : 'Three Pillars of How I Work' }}
             </h2>
             <p class="text-gray-500 text-lg leading-relaxed mb-12">
-              {{ lang === 'id' ? 'Fokus saya adalah mengubah kompleksitas menjadi sistem yang elegan, skalabel, dan bernilai bisnis tinggi.' : 'My focus is on turning complexity into elegant, scalable systems with high business value.' }}
+              {{ lang === 'id' ? 'Saya berfokus pada tiga hal utama: membangun software yang andal, bekerja lebih cepat dengan AI, dan membantu tim teknis bergerak lebih terarah.' : 'I focus on three core areas: building reliable software, working faster with AI, and helping technical teams move with better direction.' }}
             </p>
 
             <!-- Stats -->
@@ -47,7 +47,7 @@ const { lang } = useLang()
               <div>
                 <h3 class="text-3xl font-black text-[#1a202c] mb-4 tracking-tight group-hover:text-[#FF2D20] transition-colors">Backend Engineering</h3>
                 <p class="text-gray-600 text-lg leading-relaxed mb-8">
-                  {{ lang === 'id' ? 'Spesialisasi dalam ekosistem Laravel untuk membangun API yang tangguh, manajemen database yang kompleks, dan sistem yang aman.' : 'Specializing in the Laravel ecosystem to build robust APIs, complex database management, and secure systems.' }}
+                  {{ lang === 'id' ? 'Membangun backend, API, dan fondasi sistem yang andal, aman, dan tetap nyaman dirawat seiring bertambahnya kompleksitas produk.' : 'Building backend systems and APIs that stay reliable, secure, and maintainable as products grow in complexity.' }}
                 </p>
                 <div class="flex flex-wrap gap-3">
                   <span v-for="tag in ['PHP 8.x', 'Laravel', 'MySQL', 'Redis']" :key="tag" class="px-5 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-500 uppercase tracking-widest">{{ tag }}</span>
@@ -65,7 +65,7 @@ const { lang } = useLang()
               <div>
                 <h3 class="text-3xl font-black text-[#1a202c] mb-4 tracking-tight group-hover:text-[#4F46E5] transition-colors">System Architecture</h3>
                 <p class="text-gray-600 text-lg leading-relaxed mb-8">
-                  {{ lang === 'id' ? 'Merancang skalabilitas operasional melaui integrasi SSO, arsitektur modular, dan optimasi performa backend.' : 'Designing operational scalability through SSO integration, modular architecture, and high-performance backend optimization.' }}
+                  {{ lang === 'id' ? 'Menyusun struktur sistem yang modular, terintegrasi, dan skalabel agar kebutuhan bisnis hari ini tetap siap berkembang di tahap berikutnya.' : "Designing modular, integrated, and scalable system structures so today's business needs remain ready for the next stage of growth." }}
                 </p>
                 <div class="flex flex-wrap gap-3">
                   <span v-for="tag in ['SSO Systems', 'Modular Design', 'API Design']" :key="tag" class="px-5 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-500 uppercase tracking-widest">{{ tag }}</span>
@@ -83,7 +83,7 @@ const { lang } = useLang()
               <div>
                 <h3 class="text-3xl font-black text-[#1a202c] mb-4 tracking-tight group-hover:text-[#10B981] transition-colors">Modern Frontend</h3>
                 <p class="text-gray-600 text-lg leading-relaxed mb-8">
-                  {{ lang === 'id' ? 'Menciptakan pengalaman pengguna yang reaktif dan modern menggunakan ekosistem framework JS terbaru.' : 'Creating reactive and modern user experiences using the latest JS framework ecosystem.' }}
+                  {{ lang === 'id' ? 'Membangun antarmuka yang rapi, responsif, dan mudah digunakan agar pengalaman pengguna terasa jelas sejak interaksi pertama.' : 'Creating interfaces that are clean, responsive, and easy to use so the user experience feels clear from the first interaction.' }}
                 </p>
                 <div class="flex flex-wrap gap-3">
                   <span v-for="tag in ['Vue.js', 'Nuxt.js', 'Livewire', 'Tailwind']" :key="tag" class="px-5 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-500 uppercase tracking-widest">{{ tag }}</span>
@@ -101,7 +101,7 @@ const { lang } = useLang()
               <div>
                 <h3 class="text-3xl font-black text-[#1a202c] mb-4 tracking-tight group-hover:text-[#F59E0B] transition-colors">Engineering Leadership</h3>
                 <p class="text-gray-600 text-lg leading-relaxed mb-8">
-                  {{ lang === 'id' ? 'Memimpin tim teknis, menetapkan standar SOP, dan membimbing engineer untuk pertumbuhan maksimal.' : 'Leading technical teams, establishing SOP standards, and mentoring engineers for maximal growth.' }}
+                  {{ lang === 'id' ? 'Membantu tim teknis bekerja lebih terarah lewat mentoring, code review, perencanaan, SOP, dan keputusan engineering yang lebih konsisten.' : 'Helping technical teams work with better direction through mentoring, code review, planning, SOPs, and more consistent engineering decisions.' }}
                 </p>
                 <div class="flex flex-wrap gap-3">
                   <span v-for="tag in ['Team Management', 'Scrum/Agile', 'Strategic Planning']" :key="tag" class="px-5 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-500 uppercase tracking-widest">{{ tag }}</span>
@@ -110,16 +110,16 @@ const { lang } = useLang()
             </div>
           </div>
 
-          <!-- Pillar 5: AI-Augmented Development -->
+          <!-- Pillar 5: AI-Native Development -->
           <div class="group p-8 lg:p-12 bg-[#1a202c] rounded-[48px] border-2 border-transparent hover:border-[#FF2D20] transition-all duration-500 shadow-2xl shadow-gray-200/50">
             <div class="flex flex-col md:flex-row md:items-start gap-8">
               <div class="w-20 h-20 shrink-0 rounded-3xl bg-white/5 flex items-center justify-center text-[#FF2D20] group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
                 <i class="fa-solid fa-microchip text-3xl"></i>
               </div>
               <div>
-                <h3 class="text-3xl font-black text-white mb-4 tracking-tight group-hover:text-[#FF2D20] transition-colors">AI-Augmented Development</h3>
+                <h3 class="text-3xl font-black text-white mb-4 tracking-tight group-hover:text-[#FF2D20] transition-colors">AI-Native Development</h3>
                 <p class="text-gray-400 text-lg leading-relaxed mb-8">
-                  {{ lang === 'id' ? 'Saya mengintegrasikan AI ke dalam siklus pengembangan untuk mempercepat coding, meminimalkan bug, dan memastikan standar arsitektur tetap terjaga dalam kecepatan tinggi.' : 'I integrate AI into the development cycle to accelerate coding, minimize bugs, and ensure architectural standards are maintained at high speed.' }}
+                  {{ lang === 'id' ? 'Saya menggunakan AI sebagai bagian natural dari workflow development untuk mempercepat riset, coding, debugging, dokumentasi, dan review tanpa melepas kontrol engineering.' : 'I use AI as a natural part of the development workflow to accelerate research, coding, debugging, documentation, and review without losing engineering control.' }}
                 </p>
                 <div class="flex items-center space-x-2 text-[#FF2D20] font-black uppercase tracking-[0.2em] text-[10px]">
                   <span>{{ lang === 'id' ? 'Lihat Cara Saya Bekerja dengan AI' : 'How I Work with AI' }}</span>
