@@ -1,18 +1,28 @@
 <script setup lang="ts">
+const { lang, t } = useLang()
 const { contact, yearsOfExperience, experiences, projects, activities, books } = usePortfolio()
 
+useHead({
+  htmlAttrs: {
+    lang,
+  },
+  link: [
+    { rel: 'canonical', href: 'https://junaidi.web.id' },
+  ],
+})
+
 useSeoMeta({
-  title: 'Junaidi Abdul Rahman — Software Engineer, AI-Native Developer & Technical Leader',
-  description: 'Portfolio of Junaidi Abdul Rahman — Software Engineer, AI-Native Developer, and Technical Leader based in Yogyakarta, Indonesia. Building reliable web systems and helping teams deliver better software.',
-  ogTitle: 'Junaidi Abdul Rahman — Software Engineer, AI-Native Developer & Technical Leader',
-  ogDescription: 'Building reliable web systems, improving development workflows with AI, and helping technical teams move with clarity and speed.',
+  title: () => t.value.seo.title,
+  description: () => t.value.seo.description,
+  ogTitle: () => t.value.seo.title,
+  ogDescription: () => t.value.seo.ogDescription,
   ogImage: '/img/og-image.jpeg',
   ogImageType: 'image/jpeg',
   ogType: 'website',
   ogUrl: 'https://junaidi.web.id',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'Junaidi Abdul Rahman — Software Engineer, AI-Native Developer & Technical Leader',
-  twitterDescription: 'Building reliable web systems, improving development workflows with AI, and helping technical teams move with clarity and speed.',
+  twitterTitle: () => t.value.seo.title,
+  twitterDescription: () => t.value.seo.ogDescription,
   twitterImage: '/img/og-image.jpeg',
 })
 </script>

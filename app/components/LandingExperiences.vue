@@ -1,16 +1,11 @@
 <script setup lang="ts">
+import type { Experience } from '~/types/portfolio'
+
 defineProps<{
-  experiences: Array<{
-    title: string
-    company: string
-    period: string
-    logo: string
-    company_desc: { id: string; en: string }
-    points: { id: string[]; en: string[] }
-  }>
+  experiences: Experience[]
 }>()
 
-const { lang } = useLang()
+const { t, localize } = useLang()
 const sliderRef = ref<HTMLElement | null>(null)
 
 const scrollNext = () => sliderRef.value?.scrollBy({ left: 400, behavior: 'smooth' })
@@ -28,19 +23,29 @@ const scrollPrev = () => sliderRef.value?.scrollBy({ left: -400, behavior: 'smoo
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 text-outfit">
         <div>
           <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] mb-6 tracking-tight">
-            {{ lang === 'id' ? 'Pengalaman Kerja' : 'Work Experiences' }}
+            {{ t.experiences.title }}
           </h2>
           <p class="text-gray-500 max-w-lg text-lg">
-            {{ lang === 'id' ? 'Perjalanan profesional saya dalam membangun sistem dan memimpin tim.' : 'My professional journey in building systems and leading teams.' }}
+            {{ t.experiences.subtitle }}
           </p>
         </div>
 
         <!-- Slider Controls -->
         <div class="flex items-center space-x-4 mt-8 md:mt-0">
-          <button @click="scrollPrev" class="w-14 h-14 rounded-2xl border border-gray-100 flex items-center justify-center text-[#1a202c] hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] transition-all duration-300">
+          <button
+            type="button"
+            :aria-label="t.experiences.prevAria"
+            class="w-14 h-14 rounded-2xl border border-gray-100 flex items-center justify-center text-[#1a202c] hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] transition-all duration-300"
+            @click="scrollPrev"
+          >
             <i class="fa-solid fa-chevron-left"></i>
           </button>
-          <button @click="scrollNext" class="w-14 h-14 rounded-2xl border border-gray-100 flex items-center justify-center text-[#1a202c] hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] transition-all duration-300">
+          <button
+            type="button"
+            :aria-label="t.experiences.nextAria"
+            class="w-14 h-14 rounded-2xl border border-gray-100 flex items-center justify-center text-[#1a202c] hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] transition-all duration-300"
+            @click="scrollNext"
+          >
             <i class="fa-solid fa-chevron-right"></i>
           </button>
         </div>
@@ -50,7 +55,7 @@ const scrollPrev = () => sliderRef.value?.scrollBy({ left: -400, behavior: 'smoo
       <div ref="sliderRef" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-12 -mx-6 px-6 gap-6 lg:gap-8">
         <div
           v-for="(exp, index) in experiences"
-          :key="index"
+          :key="`${exp.company}-${exp.period}`"
           class="shrink-0 w-full sm:w-[480px] snap-start h-full group relative"
         >
           <div class="bg-gray-50 p-10 rounded-[40px] hover:bg-white hover:shadow-2xl hover:shadow-orange-100/50 transition-all duration-500 h-[520px] lg:h-[580px] flex flex-col relative overflow-hidden border border-transparent hover:border-gray-100">
@@ -62,7 +67,7 @@ const scrollPrev = () => sliderRef.value?.scrollBy({ left: -400, behavior: 'smoo
 
             <div class="flex items-center space-x-6 mb-10">
               <div v-if="exp.logo" class="shrink-0 w-20 h-20 bg-white rounded-3xl border border-gray-100 p-3 flex items-center justify-center shadow-sm">
-                <img :src="exp.logo" :alt="exp.company" class="max-w-full max-h-full object-contain">
+                <NuxtImg :src="exp.logo" :alt="exp.company" loading="lazy" class="max-w-full max-h-full object-contain" />
               </div>
               <div v-else class="shrink-0 w-20 h-20 bg-gray-100 rounded-3xl border border-gray-200 p-2 flex items-center justify-center text-gray-300">
                 <i class="fa-solid fa-building text-3xl"></i>
@@ -76,13 +81,13 @@ const scrollPrev = () => sliderRef.value?.scrollBy({ left: -400, behavior: 'smoo
 
             <div class="mb-8">
               <p class="text-[#1a202c] font-black text-xl mb-1">{{ exp.company }}</p>
-              <p class="text-[#FF2D20] font-bold text-sm">{{ lang === 'id' ? exp.company_desc.id : exp.company_desc.en }}</p>
+              <p class="text-[#FF2D20] font-bold text-sm">{{ localize(exp.companyDesc) }}</p>
             </div>
 
             <div class="overflow-y-auto pr-4 scrollbar-thin">
               <ul class="space-y-5 flex-1">
                 <li
-                  v-for="(point, pIdx) in (lang === 'id' ? exp.points.id : exp.points.en)"
+                  v-for="(point, pIdx) in localize(exp.points)"
                   :key="pIdx"
                   class="flex items-start space-x-4 text-gray-600 text-base leading-relaxed"
                 >
@@ -98,7 +103,7 @@ const scrollPrev = () => sliderRef.value?.scrollBy({ left: -400, behavior: 'smoo
       <!-- Bottom Instruction for Touch Users -->
       <div class="mt-10 lg:hidden text-center flex items-center justify-center space-x-3">
         <i class="fa-solid fa-arrow-left text-[#FF2D20]/40 text-xs animate-pulse"></i>
-        <p class="text-gray-400 text-xs font-bold uppercase tracking-widest animate-pulse">{{ lang === 'id' ? 'Geser untuk melihat lainnya' : 'Swipe to see more' }}</p>
+        <p class="text-gray-400 text-xs font-bold uppercase tracking-widest animate-pulse">{{ t.experiences.swipeHint }}</p>
         <i class="fa-solid fa-arrow-right text-[#FF2D20]/40 text-xs animate-pulse"></i>
       </div>
     </div>

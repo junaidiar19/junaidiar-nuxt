@@ -1,26 +1,21 @@
 <script setup lang="ts">
 defineProps<{ years: number }>()
 
-const { lang } = useLang()
-
+const { t } = useLang()
 const active = ref(0)
-const itemsId = [
-  { title: 'Software Engineer', desc: 'Membangun Sistem ', accent: 'Andal' },
-  { title: 'AI-Native Developer', desc: 'Bekerja Lebih Cepat ', accent: 'dengan AI' },
-  { title: 'Technical Leader', desc: 'Membantu Tim ', accent: 'Bekerja Terarah' },
-]
-const itemsEn = [
-  { title: 'Software Engineer', desc: 'Building ', accent: 'Reliable Systems' },
-  { title: 'AI-Native Developer', desc: 'Working Faster ', accent: 'with AI' },
-  { title: 'Technical Leader', desc: 'Helping Teams ', accent: 'Build Better' },
-]
-
-const currentItems = computed(() => lang.value === 'id' ? itemsId : itemsEn)
+let rotationTimer: ReturnType<typeof setInterval> | null = null
 
 onMounted(() => {
-  setInterval(() => {
-    active.value = (active.value + 1) % itemsEn.length
+  rotationTimer = setInterval(() => {
+    active.value = (active.value + 1) % t.value.hero.slides.length
   }, 3000)
+})
+
+onUnmounted(() => {
+  if (rotationTimer) {
+    clearInterval(rotationTimer)
+    rotationTimer = null
+  }
 })
 </script>
 
@@ -33,7 +28,7 @@ onMounted(() => {
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
           </span>
-          <span>{{ lang === 'id' ? 'Tersedia untuk Proyek Baru' : 'Available for New Projects' }}</span>
+          <span>{{ t.hero.available }}</span>
         </div>
 
         <h1 class="text-5xl lg:text-7xl font-extrabold text-[#1a202c] leading-[1.1] mb-8 tracking-tight h-[200px] md:h-[320px]">
@@ -47,9 +42,9 @@ onMounted(() => {
               leave-to-class="opacity-0 -translate-y-8"
             >
               <div
-                v-for="(item, index) in currentItems"
-                :key="index"
+                v-for="(item, index) in t.hero.slides"
                 v-show="active === index"
+                :key="item.title"
                 class="absolute top-0 left-0 w-full"
               >
                 <span>{{ item.title }}</span> | <br />
@@ -61,16 +56,15 @@ onMounted(() => {
         </h1>
 
         <p class="text-lg text-gray-500 leading-relaxed mb-12 max-w-xl">
-          <span v-if="lang === 'id'">Saya membangun sistem web yang andal, memanfaatkan AI dalam proses development, dan membantu tim teknis bekerja lebih rapi, cepat, dan terarah.</span>
-          <span v-else>I build reliable web systems, use AI to improve development workflows, and help technical teams deliver better software with clarity and speed.</span>
+          {{ t.hero.intro }}
         </p>
 
         <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
           <a href="#contact" class="w-full sm:w-auto px-10 py-5 orange-gradient text-white rounded-2xl font-bold shadow-xl shadow-red-200 hover:shadow-red-300 hover:-translate-y-1 transition-all text-center">
-            {{ lang === 'id' ? 'Bekerjasama' : "Let's Work Together" }}
+            {{ t.hero.ctaWork }}
           </a>
           <a href="#projects" class="w-full sm:w-auto px-10 py-5 bg-white text-[#1a202c] border border-gray-200 rounded-2xl font-bold hover:bg-gray-50 transition-all text-center">
-            {{ lang === 'id' ? 'Lihat Portofolio' : 'View My Work' }}
+            {{ t.hero.ctaPortfolio }}
           </a>
         </div>
       </div>
@@ -79,10 +73,10 @@ onMounted(() => {
         <div class="relative mb-12">
           <div class="photo-frame">
             <div class="w-72 h-80 sm:w-80 sm:h-96 lg:w-[450px] lg:h-[550px] bg-white rounded-[40px] shadow-2xl overflow-hidden relative group">
-              <img src="/img/photo-profile.png" alt="Junaidi Abdul Rahman" class="w-full h-full object-cover group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100">
+              <NuxtImg src="/img/photo-profile.png" alt="Junaidi Abdul Rahman" class="w-full h-full object-cover group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-100" />
               <div class="absolute inset-0 bg-black/10 opacity-60"></div>
               <div class="absolute bottom-10 left-10 text-white">
-                <p class="text-xs font-bold tracking-widest uppercase mb-1 opacity-80">{{ lang === 'id' ? 'Sedang Berada Di' : 'Currently Staying In' }}</p>
+                <p class="text-xs font-bold tracking-widest uppercase mb-1 opacity-80">{{ t.hero.stayingIn }}</p>
                 <h3 class="text-2xl font-bold tracking-tight">Yogyakarta, Indonesia</h3>
               </div>
             </div>
@@ -105,12 +99,12 @@ onMounted(() => {
           <div class="flex items-center space-x-4">
             <span class="text-4xl font-black text-[#1a202c]">{{ years }}+</span>
             <div class="h-8 w-px bg-gray-100"></div>
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none whitespace-pre-line">{{ lang === 'id' ? 'Tahun\nPengalaman' : 'Years Of\nExperience' }}</span>
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none whitespace-pre-line">{{ t.hero.yearsExperience }}</span>
           </div>
           <div class="flex items-center space-x-4">
             <span class="text-4xl font-black text-[#1a202c]">30+</span>
             <div class="h-8 w-px bg-gray-100"></div>
-            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none whitespace-pre-line">{{ lang === 'id' ? 'Proyek\nSelesai' : 'Projects\nCompleted' }}</span>
+            <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none whitespace-pre-line">{{ t.hero.projectsCompleted }}</span>
           </div>
         </div>
       </div>

@@ -1,27 +1,33 @@
 <script setup lang="ts">
+import type { ContactInfo } from '~/types/portfolio'
+
 defineProps<{
-  contact: {
-    whatsapp_url: string
-  }
+  contact: Pick<ContactInfo, 'whatsappUrl'>
 }>()
 
-const { lang } = useLang()
+const { t } = useLang()
 const show = ref(false)
 const visible = ref(true)
 let lastScroll = 0
 
-onMounted(() => {
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY
-    show.value = currentScroll > 500
+const handleScroll = () => {
+  const currentScroll = window.scrollY
+  show.value = currentScroll > 500
 
-    if (currentScroll > lastScroll && currentScroll > 200) {
-      visible.value = false
-    } else {
-      visible.value = true
-    }
-    lastScroll = currentScroll
-  })
+  if (currentScroll > lastScroll && currentScroll > 200) {
+    visible.value = false
+  } else {
+    visible.value = true
+  }
+  lastScroll = currentScroll
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
 })
 </script>
 
@@ -41,8 +47,9 @@ onMounted(() => {
       style="transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"
     >
       <a
-        :href="contact.whatsapp_url"
+        :href="contact.whatsappUrl"
         target="_blank"
+        rel="noopener noreferrer"
         class="flex items-center space-x-3 bg-[#FF2D20] text-white p-2 pr-6 rounded-full group active:scale-95 transition-transform relative"
         style="box-shadow: 0 8px 30px rgba(255, 45, 32, 0.45);"
       >
@@ -50,8 +57,8 @@ onMounted(() => {
           <i class="fa-brands fa-whatsapp text-2xl"></i>
         </div>
         <div class="flex flex-col">
-          <span class="text-[10px] font-black uppercase tracking-widest leading-none opacity-80">{{ lang === 'id' ? 'TANYA SAYA' : 'ASK ME ANYTHING' }}</span>
-          <span class="text-sm font-black tracking-tight">{{ lang === 'id' ? 'Chat Sekarang' : 'Chat Now' }}</span>
+          <span class="text-[10px] font-black uppercase tracking-widest leading-none opacity-80">{{ t.floatingCta.kicker }}</span>
+          <span class="text-sm font-black tracking-tight">{{ t.floatingCta.label }}</span>
         </div>
 
         <!-- Pulsing decorator -->

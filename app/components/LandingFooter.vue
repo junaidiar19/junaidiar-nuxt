@@ -1,13 +1,11 @@
 <script setup lang="ts">
+import type { ContactInfo } from '~/types/portfolio'
+
 defineProps<{
-  contact: {
-    github: string
-    linkedin: string
-    instagram: string
-  }
+  contact: Pick<ContactInfo, 'github' | 'linkedin' | 'instagram'>
 }>()
 
-const { lang } = useLang()
+const { t } = useLang()
 const year = new Date().getFullYear()
 </script>
 
@@ -28,27 +26,45 @@ const year = new Date().getFullYear()
             <span class="text-2xl font-black text-white tracking-tight">Junaidi<span class="text-[#FF2D20]">.</span></span>
           </a>
           <p class="text-gray-500 max-w-xs text-sm leading-relaxed">
-            {{ lang === 'id' ? 'Membangun solusi digital masa depan dengan presisi engineering dan sentuhan artistik.' : "Building tomorrow's digital solutions with engineering precision and an artistic touch." }}
+            {{ t.footer.tagline }}
           </p>
         </div>
 
         <!-- Navigation Links -->
         <nav class="flex flex-wrap gap-x-12 gap-y-4 text-xs font-black text-gray-400 uppercase tracking-[0.2em]">
-          <a href="#about" class="hover:text-white transition-colors">{{ lang === 'id' ? 'Tentang' : 'About' }}</a>
-          <a href="#expertise" class="hover:text-white transition-colors">{{ lang === 'id' ? 'Keahlian' : 'Expertise' }}</a>
-          <a href="#projects" class="hover:text-white transition-colors">{{ lang === 'id' ? 'Proyek' : 'Projects' }}</a>
-          <a href="#contact" class="hover:text-white transition-colors">{{ lang === 'id' ? 'Kontak' : 'Contact' }}</a>
+          <a href="#about" class="hover:text-white transition-colors">{{ t.footer.nav.about }}</a>
+          <a href="#expertise" class="hover:text-white transition-colors">{{ t.footer.nav.expertise }}</a>
+          <a href="#projects" class="hover:text-white transition-colors">{{ t.footer.nav.projects }}</a>
+          <a href="#contact" class="hover:text-white transition-colors">{{ t.footer.nav.contact }}</a>
         </nav>
 
         <!-- Social Links -->
         <div class="flex items-center space-x-4">
-          <a :href="contact.github" target="_blank" class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] hover:-translate-y-1 transition-all duration-300">
+          <a
+            :href="contact.github"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-[#FF2D20] hover:text-white hover:border-[#FF2D20] hover:-translate-y-1 transition-all duration-300"
+          >
             <i class="fa-brands fa-github text-xl"></i>
           </a>
-          <a :href="contact.linkedin" target="_blank" class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-[#0077B5] hover:text-white hover:border-[#0077B5] hover:-translate-y-1 transition-all duration-300">
+          <a
+            :href="contact.linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-[#0077B5] hover:text-white hover:border-[#0077B5] hover:-translate-y-1 transition-all duration-300"
+          >
             <i class="fa-brands fa-linkedin-in text-xl"></i>
           </a>
-          <a :href="contact.instagram" target="_blank" class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white hover:border-transparent hover:-translate-y-1 transition-all duration-300">
+          <a
+            :href="contact.instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-gradient-to-tr hover:from-[#f9ce34] hover:via-[#ee2a7b] hover:to-[#6228d7] hover:text-white hover:border-transparent hover:-translate-y-1 transition-all duration-300"
+          >
             <i class="fa-brands fa-instagram text-xl"></i>
           </a>
         </div>
@@ -59,11 +75,11 @@ const year = new Date().getFullYear()
         <div class="flex flex-col md:flex-row items-center gap-2 md:gap-6">
           <p class="text-gray-500 text-sm font-medium">&copy; {{ year }} Junaidi Abdul Rahman</p>
           <div class="hidden md:block w-1 h-1 bg-white/10 rounded-full"></div>
-          <p class="text-gray-500 text-sm font-medium">{{ lang === 'id' ? 'Semua Hak Dilindungi.' : 'All Rights Reserved.' }}</p>
+          <p class="text-gray-500 text-sm font-medium">{{ t.footer.rightsReserved }}</p>
         </div>
 
         <div class="flex items-center space-x-2 text-gray-500 text-sm font-medium bg-white/5 px-4 py-2 rounded-full border border-white/5">
-          <span>{{ lang === 'id' ? 'Dibuat dengan' : 'Crafted with' }}</span>
+          <span>{{ t.footer.craftedWith }}</span>
           <span class="text-white font-black tracking-tight">Nuxt</span>
           <span class="text-red-500 animate-pulse">❤️</span>
         </div>

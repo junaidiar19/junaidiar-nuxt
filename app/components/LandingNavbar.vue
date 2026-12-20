@@ -1,36 +1,29 @@
 <script setup lang="ts">
-const { lang, setLang } = useLang()
-
-const scrolled = ref(false)
+const { lang, setLang, t } = useLang()
 const mobileMenuOpen = ref(false)
-const activeSection = ref('')
 
-const navItems = [
-  { id: 'about', label_id: 'Tentang', label_en: 'About' },
-  { id: 'expertise', label_id: 'Keahlian', label_en: 'Expertise' },
-  { id: 'experiences', label_id: 'Pengalaman', label_en: 'Experiences' },
-  { id: 'projects', label_id: 'Proyek', label_en: 'Projects' },
-  { id: 'contact', label_id: 'Kontak', label_en: 'Contact' },
-]
+const sectionIds = ['about', 'expertise', 'experiences', 'projects', 'contact'] as const
+const { scrolled, activeSection } = useScrollSpy(sectionIds)
 
-const sections = ['about', 'expertise', 'experiences', 'projects', 'contact']
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && mobileMenuOpen.value) {
+    mobileMenuOpen.value = false
+  }
+}
+
+watch(mobileMenuOpen, (val) => {
+  if (import.meta.client) {
+    document.body.classList.toggle('overflow-hidden', val)
+  }
+})
 
 onMounted(() => {
-  window.addEventListener('scroll', () => {
-    scrolled.value = window.scrollY > 20
-    let current = ''
-    for (const section of sections) {
-      const el = document.getElementById(section)
-      if (el && window.scrollY >= el.offsetTop - 100) {
-        current = section
-      }
-    }
-    activeSection.value = current
-  })
+  window.addEventListener('keydown', handleKeydown)
+})
 
-  watch(mobileMenuOpen, (val) => {
-    document.body.classList.toggle('overflow-hidden', val)
-  })
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  document.body.classList.remove('overflow-hidden')
 })
 </script>
 
@@ -51,14 +44,14 @@ onMounted(() => {
       <!-- Desktop Navigation -->
       <div class="hidden lg:flex items-center space-x-1 uppercase">
         <a
-          v-for="item in navItems"
+          v-for="item in t.nav.items"
           :key="item.id"
-          :href="'#' + item.id"
-          @click="activeSection = item.id"
+          :href="`#${item.id}`"
           class="px-5 py-2 rounded-full text-[10px] font-black tracking-[0.2em] transition-all duration-300 relative group"
           :class="activeSection === item.id ? 'text-[#FF2D20]' : 'text-gray-500 hover:text-[#1a202c]'"
+          @click="activeSection = item.id"
         >
-          <span>{{ lang === 'id' ? item.label_id : item.label_en }}</span>
+          <span>{{ item.label }}</span>
           <span
             class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#FF2D20] rounded-full transition-all duration-300"
             :class="activeSection === item.id ? 'opacity-100 scale-100' : 'opacity-0 scale-0 group-hover:opacity-50 group-hover:scale-75'"
@@ -71,14 +64,16 @@ onMounted(() => {
         <!-- Language Toggle -->
         <div class="hidden sm:flex bg-gray-100/50 p-1 rounded-xl border border-gray-100 items-center">
           <button
-            @click="setLang('id')"
+            type="button"
             :class="lang === 'id' ? 'bg-white shadow-sm text-[#FF2D20]' : 'text-gray-400 hover:text-gray-600'"
             class="px-3 py-1.5 rounded-lg text-[10px] font-black transition-all uppercase tracking-widest"
+            @click="setLang('id')"
           >ID</button>
           <button
-            @click="setLang('en')"
+            type="button"
             :class="lang === 'en' ? 'bg-white shadow-sm text-[#FF2D20]' : 'text-gray-400 hover:text-gray-600'"
             class="px-3 py-1.5 rounded-lg text-[10px] font-black transition-all uppercase tracking-widest"
+            @click="setLang('en')"
           >EN</button>
         </div>
 
@@ -87,12 +82,18 @@ onMounted(() => {
           href="#contact"
           class="hidden lg:flex px-6 py-2.5 bg-[#1a202c] text-white rounded-xl text-[10px] items-center space-x-2 font-black uppercase tracking-[0.2em] hover:bg-[#FF2D20] hover:shadow-lg hover:shadow-red-200 transition-all duration-300"
         >
-          <span>{{ lang === 'id' ? 'Hubungi Saya' : 'Hire Me' }}</span>
+          <span>{{ t.nav.hireMe }}</span>
           <i class="fa-solid fa-arrow-right text-[8px]"></i>
         </a>
 
         <!-- Mobile Menu Toggle -->
-        <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center space-y-1.5">
+        <button
+          type="button"
+          :aria-label="t.nav.toggleMenu"
+          :aria-expanded="mobileMenuOpen"
+          class="lg:hidden w-10 h-10 flex flex-col items-center justify-center space-y-1.5"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+        >
           <span class="w-6 h-0.5 bg-[#1a202c] rounded-full transition-all duration-300" :class="mobileMenuOpen ? 'rotate-45 translate-y-2' : ''"></span>
           <span class="w-6 h-0.5 bg-[#1a202c] rounded-full transition-all duration-300" :class="mobileMenuOpen ? 'opacity-0' : ''"></span>
           <span class="w-6 h-0.5 bg-[#1a202c] rounded-full transition-all duration-300" :class="mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''"></span>
@@ -115,17 +116,17 @@ onMounted(() => {
       >
         <div class="flex flex-col items-center space-y-8 uppercase">
           <a
-            v-for="item in navItems"
+            v-for="item in t.nav.items"
             :key="item.id"
-            :href="'#' + item.id"
-            @click="mobileMenuOpen = false; activeSection = item.id"
+            :href="`#${item.id}`"
             class="text-2xl font-black text-[#1a202c] hover:text-[#FF2D20] transition-colors tracking-tighter"
-          >{{ lang === 'id' ? item.label_id : item.label_en }}</a>
+            @click="mobileMenuOpen = false; activeSection = item.id"
+          >{{ item.label }}</a>
 
           <div class="pt-8 flex space-x-6">
-            <button @click="setLang('id')" :class="lang === 'id' ? 'text-[#FF2D20]' : 'text-gray-400'" class="text-[10px] font-black uppercase tracking-[0.2em]">Bahasa</button>
+            <button type="button" :class="lang === 'id' ? 'text-[#FF2D20]' : 'text-gray-400'" class="text-[10px] font-black uppercase tracking-[0.2em]" @click="setLang('id')">{{ t.nav.langId }}</button>
             <span class="text-gray-100">|</span>
-            <button @click="setLang('en')" :class="lang === 'en' ? 'text-[#FF2D20]' : 'text-gray-400'" class="text-[10px] font-black uppercase tracking-[0.2em]">English</button>
+            <button type="button" :class="lang === 'en' ? 'text-[#FF2D20]' : 'text-gray-400'" class="text-[10px] font-black uppercase tracking-[0.2em]" @click="setLang('en')">{{ t.nav.langEn }}</button>
           </div>
         </div>
       </div>

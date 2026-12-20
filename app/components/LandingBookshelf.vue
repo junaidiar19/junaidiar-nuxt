@@ -1,14 +1,11 @@
 <script setup lang="ts">
+import type { Book } from '~/types/portfolio'
+
 defineProps<{
-  books: Array<{
-    title: string
-    author: string
-    color: string
-    category: string
-  }>
+  books: Book[]
 }>()
 
-const { lang } = useLang()
+const { t } = useLang()
 </script>
 
 <template>
@@ -21,28 +18,25 @@ const { lang } = useLang()
 
         <!-- Left: Info -->
         <div class="lg:w-1/3 text-outfit">
-          <span class="inline-block px-4 py-2 bg-red-50 text-[#FF2D20] rounded-lg text-xs font-black uppercase tracking-widest mb-6">
-            {{ lang === 'id' ? 'PERTUMBUHAN DIRI' : 'SELF GROWTH' }}
-          </span>
+          <UiSectionBadge :label="t.bookshelf.badge" variant="red" class="mb-6" />
           <h2 class="text-4xl lg:text-5xl font-black text-[#1a202c] mb-8 leading-tight">
-            <span>{{ lang === 'id' ? 'Mindset & ' : 'Mindset & ' }}</span>
-            <span class="text-[#FF2D20]">Growth Library</span>
+            <span>{{ t.bookshelf.titlePrefix }}</span>
+            <span class="text-[#FF2D20]">{{ t.bookshelf.titleHighlight }}</span>
           </h2>
           <p class="text-gray-600 text-lg leading-relaxed mb-10">
-            <span v-if="lang === 'id'">Daftar buku yang membentuk perspektif saya tentang kepemimpinan, strategi bisnis, psikologi uang, dan efisiensi kerja.</span>
-            <span v-else>A curated list of books that shaped my perspective on leadership, business strategy, money psychology, and work efficiency.</span>
+            {{ t.bookshelf.subtitle }}
           </p>
           <div class="flex items-center space-x-4">
             <div class="w-12 h-12 rounded-full bg-white border border-gray-100 flex items-center justify-center text-[#FF2D20] shadow-sm">
               <i class="fa-solid fa-book-open"></i>
             </div>
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ lang === 'id' ? 'Belajar Tanpa Henti' : 'Continuous Learning' }}</p>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ t.bookshelf.continuousLearning }}</p>
           </div>
         </div>
 
         <!-- Right: Realistic Bookshelf Grid -->
         <div class="lg:w-2/3 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-          <div v-for="(book, index) in books" :key="index" class="group relative">
+          <div v-for="book in books" :key="book.title" class="group relative">
             <!-- Book "Hardcover" Component -->
             <div class="relative aspect-[3/4.6] bg-white rounded-r-2xl rounded-l-sm shadow-[10px_10px_30px_rgba(0,0,0,0.08),-5px_0_10px_rgba(0,0,0,0.02)] border-y border-r border-gray-100 p-7 flex flex-col justify-between transition-all duration-700 group-hover:-translate-y-5 group-hover:rotate-[-3deg] group-hover:shadow-[25px_30px_60px_rgba(0,0,0,0.12)] cursor-default overflow-hidden">
 

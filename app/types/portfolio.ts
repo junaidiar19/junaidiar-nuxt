@@ -1,0 +1,184 @@
+export type Locale = 'id' | 'en'
+
+export interface Localized<T> {
+  id: T
+  en: T
+}
+
+export interface ContactInfo {
+  whatsapp: string
+  whatsappUrl: string
+  email: string
+  linkedin: string
+  instagram: string
+  github: string
+}
+
+export interface Experience {
+  title: string
+  company: string
+  period: string
+  logo: string
+  companyDesc: Localized<string>
+  points: Localized<string[]>
+}
+
+export interface Project {
+  title: string
+  tag: string
+  url: string
+  image: string
+  problem: Localized<string>
+  solution: Localized<string>
+  impact: Localized<string[]>
+}
+
+export interface Activity {
+  image: string
+  title: Localized<string>
+}
+
+export interface Book {
+  title: string
+  author: string
+  color: string
+  category: string
+}
+
+export interface HeroSlide {
+  title: string
+  desc: string
+  accent: string
+}
+
+export interface NavItem {
+  id: 'about' | 'expertise' | 'experiences' | 'projects' | 'contact'
+  label: string
+}
+
+export interface ExpertisePillar {
+  title: string
+  description: string
+  tags?: string[]
+}
+
+export interface TranslationSchema {
+  seo: {
+    title: string
+    description: string
+    ogDescription: string
+  }
+  nav: {
+    items: NavItem[]
+    hireMe: string
+    langId: string
+    langEn: string
+    toggleMenu: string
+  }
+  hero: {
+    available: string
+    slides: HeroSlide[]
+    intro: string
+    ctaWork: string
+    ctaPortfolio: string
+    stayingIn: string
+    yearsExperience: string
+    projectsCompleted: string
+  }
+  journey: {
+    badge: string
+    title: string
+    originLabel: string
+    evolvingLabel: string
+    nowBaseLabel: string
+    paragraph1: string
+    paragraph2: string
+    quote: string
+  }
+  expertise: {
+    badge: string
+    title: string
+    subtitle: string
+    yearsLabel: string
+    projectsLabel: string
+    backend: ExpertisePillar
+    architecture: ExpertisePillar
+    frontend: ExpertisePillar
+    leadership: ExpertisePillar
+    aiNative: {
+      title: string
+      description: string
+      cta: string
+    }
+  }
+  aiWorkflow: {
+    badge: string
+    titlePrefix: string
+    titleHighlight: string
+    titleSuffix: string
+    subtitle: string
+    cards: {
+      productivity: { title: string; desc: string }
+      cleanCode: { title: string; desc: string }
+      fastLearner: { title: string; desc: string }
+    }
+    principlesBadge: string
+    principlesQuote: string
+    pillars: {
+      security: { title: string; desc: string }
+      bestPractice: { title: string; desc: string }
+      optimization: { title: string; desc: string }
+    }
+    footerNote: string
+  }
+  activities: {
+    badge: string
+    title: string
+    subtitle: string
+    prevAria: string
+    nextAria: string
+  }
+  experiences: {
+    title: string
+    subtitle: string
+    swipeHint: string
+    prevAria: string
+    nextAria: string
+  }
+  projects: {
+    badge: string
+    title: string
+    challengeLabel: string
+    solutionLabel: string
+    visitLabel: string
+  }
+  bookshelf: {
+    badge: string
+    titlePrefix: string
+    titleHighlight: string
+    subtitle: string
+    continuousLearning: string
+  }
+  cta: {
+    badge: string
+    title: string
+    subtitle: string
+    emailMe: string
+    whatsappMe: string
+  }
+  footer: {
+    tagline: string
+    nav: {
+      about: string
+      expertise: string
+      projects: string
+      contact: string
+    }
+    rightsReserved: string
+    craftedWith: string
+  }
+  floatingCta: {
+    kicker: string
+    label: string
+  }
+}

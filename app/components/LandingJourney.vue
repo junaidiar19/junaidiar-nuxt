@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { lang } = useLang()
+const { t } = useLang()
 </script>
 
 <template>
@@ -21,7 +21,7 @@ const { lang } = useLang()
                     <i class="fa-solid fa-map-location-dot text-2xl"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-black text-[#FF2D20] uppercase tracking-widest mb-1">{{ lang === 'id' ? 'Asal' : 'Origin' }}</p>
+                    <p class="text-xs font-black text-[#FF2D20] uppercase tracking-widest mb-1">{{ t.journey.originLabel }}</p>
                     <h4 class="text-2xl font-black text-[#1a202c]">Banjarmasin, ID</h4>
                   </div>
                 </div>
@@ -34,7 +34,7 @@ const { lang } = useLang()
               <!-- Growth Indicator -->
               <div class="flex justify-center">
                 <div class="px-6 py-2 bg-gray-100 rounded-full text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] z-10 relative">
-                  {{ lang === 'id' ? 'BERTUMBUH & BERGERAK' : 'EVOLVING & MOVING' }}
+                  {{ t.journey.evolvingLabel }}
                 </div>
               </div>
 
@@ -50,7 +50,7 @@ const { lang } = useLang()
                     <i class="fa-solid fa-house-laptop text-2xl"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">{{ lang === 'id' ? 'Saat Ini' : 'Now Base' }}</p>
+                    <p class="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">{{ t.journey.nowBaseLabel }}</p>
                     <h4 class="text-2xl font-black text-[#1a202c]">Yogyakarta, ID</h4>
                   </div>
                 </div>
@@ -65,25 +65,20 @@ const { lang } = useLang()
         <!-- Right: Content -->
         <div class="lg:col-span-7 order-1 lg:order-2">
           <div class="text-outfit">
-            <span class="inline-block px-4 py-2 bg-gray-100 rounded-lg text-xs font-black text-gray-400 uppercase tracking-widest mb-6">
-              {{ lang === 'id' ? 'TENTANG SAYA' : 'ABOUT ME' }}
-            </span>
+            <UiSectionBadge :label="t.journey.badge" variant="gray" class="mb-6" />
             <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] mb-10 tracking-tight leading-tight">
-              {{ lang === 'id' ? 'Dari Programmer ke Technical Leader.' : 'From Programmer to Technical Leader.' }}
+              {{ t.journey.title }}
             </h2>
 
             <div class="space-y-8 text-lg lg:text-xl text-gray-600 leading-relaxed font-medium">
-              <p v-if="lang === 'id'">Saya memulai perjalanan sebagai programmer yang terbiasa membangun sistem dari kebutuhan nyata. Seiring waktu, fokus saya berkembang: bukan hanya menulis kode, tapi membangun software yang jelas, andal, dan berdampak.</p>
-              <p v-else>My journey started as a programmer building systems from real-world needs. Over time, my focus evolved: not just writing code, but building software that is clear, reliable, and impactful.</p>
-
-              <p v-if="lang === 'id'">Hari ini saya memadukan pengalaman software engineering, cara kerja AI-native, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.</p>
-              <p v-else>Today, I combine software engineering experience, AI-native development workflows, and technical leadership to help development move faster, cleaner, and with better direction.</p>
+              <p>{{ t.journey.paragraph1 }}</p>
+              <p>{{ t.journey.paragraph2 }}</p>
 
               <div class="pt-8 border-t border-gray-100 mt-12">
                 <div class="flex items-center space-x-4">
                   <div class="w-12 h-1 bg-[#FF2D20]"></div>
                   <p class="text-[#1a202c] font-black italic text-2xl tracking-tight">
-                    Build with Clarity, Lead with Direction.
+                    {{ t.journey.quote }}
                   </p>
                 </div>
               </div>
