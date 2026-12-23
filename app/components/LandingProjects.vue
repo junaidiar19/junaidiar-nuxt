@@ -51,94 +51,142 @@ const { t, localize } = useLang()
       <div class="space-y-12 lg:space-y-4">
         <template v-for="(project, index) in projects" :key="project.title">
           <div
-            class="flex flex-col gap-8 lg:gap-12 items-center group"
+            class="flex flex-col gap-8 lg:gap-10 items-center lg:items-stretch group"
             :class="index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'"
           >
             <!-- Project Image/Visual -->
-            <div class="w-full lg:w-5/12">
-              <div class="relative max-w-lg mx-auto">
-                <!-- Subtle Blueprint Corner Dots -->
-                <div
-                  class="hidden sm:block absolute -top-4 -left-4 w-24 h-24 opacity-25 pointer-events-none"
-                  style="background-image: radial-gradient(var(--color-brand-primary) 1.5px, transparent 1.5px); background-size: 10px 10px;"
-                ></div>
+            <div class="w-full lg:w-1/2 relative">
+              <!-- Subtle Blueprint Corner Dots -->
+              <div
+                class="hidden sm:block absolute -top-4 -left-4 w-24 h-24 opacity-25 pointer-events-none"
+                style="background-image: radial-gradient(var(--color-brand-primary) 1.5px, transparent 1.5px); background-size: 10px 10px;"
+              ></div>
 
-                <div class="relative aspect-[16/10] bg-white rounded-[28px] overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.10)] group-hover:-translate-y-1 transition-transform duration-500">
-                  <NuxtImg v-if="project.image" :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover" />
-                  <div v-else class="absolute inset-0 flex items-center justify-center bg-brand-surface-muted">
-                    <i class="devicon-laravel-plain text-[96px] text-brand-primary/15"></i>
-                  </div>
-                  <span class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 text-brand-ink font-mono font-black text-xs flex items-center justify-center shadow-sm">
-                    {{ String(index + 1).padStart(2, '0') }}
-                  </span>
-                  <span class="absolute bottom-3.5 left-3.5 w-8 h-8 rounded-xl bg-brand-primary/90 backdrop-blur-md text-brand-accent flex items-center justify-center shadow-sm">
-                    <i class="fa-solid fa-terminal text-[11px]"></i>
-                  </span>
+              <div
+                class="relative aspect-[16/10] lg:aspect-auto lg:absolute lg:inset-0 bg-white rounded-[28px] overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.10)] transition-all duration-500 group-hover:rotate-0 group-hover:-translate-y-1"
+                :class="index % 2 === 0 ? '-rotate-1' : 'rotate-1'"
+              >
+                <NuxtImg v-if="project.image" :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover" />
+                <div v-else class="absolute inset-0 flex items-center justify-center bg-brand-surface-muted">
+                  <i class="devicon-laravel-plain text-[96px] text-brand-primary/15"></i>
                 </div>
+                <span class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 text-brand-ink font-mono font-black text-xs flex items-center justify-center shadow-sm">
+                  {{ String(index + 1).padStart(2, '0') }}
+                </span>
+                <span class="absolute bottom-3.5 left-3.5 w-8 h-8 rounded-xl bg-brand-primary/90 backdrop-blur-md text-brand-accent flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-terminal text-[11px]"></i>
+                </span>
               </div>
             </div>
 
-            <!-- Project Content -->
-            <div class="w-full lg:w-7/12 text-outfit">
-              <span class="inline-block px-3.5 py-1 rounded-full bg-brand-accent/45 text-brand-ink text-[10px] font-black tracking-widest uppercase mb-3">
-                {{ project.tag }}
-              </span>
-              <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-brand-ink mb-5 tracking-tight leading-tight">
-                {{ project.title }}
-              </h3>
-
-              <div class="space-y-3 mb-6">
-                <!-- Challenge -->
-                <div class="bg-white/80 rounded-2xl p-4 sm:p-5">
-                  <h4 class="font-mono text-[10px] font-black text-brand-ink-muted uppercase tracking-widest mb-1.5">
-                    {{ t.projects.challengeLabel }}
-                  </h4>
-                  <p class="text-brand-ink-muted text-sm sm:text-[15px] leading-relaxed">
-                    {{ localize(project.problem) }}
-                  </p>
-                </div>
-
-                <!-- Solution -->
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs">
-                  <h4 class="font-mono text-[10px] font-black text-brand-primary uppercase tracking-widest mb-1.5">
-                    {{ t.projects.solutionLabel }}
-                  </h4>
-                  <p class="text-brand-ink text-sm sm:text-[15px] leading-relaxed font-semibold">
-                    {{ localize(project.solution) }}
-                  </p>
-                </div>
-
-                <!-- Impact (shown on /projects) -->
-                <div v-if="showImpact" class="bg-brand-primary text-white rounded-2xl p-4 sm:p-5">
-                  <h4 class="font-mono text-[10px] font-black text-brand-accent uppercase tracking-widest mb-2">
-                    {{ t.projects.impactLabel }}
-                  </h4>
-                  <ul class="space-y-1.5">
-                    <li
-                      v-for="(item, idx) in localize(project.impact)"
-                      :key="idx"
-                      class="flex items-start space-x-2 text-white/85 text-xs sm:text-sm leading-relaxed"
+            <!-- Project Content (Color-Blocked Story Card) -->
+            <div class="w-full lg:w-1/2 text-outfit">
+              <div
+                class="w-full rounded-[28px] p-6 sm:p-8 relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5"
+                :class="index % 2 === 0 ? 'bg-brand-primary text-white shadow-[0_16px_45px_rgba(17,57,45,0.14)]' : 'bg-white text-brand-ink shadow-[0_12px_36px_rgba(17,57,45,0.06)]'"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
+                    <span
+                      class="inline-block px-3.5 py-1 rounded-full text-[10px] font-black tracking-widest uppercase"
+                      :class="index % 2 === 0 ? 'bg-brand-accent text-brand-ink' : 'bg-brand-accent/45 text-brand-ink'"
                     >
-                      <i class="fa-solid fa-circle-check text-brand-accent mt-1 text-[11px] shrink-0"></i>
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
+                      {{ project.tag }}
+                    </span>
+                    <span
+                      class="font-mono text-[11px]"
+                      :class="index % 2 === 0 ? 'text-white/45' : 'text-brand-primary/45'"
+                    >
+                      // case_{{ String(index + 1).padStart(2, '0') }}
+                    </span>
+                  </div>
+
+                  <h3 class="text-2xl sm:text-3xl font-black mb-5 tracking-tight leading-tight">
+                    {{ project.title }}
+                  </h3>
+
+                  <div class="space-y-4 mb-6">
+                    <!-- Challenge -->
+                    <div class="space-y-1.5">
+                      <span
+                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-black uppercase tracking-widest"
+                        :class="index % 2 === 0 ? 'bg-white/10 text-white/80' : 'bg-brand-surface text-brand-ink-muted'"
+                      >
+                        <i class="fa-solid fa-bullseye text-[9px]"></i>
+                        <span>{{ t.projects.challengeLabel }}</span>
+                      </span>
+                      <p
+                        class="text-sm sm:text-[15px] leading-relaxed"
+                        :class="index % 2 === 0 ? 'text-white/80' : 'text-brand-ink-muted'"
+                      >
+                        {{ localize(project.problem) }}
+                      </p>
+                    </div>
+
+                    <!-- Solution -->
+                    <div class="space-y-1.5">
+                      <span
+                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-black uppercase tracking-widest"
+                        :class="index % 2 === 0 ? 'bg-white/12 text-brand-accent' : 'bg-brand-primary/8 text-brand-primary'"
+                      >
+                        <i class="fa-solid fa-code-commit text-[9px]"></i>
+                        <span>{{ t.projects.solutionLabel }}</span>
+                      </span>
+                      <p
+                        class="text-sm sm:text-[15px] leading-relaxed font-medium"
+                        :class="index % 2 === 0 ? 'text-white/95' : 'text-brand-ink'"
+                      >
+                        {{ localize(project.solution) }}
+                      </p>
+                    </div>
+
+                    <!-- Impact (shown on /projects) -->
+                    <div
+                      v-if="showImpact"
+                      class="rounded-2xl p-4 sm:p-5"
+                      :class="index % 2 === 0 ? 'bg-white/10 text-white' : 'bg-brand-surface text-brand-ink'"
+                    >
+                      <h4
+                        class="font-mono text-[10px] font-black uppercase tracking-widest mb-2"
+                        :class="index % 2 === 0 ? 'text-brand-accent' : 'text-brand-primary'"
+                      >
+                        {{ t.projects.impactLabel }}
+                      </h4>
+                      <ul class="space-y-1.5">
+                        <li
+                          v-for="(item, idx) in localize(project.impact)"
+                          :key="idx"
+                          class="flex items-start space-x-2 text-xs sm:text-sm leading-relaxed"
+                          :class="index % 2 === 0 ? 'text-white/85' : 'text-brand-ink-muted'"
+                        >
+                          <i
+                            class="fa-solid fa-circle-check mt-1 text-[11px] shrink-0"
+                            :class="index % 2 === 0 ? 'text-brand-accent' : 'text-brand-primary'"
+                          ></i>
+                          <span>{{ item }}</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Link -->
+                <div>
+                  <a
+                    v-if="project.url"
+                    :href="project.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center space-x-3 pl-5 pr-2.5 py-2 rounded-full transition-colors group/link"
+                    :class="index % 2 === 0 ? 'bg-white/12 hover:bg-brand-accent text-white hover:text-brand-ink' : 'bg-brand-surface hover:bg-brand-primary text-brand-ink hover:text-white'"
+                  >
+                    <span class="text-xs font-extrabold tracking-tight">{{ getHostname(project.url) }}</span>
+                    <span class="w-7 h-7 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
+                      <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </span>
+                  </a>
                 </div>
               </div>
-
-              <!-- Live Link -->
-              <a
-                v-if="project.url"
-                :href="project.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center space-x-3 pl-5 pr-2.5 py-2 rounded-full bg-white hover:bg-brand-primary text-brand-ink hover:text-white shadow-xs transition-colors group/link"
-              >
-                <span class="text-xs font-extrabold tracking-tight">{{ getHostname(project.url) }}</span>
-                <span class="w-7 h-7 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
-                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </span>
-              </a>
             </div>
           </div>
 
