@@ -1034,13 +1034,17 @@ export const PROJECTS: Project[] = [
     stack: ['Laravel', 'Vue', 'MySQL'],
     url: 'https://goldenmulia.com/',
     image: '/img/projects/goldenmulia.webp',
+    images: [
+      '/img/projects/goldenmulia.webp',
+      '/img/projects/goldenmulia-dashboard.webp',
+    ],
     problem: {
-      id: 'Transaksi jual-beli emas digital melalui website dan aplikasi mobile membutuhkan sistem backend yang aman, akurat, serta mampu mengelola verifikasi kartu emas dan kemitraan.',
-      en: 'Digital gold trading across web and mobile apps required a secure, accurate backend capable of handling transactions, gold card verification, and partner management.',
+      id: 'Transaksi jual-beli emas digital melalui website dan aplikasi mobile membutuhkan sistem backend yang aman, akurat, serta kemampuan memproduksi dan memverifikasi kartu emas (gold card).',
+      en: 'Digital gold trading across web and mobile apps required a secure, accurate backend capable of handling transactions as well as generating and verifying physical gold cards.',
     },
     solution: {
-      id: 'Merancang RESTful API transaksi emas untuk aplikasi mobile, dasbor manajemen kartu emas (gold card), serta website resmi e-commerce dan informasi kemitraan Goldenmulia.',
-      en: 'Engineered RESTful APIs for mobile gold transactions, a gold card management dashboard, and the official Goldenmulia e-commerce and partnership website.',
+      id: 'Merancang RESTful API transaksi emas untuk aplikasi mobile, dasbor admin dengan fitur generate kartu emas beserta nomor seri, serta website resmi e-commerce dan kemitraan Goldenmulia.',
+      en: 'Engineered RESTful APIs for mobile gold transactions, an admin dashboard with automated gold card & serial number generation, and the official Goldenmulia e-commerce website.',
     },
     impact: {
       id: [
@@ -1081,6 +1085,822 @@ export const PROJECTS: Project[] = [
         'Helps prospective students explore study programs and apply for scholarships online.',
         'Serves as the official publishing channel for campus news, announcements, and brochures.',
         'Maintained reliable public access to institutional information.',
+      ],
+    },
+  },
+  {
+    title: 'TNYI LMS (The New You Institute)',
+    tag: 'EdTech Innovation',
+    date: '2024-03-01',
+    year: '2024',
+    stack: ['Laravel', 'Bootstrap', 'MySQL'],
+    url: 'https://lms.tnyi.co.id/',
+    image: '/img/projects/tnyi-lms-1.webp',
+    images: [
+      '/img/projects/tnyi-lms-1.webp',
+      '/img/projects/tnyi-lms-2.webp',
+    ],
+    problem: {
+      id: 'Lembaga pengembangan budaya dan kepemimpinan The New You Institute membutuhkan portal belajar khusus bagi peserta program untuk mengakses kursus, e-book, event, hingga sertifikat secara terpusat.',
+      en: 'The New You Institute needed a dedicated learning portal for program participants to access courses, e-books, events, and certificates in one place.',
+    },
+    solution: {
+      id: 'Mengembangkan dan memelihara TNYI LMS lengkap dengan katalog kursus online, perpustakaan e-book, jadwal event, artikel, serta penerbitan sertifikat peserta.',
+      en: 'Built and maintained the TNYI LMS featuring online course catalogs, an e-book library, event schedules, articles, and automated participant certificates.',
+    },
+    impact: {
+      id: [
+        'Menjadi pusat pembelajaran resmi bagi klien dan peserta pelatihan kepemimpinan TNYI.',
+        'Memudahkan distribusi materi kursus, e-book, dan sertifikat secara digital.',
+        'Dikelola dan dipelihara secara berkelanjutan untuk mendukung program pelatihan jarak jauh.',
+      ],
+      en: [
+        'Serves as the official learning hub for TNYI leadership and culture training clients.',
+        'Streamlines digital distribution of courses, e-books, and participant certificates.',
+        'Continuously maintained to support remote corporate training cohorts.',
+      ],
+    },
+  },
+  {
+    title: 'Platform Digital Invoice Codero.id',
+    tag: 'FinTech & E-Commerce',
+    date: '2023-12-01',
+    year: '2023',
+    stack: ['Laravel', 'MySQL', 'Tailwind'],
+    url: '',
+    image: '/img/projects/codero.webp',
+    problem: {
+      id: 'Bisnis sering kewalahan membuat tagihan B2C maupun B2B secara manual dan melacak status pembayaran dari berbagai kanal transfer.',
+      en: 'Businesses struggled to issue B2C and B2B invoices manually while reconciling payment statuses across multiple channels.',
+    },
+    solution: {
+      id: 'Membangun platform invoice digital untuk transaksi B2C & B2B yang terhubung dengan payment gateway serta dilengkapi dasbor analitik pemasukan.',
+      en: 'Built a digital invoicing platform supporting B2C and B2B billing integrated with a payment gateway and revenue analytics dashboard.',
+    },
+    impact: {
+      id: [
+        'Proses pembuatan hingga pengiriman tagihan ke pelanggan berjalan lebih cepat.',
+        'Status pembayaran terpantau otomatis tanpa pengecekan mutasi satu per satu.',
+        'Memudahkan pemilik bisnis membaca ringkasan performa penagihan melalui grafik analitik.',
+      ],
+      en: [
+        'Speeds up invoice creation and delivery to both retail and corporate clients.',
+        'Automates payment status tracking without manual bank reconciliation.',
+        'Gives business owners clear billing insights via built-in analytics.',
+      ],
+    },
+  },
+  {
+    title: 'Manajemen Stok & Penjualan Pisang Keju Haji Kadap',
+    tag: 'SaaS & POS',
+    date: '2023-10-01',
+    year: '2023',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/hajikadap.webp',
+    problem: {
+      id: 'Outlet kuliner dengan volume transaksi harian tinggi kesulitan mencocokkan keluar-masuk stok bahan, catatan pengeluaran, dan laporan omzet harian.',
+      en: 'A high-volume culinary outlet struggled to reconcile daily ingredient stock, expenses, and sales turnover.',
+    },
+    solution: {
+      id: 'Membangun sistem operasional outlet untuk mencatat penjualan harian, pergerakan stok bahan, biaya pengeluaran, serta grafik laporan laba-rugi.',
+      en: 'Built an outlet operations system tracking daily sales, ingredient inventory, operational expenses, and financial summary charts.',
+    },
+    impact: {
+      id: [
+        'Pemilik usaha dapat memantau stok bahan dan omzet harian secara akurat.',
+        'Mencegah selisih kas antara catatan penjualan dan pengeluaran outlet.',
+        'Laporan grafik membantu evaluasi performa penjualan tiap periode.',
+      ],
+      en: [
+        'Enables accurate daily tracking of ingredient stock and outlet revenue.',
+        'Reduces cash discrepancies between sales and operational expenses.',
+        'Visual reports help evaluate sales trends across periods.',
+      ],
+    },
+  },
+  {
+    title: 'Website Donasi Online YCHI',
+    tag: 'Corporate & Catalog',
+    date: '2023-08-01',
+    year: '2023',
+    stack: ['Laravel', 'MySQL', 'Tailwind'],
+    url: '',
+    image: '/img/projects/ychi.webp',
+    problem: {
+      id: 'Yayasan Cinta Harapan Indonesia membutuhkan kanal resmi agar donatur mudah berdonasi, mengikuti program galang dana, dan membaca laporan kegiatan yayasan.',
+      en: 'Yayasan Cinta Harapan Indonesia needed an official platform making it easy for donors to contribute, join fundraising campaigns, and follow foundation updates.',
+    },
+    solution: {
+      id: 'Membangun website donasi online dengan fitur galang dana, berita kegiatan, informasi event sosial, dan artikel edukasi dalam satu portal.',
+      en: 'Built an online donation platform featuring fundraising campaigns, activity news, social event listings, and educational articles.',
+    },
+    impact: {
+      id: [
+        'Mempermudah donatur berpartisipasi dalam program galang dana secara transparan.',
+        'Menjadi pusat informasi resmi kegiatan dan publikasi yayasan.',
+        'Meningkatkan jangkauan kampanye sosial ke masyarakat luas.',
+      ],
+      en: [
+        'Makes it easy for donors to contribute transparently to fundraising programs.',
+        'Serves as the official hub for foundation news and social activities.',
+        'Expands the reach of community fundraising campaigns.',
+      ],
+    },
+  },
+  {
+    title: 'Online Learning Platform Bariskoding.com',
+    tag: 'EdTech Innovation',
+    date: '2023-06-01',
+    year: '2023',
+    stack: ['Laravel', 'Vue', 'Tailwind'],
+    url: '',
+    image: '/img/projects/bariskoding.webp',
+    problem: {
+      id: 'Pembelajar pemrograman membutuhkan wadah lokal yang menyajikan e-book praktis, artikel teknis, serta showcase solusi digital yang mudah diikuti.',
+      en: 'Aspiring developers needed an accessible local hub offering practical e-books, technical articles, and digital solution guides.',
+    },
+    solution: {
+      id: 'Membangun platform belajar bariskoding.com dengan katalog e-book, portal artikel pemrograman, serta etalase layanan solusi digital.',
+      en: 'Built the bariskoding.com learning platform with an e-book catalog, programming articles hub, and digital solutions showcase.',
+    },
+    impact: {
+      id: [
+        'Menyediakan referensi belajar pemrograman berbahasa Indonesia yang terstruktur.',
+        'Memudahkan pembaca mengakses e-book dan tutorial teknis dalam satu tempat.',
+        'Menjadi media berbagi pengetahuan sekaligus portofolio solusi digital.',
+      ],
+      en: [
+        'Provides structured Indonesian-language programming learning resources.',
+        'Gives readers one place to access e-books and technical tutorials.',
+        'Serves as both a knowledge-sharing hub and digital solution showcase.',
+      ],
+    },
+  },
+  {
+    title: 'Platform CBT (Computer Based Test)',
+    tag: 'EdTech Innovation',
+    date: '2023-03-01',
+    year: '2023',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/cbt.webp',
+    problem: {
+      id: 'Pelaksanaan ujian berbasis kertas membutuhkan waktu lama untuk koreksi manual dan rentan kesalahan rekap nilai siswa per kelas.',
+      en: 'Paper-based exams required lengthy manual grading and were prone to score compilation errors across classes.',
+    },
+    solution: {
+      id: 'Mengembangkan platform Computer Based Test (CBT) untuk pengelolaan kelas, bank soal, pelaksanaan ujian online, penilaian otomatis, dan cetak laporan hasil.',
+      en: 'Built a Computer Based Test (CBT) platform managing classes, question banks, online exams, automated grading, and score reports.',
+    },
+    impact: {
+      id: [
+        'Nilai ujian siswa langsung keluar otomatis begitu sesi ujian selesai.',
+        'Menghemat waktu guru dalam menyusun soal dan merekap rapor nilai.',
+        'Mengurangi penggunaan kertas serta meminimalkan kesalahan input nilai.',
+      ],
+      en: [
+        'Exam scores are calculated automatically as soon as students finish.',
+        'Saves teachers time on test preparation and grade compilation.',
+        'Reduces paper usage and manual grading errors.',
+      ],
+    },
+  },
+  {
+    title: 'Mitra Point Management System Slimsure',
+    tag: 'Enterprise System',
+    date: '2022-11-01',
+    year: '2022',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/slimsure.webp',
+    problem: {
+      id: 'Pengelolaan jaringan mitra penjualan dan perhitungan poin reward dari tiap transaksi sering memakan waktu jika masih direkap secara manual.',
+      en: 'Managing a reseller partner network and calculating reward points per transaction was slow and error-prone when tracked manually.',
+    },
+    solution: {
+      id: 'Membangun sistem manajemen mitra yang mencatat transaksi penjualan, menghitung akumulasi poin otomatis, mengelola klaim reward, serta menampilkan grafik performa.',
+      en: 'Built a partner management system tracking sales transactions, calculating reward points automatically, managing redemptions, and visualizing performance.',
+    },
+    impact: {
+      id: [
+        'Perhitungan poin dan pencairan reward mitra berjalan transparan dan akurat.',
+        'Tim manajemen dapat memantau kontribusi transaksi tiap mitra lewat grafik.',
+        'Meningkatkan motivasi mitra karena status poin dapat dilihat secara langsung.',
+      ],
+      en: [
+        'Ensures transparent and accurate point calculations and reward redemptions.',
+        'Gives management clear visibility into partner sales performance.',
+        'Boosts partner engagement with real-time point tracking.',
+      ],
+    },
+  },
+  {
+    title: 'SIHAWAS Kab. Barito Kuala',
+    tag: 'Enterprise System',
+    date: '2022-09-01',
+    year: '2022',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/sihawas.webp',
+    problem: {
+      id: 'Proses pengumpulan dokumen Laporan Hasil Pengawasan (LHP), verifikasi tindak lanjut, dan evaluasi antar instansi di daerah masih berjalan lambat berbasis berkas fisik.',
+      en: 'Collecting inspection reports (LHP), verifying follow-ups, and evaluating compliance across local government units was slow when handled on paper.',
+    },
+    solution: {
+      id: 'Membangun sistem pengawasan daerah SIHAWAS untuk unggah dokumen LHP, alur verifikasi, pemantauan evaluasi, serta grafik ringkasan status tindak lanjut.',
+      en: 'Built the SIHAWAS regional oversight system for LHP document uploads, verification workflows, evaluation tracking, and compliance summary charts.',
+    },
+    impact: {
+      id: [
+        'Mempercepat proses pelaporan dan verifikasi dokumen LHP antar unit kerja.',
+        'Riwayat evaluasi dan status tindak lanjut tersimpan rapi dalam arsip digital.',
+        'Pimpinan daerah dapat memantau capaian pengawasan melalui grafik ringkas.',
+      ],
+      en: [
+        'Speeds up LHP submission and verification across government departments.',
+        'Keeps evaluation histories and follow-up statuses neatly archived digitally.',
+        'Gives regional leadership clear oversight via summary charts.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Rekam Medis Puskesmas Tambarangan',
+    tag: 'Enterprise System',
+    date: '2022-06-01',
+    year: '2022',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/rekammedis.webp',
+    problem: {
+      id: 'Pencatatan data pasien, riwayat diagnosa, dan penyusunan laporan layanan puskesmas masih bergantung pada arsip kertas yang menyulitkan pencarian riwayat berobat.',
+      en: 'Patient records, diagnosis histories, and clinic service reports relied on paper files, making it slow to retrieve medical histories.',
+    },
+    solution: {
+      id: 'Membangun aplikasi rekam medis untuk mendata pasien, mencatat hasil pemeriksaan dan diagnosa, serta menghasilkan laporan kunjungan puskesmas secara terstruktur.',
+      en: 'Built a medical records application managing patient profiles, examination & diagnosis logs, and structured clinic visit reports.',
+    },
+    impact: {
+      id: [
+        'Pencarian riwayat berobat dan diagnosa pasien berlangsung jauh lebih cepat.',
+        'Membantu tenaga kesehatan menyusun laporan bulanan puskesmas dengan rapi.',
+        'Mengurangi risiko berkas rekam medis hilang atau rusak.',
+      ],
+      en: [
+        'Makes retrieving patient visit and diagnosis histories much faster.',
+        'Helps healthcare staff compile monthly clinic reports accurately.',
+        'Reduces the risk of lost or damaged paper medical records.',
+      ],
+    },
+  },
+  {
+    title: 'Simple Course Microservices Architecture',
+    tag: 'EdTech Innovation',
+    date: '2022-04-01',
+    year: '2022',
+    stack: ['Laravel', 'React', 'Node.js', 'MySQL'],
+    url: '',
+    image: '/img/projects/simple-course.webp',
+    problem: {
+      id: 'Diperlukan model platform kursus online dengan layanan terpisah antara manajemen pengguna, katalog kelas, dan antarmuka frontend agar tiap bagian bisa dikembangkan mandiri.',
+      en: 'Needed an online course platform separating user services, course catalogs, and the frontend client so each module could evolve independently.',
+    },
+    solution: {
+      id: 'Merancang arsitektur microservices sederhana yang menghubungkan layanan autentikasi, API kursus, dan antarmuka web modern dalam satu alur belajar.',
+      en: 'Designed a clean microservices architecture connecting separate authentication, course API, and web frontend services into one learning flow.',
+    },
+    impact: {
+      id: [
+        'Memisahkan tanggung jawab antar layanan sehingga lebih mudah di-scale secara terpisah.',
+        'Menjadi blueprint praktis penerapan komunikasi antar-service untuk platform edukasi.',
+        'Memberikan pengalaman akses materi kursus yang ringan bagi pengguna.',
+      ],
+      en: [
+        'Decouples service responsibilities so each component can scale independently.',
+        'Serves as a practical blueprint for multi-service communication in EdTech.',
+        'Delivers a fast, responsive course browsing experience.',
+      ],
+    },
+  },
+  {
+    title: 'Sekolah Juara by Guruinovatif.id',
+    tag: 'EdTech Innovation',
+    date: '2022-02-01',
+    year: '2022',
+    stack: ['Laravel', 'Vue', 'MySQL'],
+    url: '',
+    image: '/img/projects/sekolah-juara.webp',
+    problem: {
+      id: 'Dinas pendidikan dan manajemen sekolah membutuhkan pantauan terpusat terhadap aktivitas belajar siswa dan progres pelatihan guru di banyak sekolah sekaligus.',
+      en: 'Education offices and school leaders needed centralized visibility into student learning activity and teacher training progress across multiple schools.',
+    },
+    solution: {
+      id: 'Membangun portal Sekolah Juara yang menyajikan grafik monitoring belajar siswa, keaktifan guru, serta ringkasan performa sekolah untuk dinas terkait.',
+      en: 'Built the Sekolah Juara portal presenting student learning metrics, teacher engagement charts, and school-wide summaries for education authorities.',
+    },
+    impact: {
+      id: [
+        'Sekolah dan dinas pendidikan dapat memantau progres belajar dalam satu dasbor.',
+        'Data siswa, guru, dan capaian program tersaji dalam grafik yang mudah dibaca.',
+        'Mempercepat evaluasi mutu pembelajaran lintas sekolah binaan.',
+      ],
+      en: [
+        'Schools and education offices monitor learning progress from a unified dashboard.',
+        'Presents student, teacher, and program metrics in clear visual charts.',
+        'Speeds up quality evaluations across participating schools.',
+      ],
+    },
+  },
+  {
+    title: 'Platform HAFECS Representatif',
+    tag: 'EdTech Innovation',
+    date: '2021-11-01',
+    year: '2021',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/hreps.webp',
+    problem: {
+      id: 'Koordinator program pendidikan di berbagai daerah membutuhkan alat untuk melaporkan progres pendampingan guru, mengunggah dokumen kegiatan, dan memantau capaian target.',
+      en: 'Regional education coordinators needed a way to report teacher mentoring progress, upload activity documents, and track target milestones.',
+    },
+    solution: {
+      id: 'Membangun platform HAFECS Representatif untuk pelaporan progres lapangan, unggah dokumen pendukung, serta visualisasi grafik laporan bagi tim pusat.',
+      en: 'Built the HAFECS Representative platform for field progress reporting, document uploads, and visual performance dashboards for central teams.',
+    },
+    impact: {
+      id: [
+        'Memudahkan perwakilan daerah mengirim laporan progres dan bukti dokumen secara online.',
+        'Tim pusat dapat langsung memantau perkembangan tiap wilayah lewat grafik laporan.',
+        'Menggantikan pelaporan manual berbasis file yang tersebar di email atau chat.',
+      ],
+      en: [
+        'Makes it easy for regional representatives to submit progress reports and documents online.',
+        'Enables central teams to track regional performance via visual dashboards.',
+        'Replaces scattered email and chat-based manual reporting.',
+      ],
+    },
+  },
+  {
+    title: 'GIBS Teacher Assessment Apps',
+    tag: 'EdTech Innovation',
+    date: '2021-08-01',
+    year: '2021',
+    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/gibs-assessment.webp',
+    problem: {
+      id: 'Global Islamic Boarding School (GIBS) membutuhkan sistem evaluasi terstruktur untuk mengukur kompetensi guru serta menghasilkan laporan hasil asesmen secara cepat.',
+      en: 'Global Islamic Boarding School (GIBS) needed a structured evaluation system to assess teacher competencies and generate assessment reports quickly.',
+    },
+    solution: {
+      id: 'Mengembangkan aplikasi asesmen guru yang memfasilitasi pengisian tes evaluasi kompetensi hingga penyusunan laporan hasil penilaian secara otomatis.',
+      en: 'Developed a teacher assessment app facilitating competency evaluations and automated result report generation.',
+    },
+    impact: {
+      id: [
+        'Menstandarkan proses evaluasi kompetensi guru di lingkungan sekolah.',
+        'Laporan hasil asesmen langsung tersedia rapi untuk bahan pembinaan manajemen.',
+        'Menghemat waktu tim akademik dalam mengolah skor evaluasi.',
+      ],
+      en: [
+        'Standardizes teacher competency evaluations across the school.',
+        'Generates clean assessment reports ready for management coaching.',
+        'Saves academic teams time in compiling evaluation scores.',
+      ],
+    },
+  },
+  {
+    title: 'Landing Page GampangJualan.id',
+    tag: 'Corporate & Catalog',
+    date: '2021-04-01',
+    year: '2021',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/gampangjualan.webp',
+    problem: {
+      id: 'Produk digital untuk pelaku jualan online membutuhkan halaman penawaran yang informatif dan ringan agar calon pengguna cepat memahami manfaat layanan.',
+      en: 'A digital product for online sellers needed a clear, lightweight landing page so prospective users could quickly understand its value.',
+    },
+    solution: {
+      id: 'Membangun landing page GampangJualan.id dengan struktur informasi produk yang jelas, formulir interaksi cepat, serta pengelolaan konten dasar.',
+      en: 'Built the GampangJualan.id landing page with clear product messaging, responsive inquiry forms, and basic content management.',
+    },
+    impact: {
+      id: [
+        'Menyajikan informasi fitur dan keunggulan produk secara ringkas bagi calon pelanggan.',
+        'Tampilan responsif dan ringan diakses dari perangkat mobile.',
+        'Mendukung konversi pengunjung ke kontak pendaftaran layanan.',
+      ],
+      en: [
+        'Presents product features and benefits concisely for prospective customers.',
+        'Lightweight and responsive across mobile devices.',
+        'Supports visitor conversion into service inquiries.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Pendataan Batubara CV. Binuang Mitra Mandiri',
+    tag: 'Industrial Fleet Management',
+    date: '2020-11-01',
+    year: '2020',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/batubara.webp',
+    problem: {
+      id: 'Pencatatan ritase keluar-masuk angkutan batubara di lapangan masih dilakukan manual sehingga rekap tonase harian rawan selisih.',
+      en: 'Field recording of incoming and outgoing coal haulage was done manually, making daily tonnage summaries prone to discrepancies.',
+    },
+    solution: {
+      id: 'Membangun aplikasi pendataan keluar-masuk batubara untuk mencatat armada, tonase muatan, waktu perjalanan, dan laporan rekapitulasi harian.',
+      en: 'Built a coal haulage tracking application logging fleet movements, payload tonnage, timestamps, and daily summary reports.',
+    },
+    impact: {
+      id: [
+        'Mempermudah pencatatan dan pengecekan ulang volume batubara keluar-masuk.',
+        'Rekap laporan harian dan bulanan tersedia lebih cepat bagi manajemen.',
+        'Mengurangi kesalahan pencatatan manual di pos lapangan.',
+      ],
+      en: [
+        'Simplifies logging and auditing of incoming and outgoing coal volumes.',
+        'Delivers faster daily and monthly tonnage reports to management.',
+        'Reduces manual recording errors at field checkpoints.',
+      ],
+    },
+  },
+  {
+    title: 'Sistem Pendukung Keputusan Metode SAW',
+    tag: 'Enterprise System',
+    date: '2020-08-01',
+    year: '2020',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/spk-saw.webp',
+    problem: {
+      id: 'Penilaian kandidat atau alternatif dengan banyak kriteria dan bobot sering menimbulkan subjektivitas jika dihitung manual tanpa standar pembobotan.',
+      en: 'Evaluating candidates or alternatives across multiple weighted criteria often led to subjectivity when calculated manually.',
+    },
+    solution: {
+      id: 'Mengimplementasikan Sistem Pendukung Keputusan berbasis metode Simple Additive Weighting (SAW) untuk normalisasi nilai kriteria dan perankingan otomatis.',
+      en: 'Implemented a Decision Support System using the Simple Additive Weighting (SAW) method for criteria normalization and automated ranking.',
+    },
+    impact: {
+      id: [
+        'Menghasilkan peringkat keputusan yang objektif dan transparan sesuai bobot kriteria.',
+        'Mempercepat proses kalkulasi normalisasi matriks dibandingkan hitung manual.',
+        'Memudahkan pengambil keputusan meninjau perbandingan skor tiap alternatif.',
+      ],
+      en: [
+        'Produces objective, transparent rankings aligned with criteria weights.',
+        'Eliminates manual matrix normalization calculations.',
+        'Helps decision-makers compare candidate scores clearly.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi E-Voting Pemilihan Umum',
+    tag: 'Enterprise System',
+    date: '2020-05-01',
+    year: '2020',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/evoting.webp',
+    problem: {
+      id: 'Pemilihan ketua OSIS, BEM, maupun kepala desa secara konvensional membutuhkan biaya cetak surat suara dan waktu penghitungan suara yang lama.',
+      en: 'Conventional elections for student councils and village leaders required costly ballot printing and time-consuming manual vote counting.',
+    },
+    solution: {
+      id: 'Membangun aplikasi E-Voting berbasis web untuk verifikasi pemilih, pemungutan suara sekali pilih, dan penghitungan suara real-time.',
+      en: 'Built a web-based E-Voting application supporting voter verification, single-cast ballots, and real-time vote tallying.',
+    },
+    impact: {
+      id: [
+        'Hasil perolehan suara langsung terlihat akurat begitu masa pemilihan ditutup.',
+        'Mencegah suara ganda melalui validasi akun pemilih.',
+        'Menghemat biaya logistik dan waktu panitia pemilihan.',
+      ],
+      en: [
+        'Displays accurate vote counts immediately once polling closes.',
+        'Prevents duplicate voting through voter account validation.',
+        'Saves logistics costs and committee counting time.',
+      ],
+    },
+  },
+  {
+    title: 'Sistem E-Learning Politeknik Hasnur',
+    tag: 'EdTech Innovation',
+    date: '2020-02-01',
+    year: '2020',
+    stack: ['CodeIgniter', 'MySQL'],
+    url: '',
+    image: '/img/projects/elearning-polihasnur.webp',
+    problem: {
+      id: 'Dosen dan mahasiswa membutuhkan sarana digital untuk berbagi materi kuliah, mengumpulkan tugas, serta melaksanakan ujian online di luar tatap muka kelas.',
+      en: 'Lecturers and students needed a digital channel to share course materials, submit assignments, and conduct online exams outside the classroom.',
+    },
+    solution: {
+      id: 'Mengembangkan sistem E-Learning kampus dengan fitur repositori materi kuliah, unggah tugas mahasiswa, serta modul ujian online.',
+      en: 'Developed a campus E-Learning system featuring a course material repository, student assignment uploads, and an online exam module.',
+    },
+    impact: {
+      id: [
+        'Materi perkuliahan tersimpan rapi dan dapat diunduh mahasiswa kapan saja.',
+        'Pengumpulan tugas dan ujian berjalan tertib dengan batas waktu terpantau.',
+        'Mendukung kelancaran proses belajar-mengajar jarak jauh di lingkungan kampus.',
+      ],
+      en: [
+        'Keeps lecture materials neatly organized and downloadable anytime.',
+        'Ensures orderly assignment submissions and timed online exams.',
+        'Supported smooth remote learning operations across the campus.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Perpustakaan SMAN 12 Banjarmasin',
+    tag: 'EdTech Innovation',
+    date: '2019-12-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/perpustakaan-sman12.webp',
+    problem: {
+      id: 'Pencatatan katalog buku, peminjaman, pengembalian, dan denda keterlambatan di perpustakaan sekolah masih dilakukan menggunakan buku induk manual.',
+      en: 'Book cataloging, borrowing, returns, and late-fee tracking at the school library were still handled in manual ledger books.',
+    },
+    solution: {
+      id: 'Membangun aplikasi perpustakaan sekolah untuk mendata koleksi buku, transaksi pinjam-kembali siswa, serta laporan stok buku secara digital.',
+      en: 'Built a school library application managing book inventories, student borrowing & return transactions, and digital stock reports.',
+    },
+    impact: {
+      id: [
+        'Petugas perpustakaan dapat melacak buku yang sedang dipinjam dan tanggal jatuh tempo dengan cepat.',
+        'Pencarian ketersediaan judul buku oleh siswa menjadi lebih praktis.',
+        'Rekap laporan sirkulasi buku tersusun otomatis tanpa tulis tangan.',
+      ],
+      en: [
+        'Librarians can quickly track borrowed books and due dates.',
+        'Makes searching book availability much easier for students.',
+        'Generates circulation reports automatically without manual ledgers.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Kepegawaian & Jadwal Mengajar SMAN 12 Banjarmasin',
+    tag: 'EdTech Innovation',
+    date: '2019-11-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/kepegawaian-sman12.webp',
+    problem: {
+      id: 'Pengaturan jadwal mengajar guru lintas kelas dan pendataan arsip kepegawaian sekolah sering mengalami bentrok jadwal saat disusun secara manual.',
+      en: 'Scheduling teacher classes across rooms and managing school staff records manually often led to timetable conflicts.',
+    },
+    solution: {
+      id: 'Membangun sistem kepegawaian dan penjadwalan mengajar untuk mengelola data guru, pembagian jam pelajaran, serta laporan jadwal per kelas.',
+      en: 'Built a staff and teaching-schedule system managing teacher profiles, lesson allocations, and class timetables.',
+    },
+    impact: {
+      id: [
+        'Mengurangi risiko bentrok jam mengajar guru antar kelas.',
+        'Data riwayat kepegawaian guru dan staf tersimpan terstruktur.',
+        'Jadwal mengajar mudah dicetak dan dibagikan di awal semester.',
+      ],
+      en: [
+        'Reduces scheduling conflicts across teachers and classrooms.',
+        'Keeps teacher and staff employment records neatly structured.',
+        'Makes printing and distributing semester timetables effortless.',
+      ],
+    },
+  },
+  {
+    title: 'Sistem Arsip Surat Menyurat PDAM Kuala Kapuas',
+    tag: 'Enterprise System',
+    date: '2019-09-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/arsipsurat-pdam.webp',
+    problem: {
+      id: 'Pencarian kembali surat masuk dan surat keluar di instansi sering memakan waktu lama karena masih disimpan di map fisik tanpa indeks digital.',
+      en: 'Retrieving incoming and outgoing official letters took too long when stored solely in physical folders without digital indexing.',
+    },
+    solution: {
+      id: 'Membangun aplikasi pengarsipan surat menyurat untuk mencatat nomor agenda, disposisi, lampiran digital surat masuk/keluar, dan pencarian cepat.',
+      en: 'Built a correspondence archiving app logging agenda numbers, dispositions, scanned letter attachments, and fast search.',
+    },
+    impact: {
+      id: [
+        'Surat lama dapat ditemukan dalam hitungan detik berdasarkan nomor, tanggal, atau perihal.',
+        'Riwayat surat masuk dan keluar tersimpan aman dalam arsip digital.',
+        'Mempercepat proses administrasi dan disposisi antar bagian di PDAM.',
+      ],
+      en: [
+        'Old letters can be located in seconds by number, date, or subject.',
+        'Keeps incoming and outgoing correspondence safely archived digitally.',
+        'Speeds up administrative routing and dispositions across departments.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Manajemen Kurikulum 2013 SDN Pasar Lama 6',
+    tag: 'EdTech Innovation',
+    date: '2019-07-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL'],
+    url: '',
+    image: '/img/projects/manajemen-k13.webp',
+    problem: {
+      id: 'Penilaian Kurikulum 2013 yang mencakup aspek sikap, pengetahuan, dan keterampilan membutuhkan banyak perhitungan bobot yang melelahkan bagi wali kelas.',
+      en: 'Kurikulum 2013 grading across attitude, knowledge, and skill components required tedious weighted calculations for homeroom teachers.',
+    },
+    solution: {
+      id: 'Membangun aplikasi manajemen penilaian K13 untuk menginput nilai harian, menghitung nilai akhir otomatis sesuai rubrik, dan menyiapkan rekap rapor.',
+      en: 'Built a Kurikulum 2013 grading app to record daily scores, compute weighted final grades automatically, and prepare report card summaries.',
+    },
+    impact: {
+      id: [
+        'Meringankan beban administrasi wali kelas saat periode pengisian rapor.',
+        'Perhitungan nilai K13 menjadi konsisten dan minim kesalahan hitung.',
+        'Data nilai siswa terdokumentasi rapi per semester dan tahun ajaran.',
+      ],
+      en: [
+        'Reduces administrative workload for teachers during report card periods.',
+        'Ensures consistent, error-free Kurikulum 2013 grade calculations.',
+        'Archives student grades neatly per semester and academic year.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Request Digitaliz Yayasan Hasnur Centre',
+    tag: 'Collaboration Tool',
+    date: '2019-05-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/request-digitaliz.webp',
+    problem: {
+      id: 'Permintaan dukungan TI, desain, maupun pengembangan sistem dari berbagai unit di Yayasan Hasnur Centre sebelumnya masuk lewat chat sehingga sulit diprioritaskan.',
+      en: 'IT, design, and software requests from various Yayasan Hasnur Centre units previously arrived via chat, making prioritization hard to track.',
+    },
+    solution: {
+      id: 'Membangun sistem tiket permintaan layanan internal (Request Digitaliz) agar setiap unit dapat mengajukan kebutuhan dan memantau status pengerjaannya.',
+      en: 'Built an internal service-request ticketing portal (Request Digitaliz) so every unit could submit needs and track fulfillment status.',
+    },
+    impact: {
+      id: [
+        'Seluruh permintaan dukungan digital antar unit tercatat rapi dengan status progres yang jelas.',
+        'Memudahkan tim Digitaliz mengatur prioritas dan distribusi pekerjaan.',
+        'Menghilangkan risiko permintaan tugas yang terlewat di tengah percakapan chat.',
+      ],
+      en: [
+        'Logs all cross-unit digital support requests with clear progress statuses.',
+        'Helps the Digitaliz team prioritize and allocate workloads.',
+        'Eliminates missed requests buried in chat threads.',
+      ],
+    },
+  },
+  {
+    title: 'Manajemen Penjualan Sparepart PT. Rezeki Cahya AMHA',
+    tag: 'SaaS & POS',
+    date: '2019-03-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/sparepart-amha.webp',
+    problem: {
+      id: 'Toko dan distributor suku cadang dengan ribuan item sparepart kesulitan mengecek sisa stok per kode barang dan mencetak nota penjualan dengan cepat.',
+      en: 'A spare-parts distributor handling thousands of SKUs struggled to check stock by part code and issue sales invoices quickly.',
+    },
+    solution: {
+      id: 'Membangun sistem penjualan dan inventaris sparepart untuk pencarian kode barang, transaksi kasir, pembaruan stok otomatis, dan laporan penjualan.',
+      en: 'Built a spare-parts sales and inventory system with part-code lookup, cashier billing, automatic stock updates, and sales reports.',
+    },
+    impact: {
+      id: [
+        'Staf penjualan dapat mengecek ketersediaan suku cadang dan harga dalam hitungan detik.',
+        'Stok berkurang otomatis setiap terjadi transaksi penjualan.',
+        'Laporan omzet dan barang terlaris tersaji rapi untuk pembelian ulang.',
+      ],
+      en: [
+        'Sales staff can verify part availability and pricing in seconds.',
+        'Inventory deducts automatically with every completed sale.',
+        'Provides clear revenue and fast-moving item reports for restocking.',
+      ],
+    },
+  },
+  {
+    title: 'Sistem Pendukung Keputusan Metode Weighted Product (WP)',
+    tag: 'Enterprise System',
+    date: '2018-12-01',
+    year: '2018',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/spk-wp.webp',
+    problem: {
+      id: 'Proses seleksi kepala desa atau kandidat berdasarkan banyak indikator penilaian membutuhkan metode perankingan yang konsisten dan dapat dipertanggungjawabkan.',
+      en: 'Selecting candidates across multiple evaluation indicators required a consistent, auditable ranking methodology.',
+    },
+    solution: {
+      id: 'Mengembangkan Sistem Pendukung Keputusan menggunakan metode Weighted Product (WP) untuk menghitung vektor bobot dan menentukan peringkat kandidat otomatis.',
+      en: 'Developed a Decision Support System applying the Weighted Product (WP) method to compute weighted vectors and rank candidates automatically.',
+    },
+    impact: {
+      id: [
+        'Memberikan hasil perankingan objektif berdasarkan bobot tiap kriteria penilaian.',
+        'Mempercepat proses seleksi dibandingkan perhitungan manual di spreadsheet.',
+        'Memudahkan panitia menjelaskan dasar keputusan kepada pihak terkait.',
+      ],
+      en: [
+        'Delivers objective candidate rankings based on defined criterion weights.',
+        'Speeds up selection compared to manual spreadsheet formulas.',
+        'Helps committees explain evaluation outcomes transparently.',
+      ],
+    },
+  },
+  {
+    title: 'Manajemen Penjualan Bahan Bangunan Toko Mentaya',
+    tag: 'SaaS & POS',
+    date: '2018-10-01',
+    year: '2018',
+    stack: ['CodeIgniter', 'MySQL'],
+    url: '',
+    image: '/img/projects/toko-mentaya.webp',
+    problem: {
+      id: 'Penjualan bahan bangunan dengan beragam satuan barang (sak, lembar, meter, pcs) sering menyulitkan kasir dalam menghitung nota dan memantau stok gudang.',
+      en: 'Selling construction materials across varied units (bags, sheets, meters, pcs) made billing and warehouse stock tracking difficult for cashiers.',
+    },
+    solution: {
+      id: 'Membangun aplikasi kasir dan stok toko bahan bangunan untuk mencatat transaksi penjualan, data barang, pemasok, dan laporan keuangan harian.',
+      en: 'Built a building-supplies POS and inventory app tracking sales transactions, item catalogs, suppliers, and daily financial reports.',
+    },
+    impact: {
+      id: [
+        'Transaksi di kasir lebih cepat dengan pencarian barang dan cetak nota langsung.',
+        'Stok barang di toko dan gudang terpantau lebih tertib.',
+        'Pemilik toko mendapatkan rekap penjualan harian secara akurat.',
+      ],
+      en: [
+        'Speeds up checkout with quick item lookup and instant receipt printing.',
+        'Keeps store and warehouse stock levels better organized.',
+        'Gives the store owner accurate daily sales summaries.',
+      ],
+    },
+  },
+  {
+    title: 'Aplikasi Manajemen Data Cafe (Absensi, Kasir & Gaji)',
+    tag: 'SaaS & POS',
+    date: '2018-07-01',
+    year: '2018',
+    stack: ['CodeIgniter', 'MySQL', 'Bootstrap'],
+    url: '',
+    image: '/img/projects/ci-cafe.webp',
+    problem: {
+      id: 'Pengelola kafe kecil-menengah kesulitan menggabungkan catatan absensi karyawan shift, penjualan menu harian, dan perhitungan gaji bulanan.',
+      en: 'Small-to-medium cafe owners struggled to connect shift attendance logs, daily menu sales, and monthly staff payroll.',
+    },
+    solution: {
+      id: 'Membangun aplikasi manajemen kafe terpadu yang mencakup absensi karyawan, pencatatan penjualan kasir, serta rekap penggajian dalam satu sistem.',
+      en: 'Built an integrated cafe management app combining staff attendance, cashier sales logging, and payroll summaries in one system.',
+    },
+    impact: {
+      id: [
+        'Menyatukan operasional harian kafe dari kasir hingga absensi staf.',
+        'Perhitungan gaji karyawan menjadi lebih cepat karena langsung merujuk data kehadiran.',
+        'Memudahkan pemilik memantau pemasukan dan performa menu terlaris.',
+      ],
+      en: [
+        'Unifies daily cafe operations from cashier sales to staff attendance.',
+        'Speeds up payroll calculation directly from recorded attendance data.',
+        'Helps owners monitor revenue and top-selling menu items.',
+      ],
+    },
+  },
+  {
+    title: 'UI Design Website Adver.id',
+    tag: 'UI/UX Design',
+    date: '2018-04-01',
+    year: '2018',
+    stack: ['Figma'],
+    url: '',
+    image: '/img/projects/adver-figma.webp',
+    problem: {
+      id: 'Platform periklanan digital Adver.id membutuhkan rancangan antarmuka visual yang modern dan terstruktur sebelum memasuki tahap pengembangan kode.',
+      en: 'Digital advertising platform Adver.id needed a modern, well-structured visual interface design before moving into frontend engineering.',
+    },
+    solution: {
+      id: 'Merancang desain UI website Adver.id lengkap dengan hirarki informasi layanan, tata letak responsif, dan komponen visual yang siap diimplementasikan tim developer.',
+      en: 'Designed the complete UI for the Adver.id website with clear service hierarchy, responsive layouts, and developer-ready visual components.',
+    },
+    impact: {
+      id: [
+        'Menjadi acuan visual utama bagi tim developer selama proses implementasi.',
+        'Menampilkan identitas layanan Adver.id secara bersih dan profesional.',
+        'Mempercepat validasi alur tampilan dengan pemangku kepentingan sebelum coding.',
+      ],
+      en: [
+        'Served as the primary visual blueprint for developers during implementation.',
+        'Presents Adver.id’s service identity cleanly and professionally.',
+        'Speeds up layout validation with stakeholders prior to coding.',
       ],
     },
   },
