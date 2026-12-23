@@ -474,7 +474,13 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Vue', 'Pinia', 'Leaflet', 'Tailwind'],
     url: 'https://seva.spinotek.com/',
-    image: '',
+    image: '/img/projects/seva-transport-1.webp',
+    images: [
+      '/img/projects/seva-transport-1.webp',
+      '/img/projects/seva-transport-2.webp',
+      '/img/projects/seva-transport-3.webp',
+      '/img/projects/seva-transport-4.webp',
+    ],
     problem: {
       id: 'Operasional transportasi membutuhkan sistem pemantauan rute, verifikasi dokumen QR, serta pelaporan perjalanan yang terintegrasi dan akurat.',
       en: 'Transport operations required an integrated system for route mapping, QR-based verification, and automated PDF trip reporting.',

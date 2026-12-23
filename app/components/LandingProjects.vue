@@ -76,7 +76,7 @@ const { t, localize } = useLang()
                 class="relative aspect-[16/10] lg:aspect-auto lg:absolute lg:inset-0 bg-white rounded-[28px] overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.10)] transition-all duration-500 group-hover:rotate-0 group-hover:-translate-y-1"
                 :class="index % 2 === 0 ? '-rotate-1' : 'rotate-1'"
               >
-                <NuxtImg v-if="project.image" :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover" />
+                <NuxtImg v-if="project.image || project.images?.[0]" :src="project.image || project.images?.[0]" :alt="project.title" loading="lazy" class="w-full h-full object-contain bg-brand-surface-muted" />
                 <div v-else class="absolute inset-0 flex items-center justify-center bg-brand-surface-muted">
                   <i class="devicon-laravel-plain text-[96px] text-brand-primary/15"></i>
                 </div>

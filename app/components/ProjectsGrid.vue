@@ -32,11 +32,11 @@ const { t, lang, localize } = useLang()
           <!-- Unified Card Thumbnail -->
           <div class="relative aspect-[16/10] bg-brand-surface-muted overflow-hidden">
             <NuxtImg
-              v-if="project.image"
-              :src="project.image"
+              v-if="project.image || project.images?.[0]"
+              :src="project.image || project.images?.[0]"
               :alt="project.title"
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
             />
             <div
               v-else
@@ -66,6 +66,14 @@ const { t, lang, localize } = useLang()
 
             <span class="absolute bottom-3 left-3 w-7 h-7 rounded-lg bg-brand-primary/90 text-brand-accent flex items-center justify-center shadow-sm">
               <i class="fa-solid fa-terminal text-[10px]"></i>
+            </span>
+
+            <span
+              v-if="project.images && project.images.length > 1"
+              class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-ink/80 text-white text-[10px] font-bold shadow-sm backdrop-blur-xs"
+            >
+              <i class="fa-regular fa-images text-[9px]"></i>
+              <span>{{ project.images.length }}</span>
             </span>
           </div>
 

@@ -44,6 +44,7 @@ export interface Project {
   stack?: string[]
   url: string
   image: string
+  images?: string[]
   problem: Localized<string>
   solution: Localized<string>
   impact: Localized<string[]>
