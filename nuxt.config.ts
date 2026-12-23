@@ -23,7 +23,18 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        prefetchOn: {
+          interaction: true,
+          visibility: true,
+        },
+      },
+    },
+  },
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'en' },
       link: [

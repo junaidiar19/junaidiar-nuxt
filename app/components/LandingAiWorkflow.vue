@@ -51,7 +51,7 @@ const truthPillars = computed(() => [
       <span>&lt;ai_workflow /&gt;</span>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <!-- Left: Casual Editorial Copy & Compact Chips -->
         <div class="lg:col-span-6 text-outfit">

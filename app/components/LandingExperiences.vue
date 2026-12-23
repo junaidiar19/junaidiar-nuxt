@@ -51,7 +51,7 @@ const formatYearRange = (periodText: string): string => {
 
 <template>
   <section id="experiences" class="py-24 lg:py-28 bg-white relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-6">
+    <div data-aos="fade-up" class="max-w-6xl mx-auto px-6">
       <!-- Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-outfit">
         <div class="max-w-2xl">

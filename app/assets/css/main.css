@@ -88,6 +88,19 @@ body {
   animation: marquee-up 28s linear infinite;
 }
 
+/* Soft & snappy page transitions */
+.page-enter-active {
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.page-leave-active {
+  transition: opacity 110ms ease-in, transform 110ms ease-in;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
 .animate-marquee-down {
   animation: marquee-down 32s linear infinite;
 }

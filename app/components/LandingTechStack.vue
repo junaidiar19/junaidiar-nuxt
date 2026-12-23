@@ -45,7 +45,7 @@ const devopsItems: StackItem[] = [
 
 <template>
   <section id="tech-stack" class="py-20 lg:py-24 bg-brand-surface-muted/60">
-    <div class="max-w-6xl mx-auto px-6">
+    <div data-aos="fade-up" class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 text-outfit">
         <div>
           <UiSectionBadge :label="t.aboutPage.techStackBadge" variant="primary" class="mb-3" />

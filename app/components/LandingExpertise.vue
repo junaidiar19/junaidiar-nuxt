@@ -62,7 +62,7 @@ const pillars = computed(() => [
       <span>&lt;four_pillars /&gt;</span>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         <!-- Left Sticky Header -->
         <div class="lg:col-span-4 lg:sticky lg:top-28">

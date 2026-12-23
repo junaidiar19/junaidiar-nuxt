@@ -1,11 +1,25 @@
 <script setup lang="ts">
+const route = useRoute()
 const { t } = useLang()
 const { contact } = usePortfolio()
 
 type ToolId = 'qr' | 'whatsapp' | 'password' | 'image' | 'wordCounter' | 'pomodoro'
 
-const activeTool = ref<ToolId>('qr')
+const validTools: ToolId[] = ['qr', 'whatsapp', 'password', 'image', 'wordCounter', 'pomodoro']
+
+const activeTool = ref<ToolId>(
+  validTools.includes(route.query.tool as ToolId) ? (route.query.tool as ToolId) : 'qr',
+)
 const qrInitialValue = ref('')
+
+watch(
+  () => route.query.tool,
+  (next) => {
+    if (validTools.includes(next as ToolId)) {
+      activeTool.value = next as ToolId
+    }
+  },
+)
 
 const toolItems = computed<{ id: ToolId; label: string; icon: string }[]>(() => [
   { id: 'qr', label: t.value.toolsPage.tabs.qr, icon: 'fa-solid fa-qrcode' },

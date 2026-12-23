@@ -10,7 +10,7 @@ const { t } = useLang()
 
 <template>
   <section id="contact" class="py-16 lg:py-24 bg-brand-surface">
-    <div class="max-w-7xl mx-auto px-6">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6">
       <div class="relative overflow-hidden rounded-[40px] bg-brand-primary text-white p-8 sm:p-14 lg:p-20 shadow-[0_24px_60px_rgba(17,57,45,0.16)]">
         <!-- Subtle Tech Blueprint Grid & Glow -->
         <div

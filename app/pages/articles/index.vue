@@ -11,12 +11,17 @@ const selectedCategory = ref('ALL')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
 
-const { data: articles } = await useAsyncData('all-articles', () =>
-  queryCollection('articles')
-    .select('path', 'title', 'description', 'category', 'tags', 'date', 'readTime', 'published')
-    .where('published', '=', true)
-    .order('date', 'DESC')
-    .all(),
+const { data: articles } = await useAsyncData(
+  'all-articles',
+  () =>
+    queryCollection('articles')
+      .select('path', 'title', 'description', 'category', 'tags', 'date', 'readTime', 'published')
+      .where('published', '=', true)
+      .order('date', 'DESC')
+      .all(),
+  {
+    getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  },
 )
 
 const categories = computed(() => {

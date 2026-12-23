@@ -23,7 +23,7 @@ const { t } = useLang()
       <span>&lt;latest_notes /&gt;</span>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
         <div class="max-w-2xl text-outfit">
           <UiSectionBadge :label="t.homeArticles.badge" variant="primary" class="mb-4" />

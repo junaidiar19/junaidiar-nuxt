@@ -2,6 +2,7 @@
 const route = useRoute()
 const { lang, setLang, t } = useLang()
 const mobileMenuOpen = ref(false)
+const quickSearchOpen = ref(false)
 const scrolled = ref(false)
 
 const isActiveRoute = (to: string) => {
@@ -14,6 +15,12 @@ const handleScroll = () => {
 }
 
 const handleKeydown = (event: KeyboardEvent) => {
+  if ((event.metaKey || event.ctrlKey) && event.key === '/') {
+    event.preventDefault()
+    mobileMenuOpen.value = false
+    quickSearchOpen.value = !quickSearchOpen.value
+    return
+  }
   if (event.key === 'Escape' && mobileMenuOpen.value) {
     mobileMenuOpen.value = false
   }
@@ -79,8 +86,20 @@ onUnmounted(() => {
         </NuxtLink>
       </div>
 
-      <!-- Language Switcher, Pill CTA & Mobile Trigger -->
-      <div class="flex items-center space-x-3 relative z-[100]">
+      <!-- Language Switcher, Quick Search, Pill CTA & Mobile Trigger -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3 relative z-[100]">
+        <button
+          type="button"
+          aria-label="Quick Search (Ctrl+/)"
+          class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-brand-ink-muted hover:text-brand-primary shadow-2xs transition-colors cursor-pointer"
+          @click="quickSearchOpen = true"
+        >
+          <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          <span class="hidden md:inline font-mono text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
+            ⌘/
+          </span>
+        </button>
+
         <div class="hidden sm:flex bg-brand-surface-muted p-1 rounded-full items-center">
           <button
             type="button"
@@ -196,5 +215,7 @@ onUnmounted(() => {
         </div>
       </div>
     </Transition>
+
+    <QuickSearchModal :open="quickSearchOpen" @close="quickSearchOpen = false" />
   </header>
 </template>

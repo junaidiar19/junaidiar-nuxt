@@ -82,7 +82,7 @@ onUnmounted(() => {
     ></div>
 
     <!-- Top: Editorial Header & Controls -->
-    <div class="max-w-7xl mx-auto px-6 relative z-10 mb-12">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10 mb-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div class="max-w-2xl text-outfit">
           <UiSectionBadge :label="t.activities.badge" variant="dark" class="mb-5" />

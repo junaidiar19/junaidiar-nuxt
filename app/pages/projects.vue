@@ -1,11 +1,23 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
 
+const route = useRoute()
 const { t } = useLang()
 const { projects, contact } = usePortfolio()
 
 const selectedTag = ref('ALL')
 const selectedProject = ref<Project | null>(null)
+
+watch(
+  () => route.query.project,
+  (title) => {
+    if (typeof title === 'string' && title) {
+      const match = projects.find(p => p.title === title)
+      if (match) selectedProject.value = match
+    }
+  },
+  { immediate: true },
+)
 
 const tags = computed(() => {
   const uniqueTags = Array.from(new Set(projects.map(p => p.tag)))

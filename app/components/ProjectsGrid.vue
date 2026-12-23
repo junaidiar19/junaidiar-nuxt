@@ -17,7 +17,7 @@ const { t, lang, localize } = useLang()
 
 <template>
   <section class="pt-6 pb-20 lg:pt-8 lg:pb-24 bg-brand-surface">
-    <div class="max-w-7xl mx-auto px-6">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
         <article
           v-for="(project, index) in projects"

@@ -30,7 +30,7 @@ const shelves = computed(() => {
 
 <template>
   <section id="bookshelf" class="py-24 lg:py-28 bg-brand-surface relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <!-- Header + Category Filter (Stacked cleanly so title isn't squeezed) -->
       <div class="mb-12 text-outfit">
         <div class="max-w-3xl mb-6">

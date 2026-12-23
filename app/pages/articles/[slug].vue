@@ -23,12 +23,17 @@ if (!article.value) {
   })
 }
 
-const { data: allArticles } = await useAsyncData('article-nav-list', () =>
-  queryCollection('articles')
-    .select('path', 'title', 'category', 'readTime', 'date')
-    .where('published', '=', true)
-    .order('date', 'DESC')
-    .all(),
+const { data: allArticles } = await useAsyncData(
+  'article-nav-list',
+  () =>
+    queryCollection('articles')
+      .select('path', 'title', 'category', 'readTime', 'date')
+      .where('published', '=', true)
+      .order('date', 'DESC')
+      .all(),
+  {
+    getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  },
 )
 
 const currentIndex = computed(() =>

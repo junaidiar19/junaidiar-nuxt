@@ -37,7 +37,7 @@ const { t, localize } = useLang()
       <span>&lt;case_studies /&gt;</span>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div v-if="showHeader" class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
         <div class="text-outfit">
           <UiSectionBadge :label="t.projects.badge" variant="primary" class="mb-4" />

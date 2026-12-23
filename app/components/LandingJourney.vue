@@ -19,7 +19,7 @@ const { t } = useLang()
       style="background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px); background-size: 28px 28px;"
     ></div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
         <!-- Left: Staggered Casual 3 Expertise with Dashed Connectors -->
         <div class="lg:col-span-5 order-2 lg:order-1">

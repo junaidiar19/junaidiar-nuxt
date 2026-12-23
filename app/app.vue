@@ -10,6 +10,7 @@ useHead({
 
 <template>
   <div>
+    <NuxtLoadingIndicator color="var(--color-brand-accent)" :height="3" />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
