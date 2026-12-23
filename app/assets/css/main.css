@@ -23,16 +23,13 @@
   --font-editorial: 'Instrument Serif', Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   font-family: var(--font-body);
   color: var(--color-brand-ink);
   background-color: var(--color-brand-surface);
   background-image: radial-gradient(rgba(22, 27, 24, 0.06) 1px, transparent 1px);
   background-size: 26px 26px;
+  overflow-x: clip;
 }
 
 h1,

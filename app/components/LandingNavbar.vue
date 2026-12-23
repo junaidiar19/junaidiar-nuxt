@@ -51,8 +51,8 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
-    :class="scrolled ? 'bg-brand-surface/90 backdrop-blur-xl py-3 shadow-[0_8px_30px_rgba(22,27,24,0.06)]' : 'bg-transparent py-5'"
+    class="fixed top-0 inset-x-0 z-50 transition-[padding,background-color,box-shadow] duration-200"
+    :class="scrolled ? 'bg-brand-surface/95 py-3 shadow-[0_8px_30px_rgba(22,27,24,0.06)]' : 'bg-transparent py-5'"
   >
     <nav aria-label="Primary" class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <!-- Brand Logo -->
