@@ -105,11 +105,11 @@ onUnmounted(() => {
 
           <!-- Experience Card -->
           <div
-            class="relative overflow-hidden rounded-[32px] p-6 sm:p-9 border transition-all duration-500"
+            class="relative overflow-hidden rounded-[32px] p-6 sm:p-9 transition-all duration-500"
             :class="
               activeIndex === index
-                ? 'bg-[#FCF9F3] border-brand-primary/25 shadow-[0_14px_40px_rgba(17,57,45,0.07)]'
-                : 'bg-brand-surface border-brand-ink/8 hover:border-brand-primary/20'
+                ? 'bg-[#FCF9F3] shadow-[0_14px_40px_rgba(17,57,45,0.07)]'
+                : 'bg-brand-surface'
             "
           >
             <!-- Left Interactive Accent Strip -->
@@ -128,9 +128,9 @@ onUnmounted(() => {
             </span>
 
             <!-- Company Header -->
-            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-ink/10">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5">
               <div class="flex items-center space-x-4">
-                <div v-if="exp.logo" class="w-14 h-14 shrink-0 bg-brand-surface rounded-2xl border border-brand-ink/10 p-2.5 flex items-center justify-center shadow-sm">
+                <div v-if="exp.logo" class="w-14 h-14 shrink-0 bg-white rounded-2xl p-2.5 flex items-center justify-center shadow-sm">
                   <NuxtImg :src="exp.logo" :alt="exp.company" loading="lazy" class="max-w-full max-h-full object-contain" />
                 </div>
                 <div v-else class="w-14 h-14 shrink-0 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary">
