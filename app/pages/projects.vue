@@ -49,44 +49,44 @@ useSeoMeta({
             </p>
           </div>
 
-          <!-- Right: Casual Tech Stats Card -->
+          <!-- Right: Subtle Casual Tech Stats Card -->
           <div class="lg:w-5/12">
-            <div class="bg-brand-primary text-white rounded-[28px] p-6 sm:p-7 relative overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.14)] rotate-1 hover:rotate-0 transition-transform duration-300">
+            <div class="bg-white text-brand-ink rounded-[28px] p-6 sm:p-7 relative overflow-hidden shadow-[0_10px_30px_rgba(17,57,45,0.06)] rotate-1 hover:rotate-0 transition-transform duration-300">
               <div
                 class="absolute -bottom-6 -right-6 w-28 h-28 opacity-15 pointer-events-none"
-                style="background-image: radial-gradient(var(--color-brand-accent) 1.5px, transparent 1.5px); background-size: 10px 10px;"
+                style="background-image: radial-gradient(var(--color-brand-primary) 1.5px, transparent 1.5px); background-size: 10px 10px;"
               ></div>
 
-              <!-- Casual Terminal Top Bar -->
+              <!-- Subtle Terminal Top Bar -->
               <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center space-x-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
-                  <span class="ml-2 font-mono text-[11px] text-white/55">~/projects</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/25"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/15"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/10"></span>
+                  <span class="ml-2 font-mono text-[11px] text-brand-ink-muted/70">~/projects</span>
                 </div>
-                <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-white/10 font-mono text-[10px] text-brand-accent">
-                  <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
+                <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-brand-surface font-mono text-[10px] text-brand-primary">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
                   <span>{{ t.projectsPage.terminalStatus }}</span>
                 </span>
               </div>
 
-              <!-- Playful Tilted Stat Pills -->
+              <!-- Calm Tilted Stat Pills -->
               <div class="flex flex-wrap items-center gap-3.5">
-                <div class="flex-1 min-w-[130px] bg-brand-accent text-brand-ink rounded-2xl px-4 py-3.5 -rotate-1 shadow-sm">
-                  <div class="text-3xl font-black font-mono leading-none mb-1">
+                <div class="flex-1 min-w-[130px] bg-brand-surface rounded-2xl px-4 py-3.5 -rotate-1">
+                  <div class="text-3xl font-black font-mono text-brand-primary leading-none mb-1">
                     {{ String(projects.length).padStart(2, '0') }}+
                   </div>
-                  <div class="text-xs font-extrabold tracking-tight">
+                  <div class="text-xs font-bold text-brand-ink-muted tracking-tight">
                     {{ t.projectsPage.statsProjectsLabel }}
                   </div>
                 </div>
 
-                <div class="flex-1 min-w-[130px] bg-white/12 text-white rounded-2xl px-4 py-3.5 rotate-1">
-                  <div class="text-3xl font-black font-mono text-brand-accent leading-none mb-1">
+                <div class="flex-1 min-w-[130px] bg-brand-surface rounded-2xl px-4 py-3.5 rotate-1">
+                  <div class="text-3xl font-black font-mono text-brand-ink leading-none mb-1">
                     {{ String(tags.length - 1).padStart(2, '0') }}
                   </div>
-                  <div class="text-xs font-semibold text-white/85">
+                  <div class="text-xs font-bold text-brand-ink-muted tracking-tight">
                     {{ t.projectsPage.statsCategoriesLabel }}
                   </div>
                 </div>
