@@ -114,7 +114,7 @@ useSeoMeta({
       ></div>
     </div>
 
-    <article v-if="article" class="pt-28 pb-20 lg:pt-36 lg:pb-24">
+    <article v-if="article" class="pt-24 pb-20 lg:pt-28 lg:pb-24">
       <div class="max-w-7xl mx-auto px-6">
         <!-- Top Actions -->
         <div class="flex flex-wrap items-center justify-between gap-4 mb-10">

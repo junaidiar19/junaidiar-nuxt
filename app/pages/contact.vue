@@ -63,27 +63,19 @@ useSeoMeta({
 </script>
 
 <template>
-  <main>
-    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-      <!-- Subtle Tech Monospace Ornaments -->
-      <div class="hidden lg:flex items-center space-x-2 absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
-        <i class="fa-solid fa-terminal text-[10px]"></i>
-        <span>&lt;say_hello /&gt;</span>
-      </div>
-
-      <div class="max-w-6xl mx-auto px-6 relative z-10">
-        <!-- Casual Editorial Header -->
-        <div class="max-w-3xl mb-14 text-outfit">
-          <UiSectionBadge :label="t.contactPage.badge" variant="primary" class="mb-5" />
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-ink tracking-tight leading-[1.1] mb-5">
-            <span>{{ t.contactPage.titlePrefix }}</span>
-            <span class="editorial-highlight">{{ t.contactPage.titleHighlight }}</span>
-          </h1>
-          <p class="font-editorial italic text-2xl sm:text-3xl text-brand-primary leading-snug">
-            {{ t.contactPage.subtitle }}
-          </p>
-        </div>
-
+  <main class="bg-brand-surface">
+    <UiPageHero
+      :badge="t.contactPage.badge"
+      badge-variant="primary"
+      :title-prefix="t.contactPage.titlePrefix"
+      :title-highlight="t.contactPage.titleHighlight"
+      :subtitle="t.contactPage.subtitle"
+      subtitle-editorial
+      ornament-text="<say_hello />"
+      max-width-class="max-w-6xl"
+      bottom-padding-class="pb-20 lg:pb-28"
+    >
+      <template #bottom>
         <!-- Bento Contact Hub -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           <!-- Left Featured Deep Forest Card -->
@@ -168,7 +160,7 @@ useSeoMeta({
             </a>
           </div>
         </div>
-      </div>
-    </section>
+      </template>
+    </UiPageHero>
   </main>
 </template>

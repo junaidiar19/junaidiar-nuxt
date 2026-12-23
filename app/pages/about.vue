@@ -14,9 +14,9 @@ useSeoMeta({
 <template>
   <main>
     <!-- Section 1: Open Editorial Magazine About Me -->
-    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+    <section class="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
       <!-- Subtle Tech Monospace Ornaments -->
-      <div class="hidden lg:block absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+      <div class="hidden lg:block absolute top-24 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
         &lt;about_me /&gt;
       </div>
       <div class="hidden lg:block absolute bottom-10 left-10 font-mono text-xs text-brand-primary/20 select-none pointer-events-none">

@@ -32,25 +32,16 @@ useSeoMeta({
 
 <template>
   <main class="bg-brand-surface">
-    <section class="pt-28 pb-20 lg:pt-36 lg:pb-24 relative overflow-hidden">
-      <!-- Subtle Tech Monospace Ornament -->
-      <div class="hidden lg:flex items-center space-x-2 absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
-        <i class="fa-solid fa-wrench text-[10px]"></i>
-        <span>&lt;tools /&gt;</span>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <!-- Casual Editorial Header -->
-        <div class="max-w-3xl mb-10 text-outfit">
-          <UiSectionBadge :label="t.toolsPage.badge" variant="muted" class="mb-5" />
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-ink tracking-tight leading-[1.08] mb-4">
-            {{ t.toolsPage.titlePrefix }}<span class="editorial-highlight">{{ t.toolsPage.titleHighlight }}</span>
-          </h1>
-          <p class="text-base sm:text-lg text-brand-ink-muted leading-relaxed">
-            {{ t.toolsPage.subtitle }}
-          </p>
-        </div>
-
+    <UiPageHero
+      :badge="t.toolsPage.badge"
+      :title-prefix="t.toolsPage.titlePrefix"
+      :title-highlight="t.toolsPage.titleHighlight"
+      :subtitle="t.toolsPage.subtitle"
+      ornament-text="<tools />"
+      ornament-icon="fa-solid fa-wrench"
+      bottom-padding-class="pb-20 lg:pb-24"
+    >
+      <template #bottom>
         <!-- Compact 6-Tool Chip Switcher -->
         <div class="flex flex-wrap gap-2.5 mb-8">
           <button
@@ -95,8 +86,8 @@ useSeoMeta({
             <ToolsToolPomodoroTimer v-else-if="activeTool === 'pomodoro'" />
           </Transition>
         </div>
-      </div>
-    </section>
+      </template>
+    </UiPageHero>
 
     <LandingCta :contact="contact" />
   </main>
