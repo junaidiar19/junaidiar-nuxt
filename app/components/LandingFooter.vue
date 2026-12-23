@@ -33,13 +33,8 @@ const scrollToTop = () => {
         <!-- Brand & Location -->
         <div>
           <div class="flex flex-wrap items-center gap-3 mb-3">
-            <NuxtLink to="/" class="flex items-center space-x-2.5 group">
-              <div class="w-9 h-9 rounded-xl overflow-hidden bg-brand-primary p-1.5 shadow-sm group-hover:scale-105 transition-transform">
-                <img src="/favicon.png" alt="Junaidi" class="w-full h-full object-contain rounded">
-              </div>
-              <span class="text-xl font-black text-brand-ink tracking-tight">
-                Junaidi<span class="text-brand-primary">.</span>
-              </span>
+            <NuxtLink to="/">
+              <BrandLogo />
             </NuxtLink>
 
             <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white text-[11px] font-bold text-brand-ink-muted shadow-xs">

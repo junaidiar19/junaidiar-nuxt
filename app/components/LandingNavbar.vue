@@ -56,13 +56,8 @@ onUnmounted(() => {
   >
     <nav aria-label="Primary" class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <!-- Brand Logo -->
-      <NuxtLink to="/" class="flex items-center space-x-2.5 group relative z-[100]">
-        <div class="w-9 h-9 bg-brand-primary rounded-xl p-1.5 shadow-sm group-hover:scale-105 transition-transform duration-300">
-          <img src="/favicon.png" alt="Junaidi" class="w-full h-full rounded object-contain">
-        </div>
-        <span class="text-xl font-black text-brand-ink tracking-tight">
-          Junaidi<span class="text-brand-primary">.</span>
-        </span>
+      <NuxtLink to="/" class="relative z-[100]">
+        <BrandLogo />
       </NuxtLink>
 
       <!-- Clean Desktop Text Navigation -->
