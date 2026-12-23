@@ -52,7 +52,7 @@ export interface HeroSlide {
 }
 
 export interface NavItem {
-  to: '/' | '/about' | '/projects' | '/articles' | '/contact'
+  to: '/' | '/about' | '/projects' | '/tools' | '/articles' | '/contact'
   label: string
 }
 
@@ -77,6 +77,7 @@ export interface TranslationSchema {
   }
   hero: {
     available: string
+    greeting: string
     slides: HeroSlide[]
     intro: string
     ctaWork: string
@@ -84,6 +85,11 @@ export interface TranslationSchema {
     stayingIn: string
     yearsExperience: string
     projectsCompleted: string
+    hubs: {
+      showcase: { title: string; desc: string }
+      tools: { title: string; desc: string }
+      articles: { title: string; desc: string }
+    }
   }
   journey: {
     badge: string
@@ -170,6 +176,7 @@ export interface TranslationSchema {
     nav: {
       about: string
       projects: string
+      tools: string
       articles: string
       contact: string
     }
@@ -218,6 +225,43 @@ export interface TranslationSchema {
     emptyState: string
     backToArticles: string
     publishedOn: string
+  }
+  toolsPage: {
+    seoTitle: string
+    seoDescription: string
+    badge: string
+    title: string
+    subtitle: string
+    tabs: {
+      json: string
+      jwt: string
+      caseConverter: string
+    }
+    json: {
+      inputLabel: string
+      outputLabel: string
+      formatBtn: string
+      minifyBtn: string
+      copyBtn: string
+      copied: string
+      sampleBtn: string
+      clearBtn: string
+    }
+    jwt: {
+      inputLabel: string
+      placeholder: string
+      headerLabel: string
+      payloadLabel: string
+      sampleBtn: string
+    }
+    caseConverter: {
+      inputLabel: string
+      placeholder: string
+      slugLabel: string
+      snakeLabel: string
+      camelLabel: string
+      copyBtn: string
+    }
   }
   contactPage: {
     seoTitle: string

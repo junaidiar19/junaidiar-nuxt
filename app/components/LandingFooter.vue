@@ -34,6 +34,7 @@ const year = new Date().getFullYear()
         <nav class="flex flex-wrap gap-x-12 gap-y-4 text-xs font-black text-gray-400 uppercase tracking-[0.2em]">
           <NuxtLink to="/about" class="hover:text-white transition-colors">{{ t.footer.nav.about }}</NuxtLink>
           <NuxtLink to="/projects" class="hover:text-white transition-colors">{{ t.footer.nav.projects }}</NuxtLink>
+          <NuxtLink to="/tools" class="hover:text-white transition-colors">{{ t.footer.nav.tools }}</NuxtLink>
           <NuxtLink to="/articles" class="hover:text-white transition-colors">{{ t.footer.nav.articles }}</NuxtLink>
           <NuxtLink to="/contact" class="hover:text-white transition-colors">{{ t.footer.nav.contact }}</NuxtLink>
         </nav>

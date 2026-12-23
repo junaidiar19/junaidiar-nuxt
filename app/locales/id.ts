@@ -13,6 +13,7 @@ export const id: TranslationSchema = {
       { to: '/', label: 'Beranda' },
       { to: '/about', label: 'Tentang' },
       { to: '/projects', label: 'Proyek' },
+      { to: '/tools', label: 'Tools' },
       { to: '/articles', label: 'Artikel' },
       { to: '/contact', label: 'Kontak' },
     ],
@@ -23,6 +24,7 @@ export const id: TranslationSchema = {
   },
   hero: {
     available: 'Tersedia untuk Proyek Baru',
+    greeting: 'Halo, saya Junaidi A. Rahman 👋',
     slides: [
       { title: 'Software Engineer', desc: 'Membangun Sistem ', accent: 'Andal' },
       { title: 'Backend Developer', desc: 'Merancang API ', accent: 'yang Skalabel' },
@@ -35,6 +37,11 @@ export const id: TranslationSchema = {
     stayingIn: 'Sedang Berada Di',
     yearsExperience: 'Tahun\nPengalaman',
     projectsCompleted: 'Proyek\nSelesai',
+    hubs: {
+      showcase: { title: 'Showcase', desc: 'Sistem produksi & studi kasus' },
+      tools: { title: 'Dev Tools', desc: 'Utilitas cepat sisi klien' },
+      articles: { title: 'Artikel', desc: 'Catatan engineering & leadership' },
+    },
   },
   journey: {
     badge: 'TENTANG SAYA',
@@ -158,6 +165,7 @@ export const id: TranslationSchema = {
     nav: {
       about: 'Tentang',
       projects: 'Proyek',
+      tools: 'Tools',
       articles: 'Artikel',
       contact: 'Kontak',
     },
@@ -216,6 +224,45 @@ export const id: TranslationSchema = {
     emptyState: 'Belum ada artikel yang sesuai dengan pencarian atau kategori yang dipilih.',
     backToArticles: 'Kembali ke Semua Artikel',
     publishedOn: 'Diterbitkan',
+  },
+  toolsPage: {
+    seoTitle: 'Developer Tools — Junaidi Abdul Rahman',
+    seoDescription:
+      'Utilitas developer gratis yang berjalan 100% di browser: JSON Formatter & Validator, JWT Decoder, dan Slug/Case Converter.',
+    badge: 'DEV TOOLS',
+    title: 'Utilitas Praktis untuk Developer.',
+    subtitle:
+      'Alat bantu ringan tanpa tracking yang berjalan 100% lokal di browser Anda untuk mempercepat debugging dan formatting harian.',
+    tabs: {
+      json: 'JSON Formatter',
+      jwt: 'JWT Decoder',
+      caseConverter: 'Case & Slug',
+    },
+    json: {
+      inputLabel: 'Input JSON Mentah',
+      outputLabel: 'Hasil Format',
+      formatBtn: 'Format (2 spasi)',
+      minifyBtn: 'Minify',
+      copyBtn: 'Salin Hasil',
+      copied: 'Tersalin!',
+      sampleBtn: 'Muat Contoh',
+      clearBtn: 'Bersihkan',
+    },
+    jwt: {
+      inputLabel: 'Token JWT',
+      placeholder: 'Tempel token JWT eyJhbGci... di sini',
+      headerLabel: 'Header',
+      payloadLabel: 'Payload',
+      sampleBtn: 'Muat Contoh JWT',
+    },
+    caseConverter: {
+      inputLabel: 'Teks Input',
+      placeholder: 'cth. Modular Backend Architecture in Laravel',
+      slugLabel: 'URL Slug (kebab-case)',
+      snakeLabel: 'snake_case',
+      camelLabel: 'camelCase',
+      copyBtn: 'Salin',
+    },
   },
   contactPage: {
     seoTitle: 'Kontak — Junaidi Abdul Rahman',

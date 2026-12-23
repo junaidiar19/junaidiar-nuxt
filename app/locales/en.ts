@@ -13,6 +13,7 @@ export const en: TranslationSchema = {
       { to: '/', label: 'Home' },
       { to: '/about', label: 'About' },
       { to: '/projects', label: 'Projects' },
+      { to: '/tools', label: 'Tools' },
       { to: '/articles', label: 'Articles' },
       { to: '/contact', label: 'Contact' },
     ],
@@ -23,6 +24,7 @@ export const en: TranslationSchema = {
   },
   hero: {
     available: 'Available for New Projects',
+    greeting: "Hi, I'm Junaidi A. Rahman 👋",
     slides: [
       { title: 'Software Engineer', desc: 'Building ', accent: 'Reliable Systems' },
       { title: 'Backend Developer', desc: 'Designing ', accent: 'Scalable APIs' },
@@ -35,6 +37,11 @@ export const en: TranslationSchema = {
     stayingIn: 'Currently Staying In',
     yearsExperience: 'Years Of\nExperience',
     projectsCompleted: 'Projects\nCompleted',
+    hubs: {
+      showcase: { title: 'Showcase', desc: 'Production systems & case studies' },
+      tools: { title: 'Dev Tools', desc: 'Fast, client-side utilities' },
+      articles: { title: 'Articles', desc: 'Engineering & leadership notes' },
+    },
   },
   journey: {
     badge: 'ABOUT ME',
@@ -158,6 +165,7 @@ export const en: TranslationSchema = {
     nav: {
       about: 'About',
       projects: 'Projects',
+      tools: 'Tools',
       articles: 'Articles',
       contact: 'Contact',
     },
@@ -216,6 +224,45 @@ export const en: TranslationSchema = {
     emptyState: 'No articles matched your search or selected category.',
     backToArticles: 'Back to All Articles',
     publishedOn: 'Published',
+  },
+  toolsPage: {
+    seoTitle: 'Developer Tools — Junaidi Abdul Rahman',
+    seoDescription:
+      'Free, privacy-first client-side developer utilities: JSON Formatter & Validator, JWT Decoder, and Slug/Case Converter.',
+    badge: 'DEV TOOLS',
+    title: 'Practical Developer Utilities.',
+    subtitle:
+      'Lightweight, zero-tracking tools that run 100% locally in your browser to speed up daily debugging and formatting.',
+    tabs: {
+      json: 'JSON Formatter',
+      jwt: 'JWT Decoder',
+      caseConverter: 'Case & Slug',
+    },
+    json: {
+      inputLabel: 'Raw JSON Input',
+      outputLabel: 'Formatted Output',
+      formatBtn: 'Format (2 spaces)',
+      minifyBtn: 'Minify',
+      copyBtn: 'Copy Output',
+      copied: 'Copied!',
+      sampleBtn: 'Load Sample',
+      clearBtn: 'Clear',
+    },
+    jwt: {
+      inputLabel: 'JWT Token',
+      placeholder: 'Paste your eyJhbGci... JWT token here',
+      headerLabel: 'Decoded Header',
+      payloadLabel: 'Decoded Payload',
+      sampleBtn: 'Load Sample JWT',
+    },
+    caseConverter: {
+      inputLabel: 'Input Text',
+      placeholder: 'e.g. Modular Backend Architecture in Laravel',
+      slugLabel: 'URL Slug (kebab-case)',
+      snakeLabel: 'snake_case',
+      camelLabel: 'camelCase',
+      copyBtn: 'Copy',
+    },
   },
   contactPage: {
     seoTitle: 'Contact — Junaidi Abdul Rahman',
