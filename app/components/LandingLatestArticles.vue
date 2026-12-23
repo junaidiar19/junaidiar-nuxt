@@ -16,12 +16,18 @@ const { t } = useLang()
 </script>
 
 <template>
-  <section id="articles" class="py-28 bg-white relative">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="articles" class="py-24 lg:py-28 bg-white relative overflow-hidden">
+    <!-- Subtle Tech Monospace Ornament -->
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+      <i class="fa-solid fa-feather-pointed text-[10px]"></i>
+      <span>&lt;latest_notes /&gt;</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
         <div class="max-w-2xl text-outfit">
           <UiSectionBadge :label="t.homeArticles.badge" variant="primary" class="mb-4" />
-          <h2 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight mb-4">
+          <h2 class="text-4xl lg:text-5xl font-black text-brand-ink tracking-tight mb-4">
             {{ t.homeArticles.title }}
           </h2>
           <p class="text-brand-ink-muted text-lg">
@@ -42,32 +48,44 @@ const { t } = useLang()
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <NuxtLink
-          v-for="article in articles"
+          v-for="(article, index) in articles"
           :key="article.path"
           :to="article.path"
-          class="group bg-brand-surface rounded-[32px] p-7 border border-brand-ink/5 hover:bg-white hover:border-brand-primary/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+          class="group relative overflow-hidden bg-brand-surface rounded-[32px] p-7 hover:bg-[#FCF9F3] hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(17,57,45,0.08)] transition-all duration-300 flex flex-col justify-between"
         >
-          <div>
-            <div class="flex items-center justify-between gap-4 mb-5">
-              <span class="px-3 py-1 bg-brand-accent/40 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
+          <!-- Subtle Corner Blueprint Dot-Grid -->
+          <div
+            class="absolute top-0 right-0 w-28 h-28 opacity-[0.06] pointer-events-none"
+            style="background-image: radial-gradient(var(--color-brand-primary) 1.5px, transparent 1.5px); background-size: 12px 12px;"
+          ></div>
+
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <span class="px-3.5 py-1 bg-brand-accent/45 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
                 {{ article.category }}
               </span>
-              <span class="text-xs font-semibold text-brand-ink-muted">{{ article.readTime }}</span>
+              <span class="font-mono text-xs font-black text-brand-primary/35 group-hover:text-brand-primary transition-colors">
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
             </div>
 
             <h3 class="text-xl font-black text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
               {{ article.title }}
             </h3>
-            <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-3 mb-6">
+            <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-3 mb-8">
               {{ article.description }}
             </p>
           </div>
 
-          <div class="pt-5 border-t border-brand-ink/10 flex items-center justify-between text-xs font-bold">
-            <span class="text-brand-ink-muted">{{ article.date }}</span>
-            <span class="text-brand-primary inline-flex items-center space-x-2">
-              <span>{{ t.homeArticles.readArticle }}</span>
-              <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          <div class="relative z-10 flex items-center justify-between text-xs font-bold">
+            <div class="flex items-center space-x-2 text-brand-ink-muted font-mono text-[11px]">
+              <span>{{ article.date }}</span>
+              <span>&bull;</span>
+              <span>{{ article.readTime }}</span>
+            </div>
+
+            <span class="w-8 h-8 rounded-full bg-white group-hover:bg-brand-primary text-brand-ink group-hover:text-brand-accent flex items-center justify-center shadow-xs transition-colors">
+              <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-0.5 transition-transform"></i>
             </span>
           </div>
         </NuxtLink>
