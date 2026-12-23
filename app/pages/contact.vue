@@ -2,32 +2,16 @@
 const { t } = useLang()
 const { contact } = usePortfolio()
 
-const form = reactive({
-  name: '',
-  topic: '',
-  message: '',
-})
+const copied = ref(false)
 
-const composedBody = computed(() => {
-  const lines = [
-    form.name ? `Name: ${form.name}` : '',
-    form.topic ? `Topic: ${form.topic}` : '',
-    form.message ? `\n${form.message}` : '',
-  ].filter(Boolean)
-
-  return lines.join('\n')
-})
-
-const whatsappHref = computed(() => {
-  const text = composedBody.value || 'Hi Junaidi, I would like to discuss a project.'
-  return `${contact.whatsappUrl}?text=${encodeURIComponent(text)}`
-})
-
-const emailHref = computed(() => {
-  const subject = form.topic || 'Project / Consulting Inquiry'
-  const body = composedBody.value || 'Hi Junaidi,\n\nI would like to discuss...'
-  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-})
+const copyEmail = async () => {
+  if (!import.meta.client) return
+  await navigator.clipboard.writeText(contact.email)
+  copied.value = true
+  setTimeout(() => {
+    copied.value = false
+  }, 1800)
+}
 
 const channels = computed(() => [
   {
@@ -35,28 +19,37 @@ const channels = computed(() => [
     value: contact.whatsapp,
     href: contact.whatsappUrl,
     icon: 'fa-brands fa-whatsapp',
-    color: 'text-[#25D366] bg-emerald-50',
+    badgeClass: 'bg-emerald-50 text-[#25D366]',
   },
   {
     label: 'Email',
     value: contact.email,
     href: `mailto:${contact.email}`,
     icon: 'fa-solid fa-envelope',
-    color: 'text-[#FF2D20] bg-red-50',
+    badgeClass: 'bg-red-50 text-[#FF2D20]',
   },
   {
     label: 'LinkedIn',
     value: 'Junaidi Abdul Rahman',
     href: contact.linkedin,
     icon: 'fa-brands fa-linkedin-in',
-    color: 'text-[#0077B5] bg-sky-50',
+    badgeClass: 'bg-sky-50 text-[#0077B5]',
   },
   {
     label: 'GitHub',
     value: '@junaidiar19',
     href: contact.github,
     icon: 'fa-brands fa-github',
-    color: 'text-[#1a202c] bg-gray-100',
+    badgeClass: 'bg-brand-surface text-brand-ink',
+    spanFull: false,
+  },
+  {
+    label: 'Instagram',
+    value: '@junaidiar19',
+    href: contact.instagram,
+    icon: 'fa-brands fa-instagram',
+    badgeClass: 'bg-pink-50 text-[#E1306C]',
+    spanFull: true,
   },
 ])
 
@@ -71,125 +64,108 @@ useSeoMeta({
 
 <template>
   <main>
-    <section class="pt-28 pb-16 lg:pt-36 lg:pb-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-16 text-outfit">
-          <UiSectionBadge :label="t.contactPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
-            {{ t.contactPage.title }}
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+      <!-- Subtle Tech Monospace Ornaments -->
+      <div class="hidden lg:flex items-center space-x-2 absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+        <i class="fa-solid fa-terminal text-[10px]"></i>
+        <span>&lt;say_hello /&gt;</span>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <!-- Casual Editorial Header -->
+        <div class="max-w-3xl mb-14 text-outfit">
+          <UiSectionBadge :label="t.contactPage.badge" variant="primary" class="mb-5" />
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-ink tracking-tight leading-[1.1] mb-5">
+            <span>{{ t.contactPage.titlePrefix }}</span>
+            <span class="editorial-highlight">{{ t.contactPage.titleHighlight }}</span>
           </h1>
-          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
+          <p class="font-editorial italic text-2xl sm:text-3xl text-brand-primary leading-snug">
             {{ t.contactPage.subtitle }}
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <!-- Left: Availability & Direct Channels -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="p-8 rounded-[32px] bg-brand-primary text-white">
-              <div class="inline-flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-6">
+        <!-- Bento Contact Hub -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left Featured Deep Forest Card -->
+          <div class="lg:col-span-5 relative overflow-hidden rounded-[36px] bg-brand-primary text-white p-8 sm:p-10 flex flex-col justify-between gap-8 shadow-[0_20px_50px_rgba(17,57,45,0.16)]">
+            <!-- Blueprint Dot-Grid & Watermark -->
+            <div
+              class="absolute inset-0 opacity-[0.08] pointer-events-none"
+              style="background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px); background-size: 24px 24px;"
+            ></div>
+            <div class="absolute -right-6 -bottom-6 text-white/[0.06] pointer-events-none select-none">
+              <i class="fa-solid fa-mug-hot text-[9rem] -rotate-12"></i>
+            </div>
+
+            <div class="relative z-10 space-y-6">
+              <div class="inline-flex items-center space-x-2.5 bg-white/10 px-4 py-2 rounded-full text-[11px] font-bold tracking-widest uppercase">
                 <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
                 <span>{{ t.contactPage.availabilityBadge }}</span>
               </div>
-              <p class="text-xs font-black uppercase tracking-widest text-white/60 mb-2">
-                {{ t.contactPage.locationLabel }}
-              </p>
-              <p class="text-xl font-bold">{{ t.contactPage.locationValue }}</p>
+
+              <div>
+                <p class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-accent mb-1.5">
+                  {{ t.contactPage.locationLabel }}
+                </p>
+                <p class="text-xl sm:text-2xl font-black text-white leading-snug">
+                  {{ t.contactPage.locationValue }}
+                </p>
+              </div>
             </div>
 
-            <div class="p-8 rounded-[32px] bg-white border border-brand-ink/5 space-y-4">
-              <h2 class="text-lg font-black text-brand-ink mb-4">
-                {{ t.contactPage.directChannelsTitle }}
-              </h2>
-
+            <!-- 1-Click Direct Actions -->
+            <div class="relative z-10 flex flex-col gap-3">
               <a
-                v-for="ch in channels"
-                :key="ch.label"
-                :href="ch.href"
+                :href="contact.whatsappUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center space-x-4 p-4 rounded-2xl bg-brand-surface border border-brand-ink/5 hover:border-brand-primary/30 hover:shadow-md transition-all group"
+                class="inline-flex items-center justify-center space-x-3 pl-6 pr-3 py-3 bg-brand-accent text-brand-ink rounded-full font-bold text-sm hover:bg-white transition-colors shadow-md"
               >
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" :class="ch.color">
-                  <i :class="ch.icon" class="text-xl"></i>
-                </div>
-                <div class="min-w-0">
-                  <p class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted">{{ ch.label }}</p>
-                  <p class="text-sm font-bold text-brand-ink group-hover:text-brand-primary transition-colors truncate">
-                    {{ ch.value }}
-                  </p>
-                </div>
+                <span>{{ t.contactPage.whatsappCta }}</span>
+                <span class="w-7 h-7 rounded-full bg-brand-primary text-white flex items-center justify-center">
+                  <i class="fa-brands fa-whatsapp text-xs"></i>
+                </span>
               </a>
+
+              <button
+                type="button"
+                class="inline-flex items-center justify-center space-x-2.5 px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-full font-bold text-sm transition-colors"
+                @click="copyEmail"
+              >
+                <i :class="copied ? 'fa-solid fa-check text-brand-accent' : 'fa-regular fa-copy text-brand-accent'" class="text-xs"></i>
+                <span>{{ copied ? t.contactPage.copiedEmail : t.contactPage.copyEmail }}</span>
+              </button>
             </div>
           </div>
 
-          <!-- Right: Quick Message Builder -->
-          <div class="lg:col-span-7 bg-white rounded-[40px] p-8 lg:p-12 border border-brand-ink/5 shadow-sm">
-            <h2 class="text-2xl lg:text-3xl font-black text-brand-ink mb-2 tracking-tight">
-              {{ t.contactPage.quickMessageTitle }}
-            </h2>
-            <p class="text-brand-ink-muted text-sm mb-8">
-              {{ t.contactPage.quickMessageSubtitle }}
-            </p>
-
-            <div class="space-y-6">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <label class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">
-                    {{ t.contactPage.nameLabel }}
-                  </label>
-                  <input
-                    v-model="form.name"
-                    type="text"
-                    :placeholder="t.contactPage.namePlaceholder"
-                    class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 text-sm text-[#1a202c] focus:outline-none focus:border-[#FF2D20]"
-                  >
+          <!-- Right: 5 Sleek Uniform Channel Rows -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-3">
+            <a
+              v-for="ch in channels"
+              :key="ch.label"
+              :href="ch.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group bg-white rounded-[24px] px-5 py-4 shadow-xs hover:shadow-lg hover:translate-x-1 transition-all duration-300 flex items-center justify-between gap-4"
+            >
+              <div class="flex items-center space-x-4 min-w-0">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" :class="ch.badgeClass">
+                  <i :class="ch.icon" class="text-lg"></i>
                 </div>
-
-                <div>
-                  <label class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">
-                    {{ t.contactPage.topicLabel }}
-                  </label>
-                  <input
-                    v-model="form.topic"
-                    type="text"
-                    :placeholder="t.contactPage.topicPlaceholder"
-                    class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 text-sm text-[#1a202c] focus:outline-none focus:border-[#FF2D20]"
-                  >
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted">
+                    {{ ch.label }}
+                  </p>
+                  <p class="text-sm sm:text-base font-black text-brand-ink group-hover:text-brand-primary transition-colors truncate">
+                    {{ ch.value }}
+                  </p>
                 </div>
               </div>
 
-              <div>
-                <label class="block text-xs font-black uppercase tracking-widest text-gray-500 mb-2">
-                  {{ t.contactPage.messageLabel }}
-                </label>
-                <textarea
-                  v-model="form.message"
-                  rows="5"
-                  :placeholder="t.contactPage.messagePlaceholder"
-                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-gray-200 text-sm text-[#1a202c] focus:outline-none focus:border-[#FF2D20]"
-                ></textarea>
-              </div>
-
-              <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                <a
-                  :href="whatsappHref"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="flex-1 px-8 py-4 bg-brand-primary text-white rounded-full font-bold hover:bg-brand-primary-hover transition-all flex items-center justify-center space-x-3"
-                >
-                  <i class="fa-brands fa-whatsapp text-lg text-brand-accent"></i>
-                  <span>{{ t.contactPage.sendWhatsApp }}</span>
-                </a>
-                <a
-                  :href="emailHref"
-                  class="flex-1 px-8 py-4 bg-brand-accent text-brand-ink rounded-full font-bold hover:bg-brand-surface-muted transition-all flex items-center justify-center space-x-3"
-                >
-                  <i class="fa-solid fa-envelope text-lg"></i>
-                  <span>{{ t.contactPage.sendEmail }}</span>
-                </a>
-              </div>
-            </div>
+              <span class="w-9 h-9 rounded-full bg-brand-surface group-hover:bg-brand-primary text-brand-ink-muted group-hover:text-brand-accent flex items-center justify-center shrink-0 transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </a>
           </div>
         </div>
       </div>

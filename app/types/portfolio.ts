@@ -286,21 +286,14 @@ export interface TranslationSchema {
     seoTitle: string
     seoDescription: string
     badge: string
-    title: string
+    titlePrefix: string
+    titleHighlight: string
     subtitle: string
     availabilityBadge: string
     locationLabel: string
     locationValue: string
-    directChannelsTitle: string
-    quickMessageTitle: string
-    quickMessageSubtitle: string
-    nameLabel: string
-    namePlaceholder: string
-    topicLabel: string
-    topicPlaceholder: string
-    messageLabel: string
-    messagePlaceholder: string
-    sendWhatsApp: string
-    sendEmail: string
+    whatsappCta: string
+    copyEmail: string
+    copiedEmail: string
   }
 }
