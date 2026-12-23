@@ -173,13 +173,6 @@ export interface TranslationSchema {
   }
   footer: {
     tagline: string
-    nav: {
-      about: string
-      projects: string
-      tools: string
-      articles: string
-      contact: string
-    }
     rightsReserved: string
     craftedWith: string
   }

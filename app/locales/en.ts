@@ -162,13 +162,6 @@ export const en: TranslationSchema = {
   footer: {
     tagline:
       "Building tomorrow's digital solutions with engineering precision and an artistic touch.",
-    nav: {
-      about: 'About',
-      projects: 'Projects',
-      tools: 'Tools',
-      articles: 'Articles',
-      contact: 'Contact',
-    },
     rightsReserved: 'All Rights Reserved.',
     craftedWith: 'Crafted with',
   },

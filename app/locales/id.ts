@@ -162,13 +162,6 @@ export const id: TranslationSchema = {
   footer: {
     tagline:
       'Membangun solusi digital masa depan dengan presisi engineering dan sentuhan artistik.',
-    nav: {
-      about: 'Tentang',
-      projects: 'Proyek',
-      tools: 'Tools',
-      articles: 'Artikel',
-      contact: 'Kontak',
-    },
     rightsReserved: 'Semua Hak Dilindungi.',
     craftedWith: 'Dibuat dengan',
   },
