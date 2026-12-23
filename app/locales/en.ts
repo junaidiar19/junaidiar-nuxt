@@ -23,20 +23,28 @@ export const en: TranslationSchema = {
     toggleMenu: 'Toggle navigation menu',
   },
   hero: {
-    available: 'Available for New Projects',
+    available: 'Ready to Work Together',
     greeting: "Hi, I'm Junaidi A. Rahman 👋",
     slides: [
-      { title: 'Software Engineer', desc: 'Building ', accent: 'Reliable Systems' },
-      { title: 'Backend Developer', desc: 'Designing ', accent: 'Scalable APIs' },
-      { title: 'Technical Leader', desc: 'Helping Teams ', accent: 'Build Better' },
+      {
+        title: 'Web Developer & System Builder',
+        desc: 'Turning Business Ideas Into ',
+        accent: 'Web Apps',
+        suffix: ' Built to Grow Revenue',
+      },
     ],
     intro:
-      'I build reliable web systems, architect scalable backend solutions, and help technical teams deliver better software with clarity and speed.',
-    ctaWork: "Let's Work Together",
+      'Need a website, dashboard, or custom system for your business? I build it from scratch to launch, keeping your business data organized and easy to track.',
+    ctaWork: 'Get in Touch',
     ctaPortfolio: 'View My Work',
     stayingIn: 'Currently Staying In',
     yearsExperience: 'Years Of\nExperience',
     projectsCompleted: 'Projects\nCompleted',
+    badges: {
+      webApp: 'Web Apps',
+      customSystem: 'Custom System',
+      dashboard: 'Dashboard',
+    },
     hubs: {
       showcase: { title: 'Showcase', desc: 'Production systems & case studies' },
       tools: { title: 'Dev Tools', desc: 'Fast, client-side utilities' },

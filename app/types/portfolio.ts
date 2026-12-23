@@ -66,6 +66,7 @@ export interface HeroSlide {
   title: string
   desc: string
   accent: string
+  suffix?: string
 }
 
 export interface NavItem {
@@ -102,6 +103,11 @@ export interface TranslationSchema {
     stayingIn: string
     yearsExperience: string
     projectsCompleted: string
+    badges: {
+      webApp: string
+      customSystem: string
+      dashboard: string
+    }
     hubs: {
       showcase: { title: string; desc: string }
       tools: { title: string; desc: string }

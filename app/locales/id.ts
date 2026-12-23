@@ -23,20 +23,28 @@ export const id: TranslationSchema = {
     toggleMenu: 'Buka menu navigasi',
   },
   hero: {
-    available: 'Open for New Projects',
+    available: 'Siap untuk Bekerja Sama',
     greeting: 'Halo, saya Junaidi A. Rahman 👋',
     slides: [
-      { title: 'Software Engineer', desc: 'Building Reliable ', accent: 'Web Systems' },
-      { title: 'Backend Developer', desc: 'Architecting Scalable ', accent: 'Backend' },
-      { title: 'Technical Leader', desc: 'Helping Teams ', accent: 'Build Better' },
+      {
+        title: 'Pengembang Web & Sistem',
+        desc: 'Ubah Ide Bisnis Jadi ',
+        accent: 'Aplikasi Web',
+        suffix: ' yang Siap Menaikkan Omzet',
+      },
     ],
     intro:
-      'Saya membangun sistem web yang andal, merancang arsitektur backend yang scalable, dan membantu tim tech deliver software lebih rapi dan cepat.',
-    ctaWork: 'Mulai Kolaborasi',
+      'Butuh website, dashboard, atau sistem custom buat bisnis Anda? Saya bantu bangun dari nol sampai online, supaya data bisnis lebih rapi dan gampang dipantau.',
+    ctaWork: 'Hubungi Saya',
     ctaPortfolio: 'Lihat Portofolio',
     stayingIn: 'Based In',
     yearsExperience: 'Tahun\nPengalaman',
     projectsCompleted: 'Project\nSelesai',
+    badges: {
+      webApp: 'Aplikasi Web',
+      customSystem: 'Sistem Custom',
+      dashboard: 'Dashboard',
+    },
     hubs: {
       showcase: { title: 'Showcase', desc: 'Sistem produksi & studi kasus' },
       tools: { title: 'Dev Tools', desc: 'Utilitas cepat sisi klien' },

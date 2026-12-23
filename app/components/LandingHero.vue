@@ -14,9 +14,11 @@ const hubLinks = computed(() => [
 ])
 
 onMounted(() => {
-  rotationTimer = setInterval(() => {
-    active.value = (active.value + 1) % t.value.hero.slides.length
-  }, 3500)
+  if (t.value.hero.slides.length > 1) {
+    rotationTimer = setInterval(() => {
+      active.value = (active.value + 1) % t.value.hero.slides.length
+    }, 3500)
+  }
 })
 
 onUnmounted(() => {
@@ -68,7 +70,7 @@ onUnmounted(() => {
             >
               <span :key="currentSlide?.accent" class="block">
                 {{ currentSlide?.desc }}
-                <span class="editorial-highlight">{{ currentSlide?.accent }}</span>.
+                <span class="editorial-highlight">{{ currentSlide?.accent }}</span>{{ currentSlide?.suffix }}.
               </span>
             </Transition>
           </h1>
@@ -107,12 +109,12 @@ onUnmounted(() => {
             </NuxtLink>
 
             <NuxtLink
-              to="/about"
+              to="/contact"
               class="inline-flex items-center space-x-3 pl-6 pr-2.5 py-2.5 bg-white hover:bg-brand-surface-muted text-brand-ink rounded-full font-bold text-sm shadow-sm transition-all hover:-translate-y-0.5"
             >
               <span>{{ t.hero.ctaWork }}</span>
               <span class="w-8 h-8 rounded-full bg-brand-accent/70 text-brand-ink flex items-center justify-center">
-                <i class="fa-solid fa-user text-xs"></i>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
               </span>
             </NuxtLink>
           </div>
@@ -141,7 +143,7 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- Right Column: Arch-Framed Portrait + Tech Badges -->
+        <!-- Right Column: Arch-Framed Portrait + Service Badges -->
         <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end">
           <div class="relative w-full max-w-[330px] sm:max-w-[380px] lg:max-w-[420px]">
             <!-- Subtle Tech Blueprint Grid Accent behind Arch -->
@@ -158,20 +160,20 @@ onUnmounted(() => {
               />
             </div>
 
-            <!-- Clean Tech Badges around Portrait (No Childish Doodles) -->
+            <!-- Clean Service Badges around Portrait -->
             <div class="absolute top-12 -left-4 sm:-left-6 px-4 py-2 rounded-full bg-white shadow-lg flex items-center space-x-2">
-              <i class="devicon-laravel-plain text-brand-primary text-sm"></i>
-              <span class="text-xs font-extrabold text-brand-ink">Backend</span>
+              <i class="fa-solid fa-globe text-brand-primary text-xs"></i>
+              <span class="text-xs font-extrabold text-brand-ink">{{ t.hero.badges.webApp }}</span>
             </div>
 
             <div class="absolute top-1/2 -right-3 sm:-right-6 px-4 py-2 rounded-full bg-brand-accent shadow-lg flex items-center space-x-2">
-              <i class="fa-solid fa-sitemap text-brand-ink text-xs"></i>
-              <span class="text-xs font-extrabold text-brand-ink">Architecture</span>
+              <i class="fa-solid fa-layer-group text-brand-ink text-xs"></i>
+              <span class="text-xs font-extrabold text-brand-ink">{{ t.hero.badges.customSystem }}</span>
             </div>
 
             <div class="absolute -bottom-3 left-6 px-4 py-2 rounded-full bg-brand-primary text-white shadow-lg flex items-center space-x-2">
-              <i class="fa-solid fa-terminal text-brand-accent text-xs"></i>
-              <span class="text-xs font-extrabold">Tech Lead</span>
+              <i class="fa-solid fa-chart-line text-brand-accent text-xs"></i>
+              <span class="text-xs font-extrabold">{{ t.hero.badges.dashboard }}</span>
             </div>
           </div>
         </div>
