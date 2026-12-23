@@ -194,7 +194,7 @@ export const en: TranslationSchema = {
     locationLabel: 'Based In',
     locationValue: 'Banjarmasin, South Kalimantan, Indonesia',
     focusLabel: 'Core Focus',
-    focusValue: 'Backend Architecture & Technical Leadership',
+    focusValue: 'Backend Architecture & Full Stack Web Developer',
     photoPrimaryCaption: 'Banjarmasin, South Kalimantan — Engineering & Leadership',
     photoSecondaryCaption: 'Continuous growth through community, mentoring, and real-world delivery',
     storyHeading: 'The Story Behind the Code',

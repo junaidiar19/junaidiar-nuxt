@@ -80,27 +80,43 @@ usePageSeo({
               {{ t.aboutPage.subtitle }}
             </p>
 
-            <!-- Modern Minimalist Specs Strip (No Classic Icon Cards) -->
-            <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-6 border-t border-brand-ink/10">
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
-                  {{ t.aboutPage.locationLabel }}
-                </p>
-                <p class="text-sm font-extrabold text-brand-ink">{{ t.aboutPage.locationValue }}</p>
+            <!-- Casual Minimalist Specs Pills -->
+            <div class="flex flex-wrap items-center gap-3">
+
+              <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
+                <i class="fa-solid fa-code text-xs text-brand-primary"></i>
+                <div>
+                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                    {{ t.aboutPage.focusLabel }}
+                  </p>
+                  <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
+                    {{ t.aboutPage.focusValue }}
+                  </p>
+                </div>
               </div>
-              <div class="hidden sm:block h-8 w-px bg-brand-ink/10"></div>
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
-                  {{ t.aboutPage.focusLabel }}
-                </p>
-                <p class="text-sm font-extrabold text-brand-ink">{{ t.aboutPage.focusValue }}</p>
+
+              <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
+                <i class="fa-solid fa-rocket text-xs text-brand-primary"></i>
+                <div>
+                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                    Delivery
+                  </p>
+                  <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
+                    30+ Systems &bull; 7x MSIB Mentor
+                  </p>
+                </div>
               </div>
-              <div class="hidden sm:block h-8 w-px bg-brand-ink/10"></div>
-              <div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
-                  Delivery
-                </p>
-                <p class="text-sm font-extrabold text-brand-ink">30+ Systems &bull; 7x MSIB Mentor</p>
+
+              <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
+                <i class="fa-solid fa-location-dot text-xs text-brand-primary"></i>
+                <div>
+                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                    {{ t.aboutPage.locationLabel }}
+                  </p>
+                  <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
+                    {{ t.aboutPage.locationValue }}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -136,8 +152,8 @@ usePageSeo({
                 <span>Vue / Nuxt</span>
               </span>
               <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
-                <i class="devicon-docker-plain text-brand-primary"></i>
-                <span>Docker</span>
+                <i class="devicon-amazonwebservices-plain text-brand-primary"></i>
+                <span>AWS</span>
               </span>
               <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
                 <i class="devicon-mysql-original text-brand-primary"></i>
@@ -150,36 +166,42 @@ usePageSeo({
             </div>
           </div>
 
-          <!-- Right: Compact Deep Forest Focus & Action Card -->
-          <div class="lg:col-span-5 bg-brand-primary text-white rounded-[28px] p-7 sm:p-8 space-y-6 shadow-lg">
-            <div>
-              <p class="font-mono text-[10px] uppercase tracking-widest text-brand-accent mb-2">
-                &lt;principles /&gt;
-              </p>
+          <!-- Right: Casual Focus & Action Card -->
+          <div class="lg:col-span-5 bg-brand-primary text-white rounded-[28px] p-7 sm:p-8 space-y-6 shadow-[0_18px_45px_rgba(17,57,45,0.14)] lg:rotate-1 lg:hover:rotate-0 transition-transform duration-300 relative overflow-hidden">
+            <div
+              class="absolute -bottom-6 -right-6 w-28 h-28 opacity-15 pointer-events-none"
+              style="background-image: radial-gradient(var(--color-brand-accent) 1.5px, transparent 1.5px); background-size: 10px 10px;"
+            ></div>
+
+            <div class="relative z-10">
+              <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 font-mono text-[10px] text-brand-accent mb-3">
+                <i class="fa-solid fa-terminal text-[9px]"></i>
+                <span>&lt;principles /&gt;</span>
+              </span>
               <p class="font-editorial italic text-2xl sm:text-3xl text-white leading-snug">
                 &ldquo;{{ t.journey.quote }}&rdquo;
               </p>
             </div>
 
-            <div class="space-y-3 pt-4 border-t border-white/10 text-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-white/80 font-medium">Backend &amp; APIs</span>
-                <span class="font-mono text-xs text-brand-accent">01</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-white/80 font-medium">System Architecture</span>
-                <span class="font-mono text-xs text-brand-accent">02</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-white/80 font-medium">Engineering Leadership</span>
-                <span class="font-mono text-xs text-brand-accent">03</span>
-              </div>
+            <div class="relative z-10 flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/12 text-white/90 text-xs font-semibold">
+                Backend &amp; APIs
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/12 text-white/90 text-xs font-semibold">
+                System Architecture
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/12 text-white/90 text-xs font-semibold">
+                Full Stack Web
+              </span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/12 text-white/90 text-xs font-semibold">
+                Tech Leadership
+              </span>
             </div>
 
-            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+            <div class="relative z-10 pt-2 flex flex-wrap gap-3">
               <NuxtLink
                 to="/projects"
-                class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+                class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/12 hover:bg-white/20 text-white text-xs font-bold transition-colors"
               >
                 {{ t.aboutPage.ctaProjects }}
               </NuxtLink>

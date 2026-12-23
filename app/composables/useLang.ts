@@ -13,7 +13,7 @@ const DICTIONARIES: Record<Locale, TranslationSchema> = {
  */
 export const useLang = () => {
   const lang = useCookie<Locale>('app_lang', {
-    default: () => 'en',
+    default: () => 'id',
     sameSite: 'lax',
   })
 

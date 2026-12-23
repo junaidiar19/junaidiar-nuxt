@@ -23,6 +23,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url)
   if (url.origin !== self.location.origin) return
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1' || url.searchParams.has('t')) return
 
   // Cache-first for versioned build assets and images
   if (url.pathname.startsWith('/_nuxt/') || url.pathname.startsWith('/img/') || url.pathname === '/favicon.png') {
