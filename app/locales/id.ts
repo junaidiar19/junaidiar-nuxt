@@ -146,6 +146,8 @@ export const id: TranslationSchema = {
     impactLabel: 'Dampak Utama',
     visitLabel: 'LIHAT PROYEK',
     viewAll: 'Lihat Semua Proyek',
+    viewDetails: 'Lihat Detail',
+    closeLabel: 'Tutup',
   },
   bookshelf: {
     badge: 'PERTUMBUHAN DIRI',
@@ -213,9 +215,14 @@ export const id: TranslationSchema = {
       'Jelajahi seluruh proyek dan studi kasus software engineering oleh Junaidi Abdul Rahman di bidang EdTech, Manajemen Armada Industri, dan Kolaborasi Tim.',
     badge: 'PORTOFOLIO',
     title: 'Semua Proyek & Studi Kasus',
+    titlePrefix: 'Sistem yang Dirancang ',
+    titleHighlight: 'untuk Skala Nyata.',
     subtitle:
       'Kumpulan lengkap sistem yang pernah saya rancang, pimpin, dan bangun—mulai dari tantangan bisnis, solusi teknis, hingga dampak terukur.',
     allFilter: 'Semua Proyek',
+    statsProjectsLabel: 'Studi Kasus',
+    statsCategoriesLabel: 'Domain',
+    terminalStatus: 'production_ready',
   },
   articlesPage: {
     seoTitle: 'Artikel & Wawasan — Junaidi Abdul Rahman',

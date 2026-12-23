@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import type { Project } from '~/types/portfolio'
+
 const { t } = useLang()
 const { projects, contact } = usePortfolio()
 
 const selectedTag = ref('ALL')
+const selectedProject = ref<Project | null>(null)
 
 const tags = computed(() => {
   const uniqueTags = Array.from(new Set(projects.map(p => p.tag)))
@@ -24,26 +27,81 @@ useSeoMeta({
 </script>
 
 <template>
-  <main>
-    <!-- Page Header + Filter -->
-    <section class="pt-28 pb-8 lg:pt-36">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-12 text-outfit">
-          <UiSectionBadge :label="t.projectsPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
-            {{ t.projectsPage.title }}
-          </h1>
-          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
-            {{ t.projectsPage.subtitle }}
-          </p>
+  <main class="bg-brand-surface">
+    <!-- Editorial Split Page Hero + Filter -->
+    <section class="pt-28 pb-6 lg:pt-36 lg:pb-8 relative overflow-hidden">
+      <!-- Subtle Tech Monospace Ornament -->
+      <div class="hidden lg:flex items-center space-x-2 absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+        <i class="fa-solid fa-code-branch text-[10px]"></i>
+        <span>&lt;projects_archive /&gt;</span>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12 mb-10">
+          <!-- Left: Badge + Highlight Title + Subtitle -->
+          <div class="lg:w-7/12 text-outfit">
+            <UiSectionBadge :label="t.projectsPage.badge" variant="muted" class="mb-5" />
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-ink tracking-tight leading-[1.08] mb-5">
+              {{ t.projectsPage.titlePrefix }}<span class="editorial-highlight">{{ t.projectsPage.titleHighlight }}</span>
+            </h1>
+            <p class="text-base sm:text-lg text-brand-ink-muted leading-relaxed max-w-2xl">
+              {{ t.projectsPage.subtitle }}
+            </p>
+          </div>
+
+          <!-- Right: Casual Tech Stats Card -->
+          <div class="lg:w-5/12">
+            <div class="bg-brand-primary text-white rounded-[28px] p-6 sm:p-7 relative overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.14)] rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div
+                class="absolute -bottom-6 -right-6 w-28 h-28 opacity-15 pointer-events-none"
+                style="background-image: radial-gradient(var(--color-brand-accent) 1.5px, transparent 1.5px); background-size: 10px 10px;"
+              ></div>
+
+              <!-- Casual Terminal Top Bar -->
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center space-x-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                  <span class="ml-2 font-mono text-[11px] text-white/55">~/projects</span>
+                </div>
+                <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-white/10 font-mono text-[10px] text-brand-accent">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-accent animate-pulse"></span>
+                  <span>{{ t.projectsPage.terminalStatus }}</span>
+                </span>
+              </div>
+
+              <!-- Playful Tilted Stat Pills -->
+              <div class="flex flex-wrap items-center gap-3.5">
+                <div class="flex-1 min-w-[130px] bg-brand-accent text-brand-ink rounded-2xl px-4 py-3.5 -rotate-1 shadow-sm">
+                  <div class="text-3xl font-black font-mono leading-none mb-1">
+                    {{ String(projects.length).padStart(2, '0') }}+
+                  </div>
+                  <div class="text-xs font-extrabold tracking-tight">
+                    {{ t.projectsPage.statsProjectsLabel }}
+                  </div>
+                </div>
+
+                <div class="flex-1 min-w-[130px] bg-white/12 text-white rounded-2xl px-4 py-3.5 rotate-1">
+                  <div class="text-3xl font-black font-mono text-brand-accent leading-none mb-1">
+                    {{ String(tags.length - 1).padStart(2, '0') }}
+                  </div>
+                  <div class="text-xs font-semibold text-white/85">
+                    {{ t.projectsPage.statsCategoriesLabel }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="flex flex-wrap gap-3">
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2.5">
           <button
             v-for="tag in tags"
             :key="tag"
             type="button"
-            class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all"
+            class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all cursor-pointer"
             :class="selectedTag === tag ? 'bg-brand-primary text-white shadow-sm' : 'bg-white text-brand-ink-muted hover:text-brand-ink'"
             @click="selectedTag = tag"
           >
@@ -53,7 +111,17 @@ useSeoMeta({
       </div>
     </section>
 
-    <LandingProjects :projects="filteredProjects" :show-header="false" show-impact />
+    <LandingProjects
+      :projects="filteredProjects"
+      :show-header="false"
+      compact
+      @select="selectedProject = $event"
+    />
     <LandingCta :contact="contact" />
+
+    <ProjectDetailModal
+      :project="selectedProject"
+      @close="selectedProject = null"
+    />
   </main>
 </template>

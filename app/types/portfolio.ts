@@ -172,6 +172,8 @@ export interface TranslationSchema {
     impactLabel: string
     visitLabel: string
     viewAll: string
+    viewDetails: string
+    closeLabel: string
   }
   bookshelf: {
     badge: string
@@ -229,8 +231,13 @@ export interface TranslationSchema {
     seoDescription: string
     badge: string
     title: string
+    titlePrefix: string
+    titleHighlight: string
     subtitle: string
     allFilter: string
+    statsProjectsLabel: string
+    statsCategoriesLabel: string
+    terminalStatus: string
   }
   articlesPage: {
     seoTitle: string

@@ -8,19 +8,29 @@ withDefaults(
     showViewAll?: boolean
     showImpact?: boolean
     showHeader?: boolean
+    compact?: boolean
   }>(),
   {
     showViewAll: false,
     showImpact: false,
     showHeader: true,
+    compact: false,
   },
 )
+
+const emit = defineEmits<{
+  select: [project: Project]
+}>()
 
 const { t, localize } = useLang()
 </script>
 
 <template>
-  <section id="projects" class="py-20 lg:py-24 bg-brand-surface relative overflow-hidden">
+  <section
+    id="projects"
+    class="bg-brand-surface relative overflow-hidden"
+    :class="showHeader ? 'py-20 lg:py-24' : 'pt-8 pb-20 lg:pt-10 lg:pb-24'"
+  >
     <!-- Subtle Tech Monospace Ornament -->
     <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
       <i class="fa-solid fa-diagram-project text-[10px]"></i>
@@ -101,11 +111,21 @@ const { t, localize } = useLang()
                     </span>
                   </div>
 
-                  <h3 class="text-2xl sm:text-3xl font-black mb-5 tracking-tight leading-tight">
+                  <h3 class="text-2xl sm:text-3xl font-black mb-4 tracking-tight leading-tight">
                     {{ project.title }}
                   </h3>
 
-                  <div class="space-y-4 mb-6">
+                  <!-- Compact Summary (for /projects) -->
+                  <p
+                    v-if="compact"
+                    class="text-sm sm:text-[15px] leading-relaxed line-clamp-3 mb-6"
+                    :class="index % 2 === 0 ? 'text-white/85' : 'text-brand-ink-muted'"
+                  >
+                    {{ localize(project.solution) }}
+                  </p>
+
+                  <!-- Full Challenge & Solution (for Home) -->
+                  <div v-else class="space-y-4 mb-6">
                     <!-- Challenge -->
                     <div class="space-y-1.5">
                       <span
@@ -140,7 +160,7 @@ const { t, localize } = useLang()
                       </p>
                     </div>
 
-                    <!-- Impact (shown on /projects) -->
+                    <!-- Impact (when showImpact is enabled without compact) -->
                     <div
                       v-if="showImpact"
                       class="rounded-2xl p-4 sm:p-5"
@@ -170,8 +190,24 @@ const { t, localize } = useLang()
                   </div>
                 </div>
 
-                <!-- Live Link -->
-                <div>
+                <!-- Card Actions -->
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    v-if="compact"
+                    type="button"
+                    class="inline-flex items-center space-x-2.5 pl-5 pr-2.5 py-2 rounded-full transition-colors cursor-pointer"
+                    :class="index % 2 === 0 ? 'bg-brand-accent hover:bg-white text-brand-ink' : 'bg-brand-primary hover:bg-brand-ink text-white'"
+                    @click="emit('select', project)"
+                  >
+                    <span class="text-xs font-extrabold tracking-tight">{{ t.projects.viewDetails }}</span>
+                    <span
+                      class="w-7 h-7 rounded-full flex items-center justify-center"
+                      :class="index % 2 === 0 ? 'bg-brand-primary text-white' : 'bg-brand-accent text-brand-ink'"
+                    >
+                      <i class="fa-solid fa-expand text-[10px]"></i>
+                    </span>
+                  </button>
+
                   <a
                     v-if="project.url"
                     :href="project.url"

@@ -146,6 +146,8 @@ export const en: TranslationSchema = {
     impactLabel: 'Key Impact',
     visitLabel: 'VISIT PROJECT',
     viewAll: 'View All Projects',
+    viewDetails: 'View Details',
+    closeLabel: 'Close',
   },
   bookshelf: {
     badge: 'SELF GROWTH',
@@ -213,9 +215,14 @@ export const en: TranslationSchema = {
       'Explore all software engineering and architecture case studies built by Junaidi Abdul Rahman across EdTech, Industrial Fleet Management, and Team Collaboration.',
     badge: 'PORTFOLIO',
     title: 'All Projects & Case Studies',
+    titlePrefix: 'Systems Built to ',
+    titleHighlight: 'Scale & Ship.',
     subtitle:
       'A complete look at the systems I have architected, led, and delivered—highlighting the real business challenges, technical solutions, and measurable impact.',
     allFilter: 'All Projects',
+    statsProjectsLabel: 'Case Studies',
+    statsCategoriesLabel: 'Domains',
+    terminalStatus: 'production_ready',
   },
   articlesPage: {
     seoTitle: 'Articles & Insights — Junaidi Abdul Rahman',
