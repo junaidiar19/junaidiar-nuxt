@@ -990,7 +990,12 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Vue', 'Horizon', 'Bootstrap'],
     url: 'https://service.xcelino.com/login',
-    image: '',
+    image: '/img/projects/xiva-2.webp',
+    images: [
+      '/img/projects/xiva-1.webp',
+      '/img/projects/xiva-2.webp',
+      '/img/projects/xiva-3.webp',
+    ],
     problem: {
       id: 'Layanan purna jual (after-sales) produk Xcelino membutuhkan pelacakan unit pelanggan, penugasan teknisi lapangan, berita acara servis, dan komunikasi real-time yang terpusat.',
       en: 'Xcelino’s after-sales operations needed centralized tracking for customer units, technician assignments, service reports, and real-time support communication.',
