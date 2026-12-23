@@ -86,46 +86,50 @@ onUnmounted(() => {
         </NuxtLink>
       </div>
 
-      <!-- Language Switcher, Quick Search, Pill CTA & Mobile Trigger -->
-      <div class="flex items-center space-x-2.5 sm:space-x-3 relative z-[100]">
-        <button
-          type="button"
-          aria-label="Quick Search (Ctrl+/)"
-          class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-brand-ink-muted hover:text-brand-primary shadow-2xs transition-colors cursor-pointer"
-          @click="quickSearchOpen = true"
-        >
-          <i class="fa-solid fa-magnifying-glass text-xs"></i>
-          <span class="hidden md:inline font-mono text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
-            ⌘/
-          </span>
-        </button>
+      <!-- Unified Utility Capsule, Pill CTA & Mobile Trigger -->
+      <div class="flex items-center space-x-2.5 relative z-[100]">
+        <div class="inline-flex items-center h-10 p-1 rounded-full bg-white/85 shadow-2xs gap-0.5">
+          <button
+            type="button"
+            aria-label="Quick Search (Ctrl+/)"
+            class="inline-flex items-center space-x-1.5 px-2.5 h-8 rounded-full hover:bg-brand-surface text-brand-ink-muted hover:text-brand-primary transition-colors cursor-pointer"
+            @click="quickSearchOpen = true"
+          >
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            <span class="hidden md:inline font-mono text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
+              ⌘/
+            </span>
+          </button>
 
-        <div class="hidden sm:flex bg-brand-surface-muted p-1 rounded-full items-center">
-          <button
-            type="button"
-            :class="lang === 'id' ? 'bg-white shadow-sm text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
-            class="px-3 py-1 rounded-full text-[11px] font-bold transition-all uppercase tracking-wider"
-            @click="setLang('id')"
-          >
-            ID
-          </button>
-          <button
-            type="button"
-            :class="lang === 'en' ? 'bg-white shadow-sm text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
-            class="px-3 py-1 rounded-full text-[11px] font-bold transition-all uppercase tracking-wider"
-            @click="setLang('en')"
-          >
-            EN
-          </button>
+          <ThemeCustomizer />
+
+          <div class="hidden sm:flex items-center h-8 bg-brand-surface-muted p-0.5 rounded-full ml-0.5">
+            <button
+              type="button"
+              :class="lang === 'id' ? 'bg-white shadow-2xs text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
+              class="px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
+              @click="setLang('id')"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              :class="lang === 'en' ? 'bg-white shadow-2xs text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
+              class="px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
+              @click="setLang('en')"
+            >
+              EN
+            </button>
+          </div>
         </div>
 
         <NuxtLink
           to="/contact"
-          class="hidden lg:inline-flex items-center space-x-2.5 pl-5 pr-2 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm"
+          class="group/cta hidden lg:inline-flex items-center space-x-2.5 h-10 pl-5 pr-1.5 bg-brand-primary hover:bg-brand-primary-hover text-white rounded-full text-xs font-bold tracking-wide transition-all duration-300 shadow-sm hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(30,58,138,0.22)]"
         >
           <span>{{ t.nav.hireMe }}</span>
-          <span class="w-7 h-7 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+          <span class="w-7 h-7 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center transition-transform duration-300 group-hover/cta:scale-105 group-hover/cta:-rotate-12">
+            <i class="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover/cta:translate-x-0.5"></i>
           </span>
         </NuxtLink>
 

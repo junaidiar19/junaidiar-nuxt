@@ -7,13 +7,19 @@
  * ============================================================
  */
 @theme {
-  --color-brand-primary: #11392D;
-  --color-brand-primary-hover: #0B281F;
+  --color-brand-primary: #1E3A8A;
+  --color-brand-primary-hover: #172554;
   --color-brand-accent: #F5C947;
-  --color-brand-surface: #FAF6EE;
-  --color-brand-surface-muted: #F1EAE0;
-  --color-brand-ink: #161B18;
-  --color-brand-ink-muted: #525B56;
+  --color-brand-surface: #F5F8FC;
+  --color-brand-surface-muted: #E9EFF8;
+  --color-brand-ink: #0F172A;
+  --color-brand-ink-muted: #475569;
+}
+
+:root {
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, serif;
 }
 
 html {
@@ -21,19 +27,19 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   color: var(--color-brand-ink);
   background-color: var(--color-brand-surface);
   background-image: radial-gradient(rgba(22, 27, 24, 0.06) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
-.text-outfit {
-  font-family: 'Outfit', sans-serif;
+h1, h2, h3, .text-outfit {
+  font-family: var(--font-heading);
 }
 
 .font-editorial {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-editorial);
 }
 
 .editorial-highlight {
