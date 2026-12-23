@@ -1,6 +1,6 @@
 ---
 title: "Pola Komponen & Composable di Vue 3 yang Nyaman Dirawat"
-description: "Best practice memisahkan UI component, composable reaktif, dan pure utility function di Vue 3 agar kode bersih dan mudah di-test."
+description: "Cara rapi memisahkan UI component, composable reaktif, dan pure utility function di Vue 3 biar kode tetap enak dibaca dan gampang di-test."
 date: "2026-12-18"
 category: "Vue"
 readTime: "5 min read"
@@ -10,19 +10,20 @@ tags: ["Vue", "Best Practice", "TypeScript"]
 published: true
 ---
 
-Saat baru pindah ke Composition API di Vue 3, banyak developer tanpa sadar menumpuk semua hal di satu file `.vue`: fetch API, state filter, validasi form, formatting tanggal, sampai markup HTML 500 baris. Hasilnya, komponen jadi sulit dibaca dan susah dipakai ulang.
+Pas baru pindah ke Composition API di Vue 3, gampang banget kebablasan numpuk semuanya di satu file `.vue`: fetch API, state filter, validasi form, format tanggal, sampai template HTML 500 baris. Awalnya nggak masalah, tapi begitu mau nambah fitur atau refactor, file-nya mulai bikin sakit mata.
 
-## Analogi Sederhana: Pisahkan Tampilan, Mesin, dan Alat Bantu
+Biar tetap rapi waktu proyek makin besar, biasanya paling nyaman membagi kode ke 3 tempat dengan peran masing-masing:
 
 ![Pemisahan komponen, composable, dan pure utils di Vue 3](/img/articles/vue-composable-pattern.svg)
 
-- **Component (`.vue`)**: Fokus menggambar UI, menerima `props`, dan memancarkan `emits`.
-- **Composable (`use*.ts`)**: Menyimpan state reaktif (`ref`, `computed`), panggilan API, dan *lifecycle*.
-- **Pure Utils (`.ts`)**: Fungsi murni (format tanggal, hitung harga, validasi) tanpa ketergantungan Vue — super gampang di-unit test!
+- **Component (`.vue`)**: Fokus di tampilan UI, terima `props`, dan kirim event lewat `emits`.
+- **Composable (`use*.ts`)**: Tempatnya state reaktif (`ref`, `computed`), panggilan API, dan *lifecycle* yang bisa dipakai ulang lintas halaman.
+- **Pure Utils (`.ts`)**: Fungsi murni (format tanggal, hitung harga, parsing string) tanpa ketergantungan Vue — enak banget buat di-unit test.
 
-## Contoh Praktis: Typed Props & Emits
+## Biasakan Pakai Typed Props & Emits
 
-### After (Jelas & Type-Safe)
+Di Vue 3 + TypeScript, langsung definisikan tipe `defineProps` dan `defineEmits` supaya autocomplete jalan dan error langsung ketahuan sebelum sempat ke browser:
+
 ```vue
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
@@ -40,13 +41,10 @@ const emit = defineEmits<{
 
 ## Kapan Pakai `computed` vs `watch`?
 
-- Gunakan **`computed`** saat kamu hanya ingin *menghitung nilai turunan* dari state lain (misal `filteredProjects` dari `projects` + `searchQuery`).
-- Gunakan **`watch`** hanya untuk *side-effect* (misal menyimpan preferensi ke `localStorage`, memanggil API saat ID berubah, atau me-reset pagination).
+Ini yang paling sering ketukar pas pakai Composition API:
+- Pakai **`computed`** kalau kamu cuma mau ngolah data turunan dari state lain (misalnya `filteredProjects` yang dihitung dari `projects` + `searchQuery`).
+- Pakai **`watch`** khusus buat *side-effect*—misalnya nyimpen preferensi ke `localStorage`, nge-fetch ulang data saat ID berubah, atau me-reset halaman pagination ke 1.
 
-## Checklist Best Practice Vue 3
+## Patokan Cepat
 
-- [ ] Selalu beri tipe TypeScript pada `defineProps` dan `defineEmits`.
-- [ ] Ekstrak logika reaktif yang berulang ke dalam `composables/use*.ts`.
-- [ ] Simpan fungsi formatting/kalkulasi murni di `utils/*.ts` agar mudah di-unit test.
-- [ ] Pilih `computed` sebelum `watch` untuk nilai turunan.
-- [ ] Jaga satu file `.vue` tetap ringkas dan punya satu fokus UI.
+Nggak perlu langsung pecah semua hal jadi composable sejak baris pertama. Kalau logic-nya cuma dipakai di satu komponen dan masih ringkas, taruh aja di situ dulu. Baru ekstrak ke `composables/use*.ts` atau `utils/*.ts` begitu mulai dipakai di lebih dari satu tempat, atau file `.vue`-nya udah kerasa kepanjangan.

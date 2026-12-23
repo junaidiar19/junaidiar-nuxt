@@ -1,6 +1,6 @@
 ---
 title: "Kode Laravel yang Tetap Rapi Saat Proyek Membesar"
-description: "Best practice merapikan Controller yang membengkak dengan FormRequest, Action Class, DB Transaction, dan API Resource agar mudah dirawat tim."
+description: "Cara merapikan Controller Laravel yang mulai membengkak dengan FormRequest, Action Class, DB Transaction, dan API Resource biar enak dirawat bareng tim."
 date: "2026-12-21"
 category: "Laravel"
 readTime: "5 min read"
@@ -10,19 +10,13 @@ tags: ["Laravel", "Best Practice", "Clean Code"]
 published: true
 ---
 
-Di awal proyek, menulis semua validasi, logika bisnis, dan format JSON di dalam Controller terasa super cepat. Tapi enam bulan kemudian—ketika satu method Controller sudah mencapai 300 baris—setiap perubahan kecil terasa seperti menjinakkan bom.
+Di awal *real project*, nulis validasi, logic bisnis, sampai format JSON langsung di dalam Controller memang terasa paling cepat. Tapi enam bulan kemudian—pas satu method Controller udah tembus 300 baris—kita jadi bingung pengen ngubah baris kode tertentu, takut ngerusak fitur yang lain.
 
-## Analogi Sederhana: Dapur Restoran
-
-Di restoran yang rapi:
-- **FormRequest** itu kasir yang memastikan pesanan pelanggan lengkap dan masuk akal.
-- **Controller** itu manajer yang menerima pesanan dan meneruskannya ke chef.
-- **Action / Service** itu chef yang benar-benar memasak logika bisnis.
-- **API Resource** itu *plating* agar makanan disajikan konsisten ke meja pelanggan.
+Solusinya bukan langsung bikin arsitektur super kompleks, cukup pisahkan tanggung jawab tiap bagian biar masing-masing file punya satu fokus yang jelas.
 
 ![Arsitektur layer Laravel yang bersih](/img/articles/laravel-clean-architecture.svg)
 
-## Before: Fat Controller yang Sulit Dirawat
+## Awalnya: Fat Controller yang Makin Susah Dibaca
 
 ```php
 public function store(Request $request)
@@ -33,21 +27,17 @@ public function store(Request $request)
 }
 ```
 
-Kalau fitur yang sama nanti dipakai di Artisan Command atau Queue Job, logika di atas bakal di-copy-paste ke mana-mana.
+Masalahnya bukan cuma susah dibaca. Begitu logic yang sama dibutuhin di Artisan Command atau Queue Job, ujung-ujungnya kode di atas bakal di-copy-paste ke mana-mana.
 
-## After: Skinny Controller + Action Class
+## Langkah Merapikannya
 
-```php
-// 1. Controller tetap ringkas dan mudah dibaca
-public function store(StoreOrderRequest $request, CreateOrderAction $action)
-{
-    $order = $action->execute($request->user(), $request->validated());
-    return new OrderResource($order);
-}
-```
+### 1. Pindahkan Validasi ke `FormRequest`
+Biar Controller nggak penuh sama aturan validasi dan custom error message.
+
+### 2. Bungkus Logic Bisnis ke `Action` Class + `DB::transaction()`
+Satu Action fokus ke satu pekerjaan bisnis yang spesifik—misalnya `CreateOrderAction` atau `ApproveQuotationAction`, bukan `Helper::process()`. Kalau ada proses tulis ke beberapa tabel sekaligus, bungkus pakai `DB::transaction()` biar datanya nggak setengah masuk saat terjadi error.
 
 ```php
-// 2. Action Class fokus pada satu tugas bisnis
 final class CreateOrderAction
 {
     public function execute(User $user, array $data): Order
@@ -61,10 +51,17 @@ final class CreateOrderAction
 }
 ```
 
-## Checklist Best Practice Laravel
+### 3. Kembalikan Data Lewat `API Resource`
+Dengan `API Resource`, struktur JSON yang keluar ke frontend tetap konsisten dan nggak ada kolom sensitif yang nggak sengaja ikut ke-return. Hasilnya, Controller jadi jauh lebih bersih dan gampang dibaca:
 
-- [ ] Pindahkan seluruh validasi ke `FormRequest`.
-- [ ] Bungkus operasi tulis multi-tabel dengan `DB::transaction()`.
-- [ ] Gunakan `Action` atau `Service` untuk logika bisnis yang dipakai ulang.
-- [ ] Gunakan `API Resource` agar struktur JSON tidak bocor atau berubah mendadak.
-- [ ] Tulis nama method yang jelas dari sisi bisnis (`ApproveQuotationAction`, bukan `Helper::process()`).
+```php
+public function store(StoreOrderRequest $request, CreateOrderAction $action)
+{
+    $order = $action->execute($request->user(), $request->validated());
+    return new OrderResource($order);
+}
+```
+
+## Tapi Jangan Over-Engineering Juga
+
+Nggak semua endpoint wajib dipisah ke `Action` Class. Kalau cuma CRUD simpel (misal ambil daftar kategori atau update nama tag), taruh langsung di Controller + `FormRequest` sudah cukup banget. Pisahkan ke `Action` atau `Service` begitu logic-nya mulai punya banyak langkah, butuh transaksi multi-tabel, atau bakal dipakai ulang di tempat lain.

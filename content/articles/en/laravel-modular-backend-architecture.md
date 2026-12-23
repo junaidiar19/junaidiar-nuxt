@@ -1,6 +1,6 @@
 ---
 title: "Modular Backend Architecture in Laravel: Lessons from Production"
-description: "Real-world lessons from building Modular Monolith Laravel backends for ERP, LMS, and after-sales systems without jumping prematurely into microservices."
+description: "Real-world lessons from building Modular Monolith Laravel backends for growing SaaS and business apps without jumping prematurely into microservices."
 date: "2026-12-23"
 category: "Laravel"
 readTime: "9 min read"
@@ -10,7 +10,7 @@ tags: ["Laravel", "Architecture", "Backend"]
 published: true
 ---
 
-If you've ever maintained a growing business system—like a **multi-tenant ERP**, a **university LMS**, or an **after-sales service portal**—you know the exact moment when `app/Http/Controllers` and `app/Models` turn into a giant maze.
+If you've ever maintained a growing Laravel app—whether it's a **multi-tenant SaaS**, an **order & billing platform**, or an **internal operations system**—you know the exact moment when `app/Http/Controllers` and `app/Models` turn into a giant maze.
 
 Many teams immediately think: *"Let's split this into microservices!"*
 
@@ -88,7 +88,7 @@ final class CreateDraftInvoiceListener
 
 ## Lesson 2: Centralize Multi-Tenancy in Shared Kernel
 
-In platforms like **Spinotek ERP**, one database serves multiple business units (`tenant_id`). Relying on manual `->where('tenant_id', ...)` everywhere is an accident waiting to happen. Place a **Global Scope** and `BelongsToTenant` trait inside `app/Shared/` so every module stays isolated automatically.
+In multi-tenant SaaS apps, one database serves multiple organizations (`tenant_id`). Relying on manual `->where('tenant_id', ...)` everywhere is an accident waiting to happen. Place a **Global Scope** and `BelongsToTenant` trait inside `app/Shared/` so every module stays isolated automatically.
 
 ## Lesson 3: When Should You Actually Split a Service?
 

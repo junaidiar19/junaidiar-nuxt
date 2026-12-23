@@ -1,35 +1,34 @@
 ---
 title: "Modular Backend Architecture in Laravel: Lessons from Production"
-description: "Pelajaran nyata merancang arsitektur Modular Monolith di Laravel untuk sistem ERP, LMS, dan after-sales agar tim cepat bergerak tanpa harus buru-buru ke microservices."
+description: "Catatan merancang arsitektur Modular Monolith di Laravel supaya codebase tetap rapi dan tim tetap gesit, tanpa harus buru-buru lompat ke microservices."
 date: "2026-12-23"
 category: "Laravel"
-readTime: "9 min read"
+readTime: "8 min read"
 lang: "id"
 translationKey: "laravel-modular-backend"
 tags: ["Laravel", "Architecture", "Backend"]
 published: true
 ---
 
-Kalau kamu pernah membangun sistem bisnis yang terus bertambah fitur—seperti **ERP multi-perusahaan**, **LMS kampus**, atau **portal after-sales**—pasti pernah merasakan momen di mana folder `app/Http/Controllers` dan `app/Models` berubah menjadi labirin raksasa.
+Kalau kamu pernah pegang *real project* Laravel yang fiturnya terus nambah—entah itu aplikasi SaaS, platform order & billing, atau sistem operasional bisnis—pasti pernah ngerasain momen di mana folder `app/Http/Controllers` dan `app/Models` mulai penuh sesak dan susah dicari.
 
-Biasanya reaksi pertama banyak tim adalah: *"Yuk pecah jadi microservices!"*
+Biasanya, reaksi pertama banyak tim adalah: *"Udah, pecah aja jadi microservices!"*
 
-Padahal dari pengalaman nyata di production, langsung melompat ke microservices dengan tim kecil-menengah justru sering menambah beban baru: deployment makin rumit, debugging lintas server makan waktu, dan konsistensi transaksi database jadi jauh lebih sulit.
+Padahal kalau dilihat dari pengalaman di production, langsung lompat ke microservices dengan tim kecil sampai menengah justru sering bikin PR baru: deployment makin ribet, debugging lintas server makan waktu, dan jaga konsistensi transaksi database jauh lebih pusing.
 
-Jalan tengah yang paling sehat dan terbukti efektif di banyak proyekku adalah **Modular Monolith**.
+Jalan tengah yang jauh lebih masuk akal dan enak dirawat adalah **Modular Monolith**.
 
-## Analogi Sederhana: Mal dengan Tenant yang Jelas
+## Satu Aplikasi, Tapi Tiap Modul Punya Batasnya Sendiri
 
-Bayangkan aplikasi kita seperti satu gedung mal besar (**monolith** — satu server, satu deployment, satu database):
-- Setiap **modul** (CRM, Billing, Operations) itu seperti toko dengan pintu masuk, kasir, dan aturan internal sendiri.
-- Toko **CRM** tidak boleh sembarangan masuk ke gudang toko **Billing** untuk mengubah stok barang.
-- Kalau ada kesepakatan baru, mereka berkomunikasi lewat jalur resmi (**Event** atau **Public Contract/DTO**).
+Konsepnya simpel: aplikasi tetap satu repo, satu deployment, dan satu database. Bedanya, kode tidak lagi dicampur berdasarkan jenis file (*Controllers*, *Models*, *Services*), tapi dikelompokkan berdasarkan **domain bisnisnya**—misalnya `CRM`, `Billing`, dan `Operations`.
+
+Aturan mainnya cuma satu: tiap modul ngurusin dapurnya sendiri. Modul `CRM` nggak boleh seenaknya ngubah tabel milik `Billing`. Kalau ada sesuatu yang perlu diketahui modul lain, komunikasinya lewat jalur yang rapi: **Event** atau **Contract/DTO**.
 
 ![Arsitektur Modular Monolith di Laravel](/img/articles/laravel-modular-monolith.svg)
 
-## Struktur Folder yang Realistis di Production
+## Struktur Folder yang Realistis
 
-Kita tidak perlu arsitektur yang terlalu ribet. Cukup kelompokkan kode berdasarkan **domain bisnis**, bukan sekadar jenis file:
+Nggak perlu bikin arsitektur yang terlalu ribet dengan belasan layer. Struktur seperti ini sudah cukup banget buat mayoritas proyek:
 
 ```text
 app/
@@ -50,11 +49,11 @@ app/
         └── Jobs/
 ```
 
-## Pelajaran 1: Pisahkan Batas Komunikasi Antar Modul
+## Pelajaran 1: Jaga Batas Komunikasi Antar Modul
 
-Kesalahan paling sering saat mulai memakai struktur modul adalah tetap memanggil Model internal modul lain secara langsung di mana-mana.
+Kesalahan yang paling sering kejadian pas baru mulai pakai struktur modul adalah tetap manggil Model internal modul lain secara langsung di mana-mana.
 
-### Before (Coupling Erat Antar Modul)
+### Before (Saling Nempel / Tight Coupling)
 ```php
 // Di dalam Modules/CRM/Actions/MarkDealWonAction.php
 use App\Modules\Billing\Models\Invoice;
@@ -66,11 +65,11 @@ Invoice::create([
 ]);
 ```
 
-Kalau besok aturan pembuatan invoice berubah (misalnya wajib ada kode pajak), modul `CRM` ikut rusak.
+Kelihatannya praktis, tapi besok kalau aturan bikin invoice berubah (misalnya wajib ada kode pajak atau format nomor baru), modul `CRM` ikut kena imbasnya.
 
-### After (Longgar Lewat Domain Event)
+### After (Dipisah Lewat Domain Event)
 ```php
-// Di Modules/CRM: cukup umumkan fakta bisnis yang terjadi
+// Di Modules/CRM: cukup trigger event waktu deal-nya sudah closing
 event(new DealWon(
     tenantId: $deal->tenant_id,
     dealId: $deal->id,
@@ -80,7 +79,7 @@ event(new DealWon(
 ```
 
 ```php
-// Di Modules/Billing: Listener menangani urusan invoice sendiri
+// Di Modules/Billing: urusan bikin invoice ditangani di rumahnya sendiri
 final class CreateDraftInvoiceListener
 {
     public function handle(DealWon $event): void
@@ -90,31 +89,27 @@ final class CreateDraftInvoiceListener
 }
 ```
 
-## Pelajaran 2: Jaga Isolasi Data (Multi-Tenancy) di Shared Kernel
+## Pelajaran 2: Taruh Urusan Multi-Tenancy di Shared Kernel
 
-Di sistem seperti **Spinotek ERP**, satu database melayani banyak unit perusahaan (`tenant_id`). Mengandalkan `->where('tenant_id', ...)` secara manual di setiap query itu sangat rawan lupa.
+Di aplikasi multi-tenant yang satu database-nya dipakai banyak klien (`tenant_id`), ngandelin `->where('tenant_id', ...)` secara manual di tiap query itu rawan banget lupa.
 
-Solusinya: tempatkan **Global Scope** dan trait `BelongsToTenant` di `app/Shared/` sehingga setiap modul yang memakainya otomatis aman dari kebocoran data lintas perusahaan.
+Lebih aman taruh **Global Scope** dan trait `BelongsToTenant` di `app/Shared/`. Jadi tiap Model di modul mana pun yang pakai trait itu otomatis aman dan data antar-tenant nggak bakal ketukar atau bocor.
 
-## Pelajaran 3: Kapan Modul Baru Harus Dipecah ke Microservice?
+## Pelajaran 3: Kapan Baru Masuk Akal Pecah ke Microservice?
 
-Jangan memecah modul hanya karena tren. Pertimbangkan pemisahan service **hanya jika**:
-1. Salah satu modul punya beban trafik/CPU yang sangat berbeda (misalnya engine export PDF atau streaming video).
-2. Ada tim terpisah yang benar-benar butuh siklus rilis independen.
-3. Sudah ada kebutuhan kepatuhan keamanan yang mengharuskan isolasi fisik server.
+Jangan pecah service cuma karena ikut-ikutan tren. Baru pertimbangkan pisah service kalau memang sudah ketemu kondisi seperti ini:
+1. Ada satu modul dengan beban CPU/trafik yang beda jauh dari lainnya (misalnya engine render PDF besar atau pemrosesan video).
+2. Ada tim terpisah yang memang butuh jadwal rilis sendiri-sendiri.
+3. Ada kebutuhan regulasi atau *compliance* yang mewajibkan servernya dipisah secara fisik.
 
-Selama belum memenuhi syarat di atas, Modular Monolith memberi kita **kecepatan development monolith** sekaligus **kerapian batas domain microservices**.
+Selama belum sampai titik itu, Modular Monolith kasih kamu kecepatan ngoding ala monolith sekaligus kerapian batas domain ala microservices.
 
-## Common Pitfalls dari Pengalaman Nyata
+## Tiga Jebakan yang Sering Kejadian
 
-1. **Over-engineering di hari pertama**: Membuat 15 layer interface untuk CRUD sederhana justru memperlambat tim.
-2. **Database transaction lintas event**: Pastikan listener yang bersifat *side-effect* (seperti kirim email/WA) berjalan `ShouldQueue` atau `afterCommit()`, bukan menahan transaksi database utama.
-3. **Nama folder generik**: Hindari membuat modul bernama `General` atau `Misc` karena lambat laun akan jadi tempat sampah semua kode baru.
+- **Over-engineering sejak hari pertama**: Bikin 15 interface dan repository cuma buat CRUD simpel justru bikin tim jalan di tempat.
+- **Side-effect nahan transaksi database**: Listener yang manggil pihak ketiga (kirim email, WhatsApp, generate PDF) sebaiknya jalan pakai `ShouldQueue` atau `afterCommit()`, jangan sampai bikin transaksi utama ikut timeout.
+- **Bikin modul "tempat sampah"**: Hindari bikin folder `General` atau `Misc`, karena lama-lama semua kode yang bingung mau ditaruh mana bakal numpuk di situ.
 
-## Checklist Memulai Modular Backend di Laravel
+## Intinya
 
-- [ ] Identifikasi 3–5 domain bisnis utama (misal `CRM`, `Billing`, `Operations`).
-- [ ] Pastikan `Shared/` hanya berisi hal yang benar-benar lintas domain (auth/tenancy/base helper).
-- [ ] Gunakan **Domain Event** atau **Contract + DTO** untuk komunikasi lintas modul.
-- [ ] Jalankan listener eksternal (email, WhatsApp, PDF) secara *async* setelah database `commit`.
-- [ ] Evaluasi ulang arsitektur seiring pertumbuhan tim—pecah jadi service terpisah hanya saat benar-benar perlu.
+Mulai aja dari 3 sampai 5 domain utama yang paling jelas di aplikasimu. Taruh hal yang benar-benar dipakai bersama di `Shared/`, pisahkan komunikasi lintas modul lewat Event atau Contract, dan jangan buru-buru pecah server sebelum skalanya memang minta.

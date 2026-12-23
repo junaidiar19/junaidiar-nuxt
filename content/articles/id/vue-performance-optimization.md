@@ -1,6 +1,6 @@
 ---
 title: "Optimasi Performa Vue 3 & Nuxt: Bundle Ringan & Rendering Anti-Lag"
-description: "Tips praktis mempercepat rendering dan mengecilkan ukuran bundle di aplikasi Vue 3 serta Nuxt agar mulus di laptop maupun HP."
+description: "Tips praktis bikin rendering lebih mulus dan bundle lebih ringan di aplikasi Vue 3 serta Nuxt, baik di laptop maupun HP."
 date: "2026-12-19"
 category: "Vue"
 readTime: "5 min read"
@@ -10,13 +10,15 @@ tags: ["Vue", "Nuxt", "Performance"]
 published: true
 ---
 
-Pernah buka halaman web Vue yang sebenarnya tampilannya simpel, tapi scroll-nya terasa patah-patah atau loading awalnya lambat di HP? Biasanya masalahnya ada pada **ukuran bundle yang membengkak** atau **reaktivitas yang bekerja berlebihan**.
+Pernah buka web Vue yang tampilannya kelihatan simpel, tapi pas di-scroll agak patah-patah atau loading awalnya kerasa berat di HP? Biasanya biang keroknya cuma dua: **bundle JS yang kegedean** atau **reactivity Vue yang kerja terlalu berat**.
 
 ![3 pilar optimasi performa di Vue 3 dan Nuxt](/img/articles/vue-perf-pipeline.svg)
 
-## 1. Lazy Load Komponen Berat
+Berikut 4 *quick wins* yang biasanya paling cepat kerasa efeknya di *real project*.
 
-Jangan memuat komponen modal besar, editor teks, atau library chart saat halaman baru pertama dibuka jika user belum tentu membutuhkannya.
+## 1. Lazy Load Komponen yang Berat
+
+Modal detail yang kompleks, rich text editor, atau library chart nggak perlu ikut di-load pas halaman pertama kali dibuka—apalagi kalau user belum tentu ngeklik fitur itu.
 
 ```ts
 const HeavyChartModal = defineAsyncComponent(
@@ -24,25 +26,21 @@ const HeavyChartModal = defineAsyncComponent(
 )
 ```
 
-Di Nuxt, kamu bahkan cukup menambahkan prefix `Lazy` pada nama komponen: `<LazyProjectDetailModal />`.
+Kalau pakai Nuxt, lebih praktis lagi: cukup tambahin prefix `Lazy` di nama komponennya, misalnya `<LazyProjectDetailModal />`.
 
-## 2. Gunakan `computed` Bukan Method di Template
+## 2. Pakai `computed`, Bukan Method di Template
 
-`computed` menyimpan hasil perhitungan (*cache*) dan hanya dihitung ulang jika dependensinya berubah, sedangkan method biasa dijalankan ulang di setiap render.
+Kalau kamu manggil function langsung di template (`{{ formatSummary(items) }}`), function itu bakal jalan terus setiap kali komponen re-render. Dengan `computed`, hasilnya di-cache dan baru dihitung ulang kalau data sumbernya benar-benar berubah.
 
-## 3. Gunakan `shallowRef` untuk Dataset Besar
+## 3. Gunakan `shallowRef` untuk Data yang Besar
 
-Saat menampilkan ratusan atau ribuan baris data statis (seperti log atau arsip produk), `ref()` membuat setiap properti di dalamnya jadi reaktif secara mendalam. Menggunakan `shallowRef()` memangkas beban memori dan membuat scroll terasa jauh lebih ringan.
+Pas nampilin ratusan sampai ribuan baris data statis (kayak log transaksi atau arsip katalog), `ref()` bikin setiap properti di dalam array jadi reaktif secara mendalam. Ganti ke `shallowRef()` bikin penggunaan memori jauh lebih hemat dan scroll jadi lebih mulus.
 
-## 4. Debounce Input Pencarian & Optimasi Gambar
+## 4. Debounce Input Search & Kompres Gambar
 
-- Beri jeda *debounce* `250–300ms` pada input search yang memanggil API.
-- Kompres gambar ke format **WebP** dan selalu tambahkan `loading="lazy"` untuk gambar di bawah lipatan layar.
+- Kasih jeda *debounce* sekitar `250–300ms` di input pencarian yang nembak API, biar server nggak dibanjiri request setiap kali user ngetik satu huruf.
+- Konversi gambar ke format **WebP** dan tambahin `loading="lazy"` buat gambar yang posisinya di bawah (belum kelihatan pas halaman pertama dibuka).
 
-## Checklist Performa Vue & Nuxt
+## Cara Cepat Cek Bottleneck
 
-- [ ] Lazy load modal, chart, dan editor dengan `defineAsyncComponent` / `<Lazy*>`.
-- [ ] Ganti perhitungan berulang di template menjadi `computed`.
-- [ ] Pertimbangkan `shallowRef` untuk list data besar yang hanya diganti utuh.
-- [ ] Debounce input search yang memicu fetch API.
-- [ ] Gunakan gambar `.webp` terkompresi dengan rasio konsisten.
+Sebelum nebak-nebak bagian mana yang bikin berat, buka tab **Network** di DevTools buat lihat file JS atau gambar mana yang ukurannya paling bengkak, lalu cek tab **Performance / Timeline** di Vue DevTools buat lihat komponen mana yang paling sering re-render.
