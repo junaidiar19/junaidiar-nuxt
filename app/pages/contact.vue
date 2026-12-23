@@ -53,12 +53,9 @@ const channels = computed(() => [
   },
 ])
 
-useSeoMeta({
+usePageSeo({
   title: () => t.value.contactPage.seoTitle,
   description: () => t.value.contactPage.seoDescription,
-  ogTitle: () => t.value.contactPage.seoTitle,
-  ogDescription: () => t.value.contactPage.seoDescription,
-  ogImage: '/img/og-image.jpeg',
 })
 </script>
 

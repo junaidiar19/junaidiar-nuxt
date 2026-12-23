@@ -93,12 +93,9 @@ const goToPage = (page: number) => {
   }
 }
 
-useSeoMeta({
+usePageSeo({
   title: () => t.value.articlesPage.seoTitle,
   description: () => t.value.articlesPage.seoDescription,
-  ogTitle: () => t.value.articlesPage.seoTitle,
-  ogDescription: () => t.value.articlesPage.seoDescription,
-  ogImage: '/img/og-image.jpeg',
 })
 </script>
 

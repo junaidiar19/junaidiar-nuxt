@@ -12,25 +12,34 @@ const { data: latestArticles } = await useAsyncData('home-latest-articles', () =
 
 const featuredProjects = computed(() => projects.slice(0, 2))
 
-useHead({
-  link: [
-    { rel: 'canonical', href: 'https://junaidi.web.id' },
-  ],
-})
-
-useSeoMeta({
+usePageSeo({
   title: () => t.value.seo.title,
   description: () => t.value.seo.description,
-  ogTitle: () => t.value.seo.title,
-  ogDescription: () => t.value.seo.ogDescription,
-  ogImage: '/img/og-image.jpeg',
-  ogImageType: 'image/jpeg',
-  ogType: 'website',
-  ogUrl: 'https://junaidi.web.id',
-  twitterCard: 'summary_large_image',
-  twitterTitle: () => t.value.seo.title,
-  twitterDescription: () => t.value.seo.ogDescription,
-  twitterImage: '/img/og-image.jpeg',
+  path: '/',
+  jsonLd: () => [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Junaidi Abdul Rahman',
+      alternateName: 'Junaidi A. Rahman',
+      url: 'https://junaidi.web.id',
+      image: 'https://junaidi.web.id/img/junaidi-new.jpg',
+      jobTitle: 'Software Engineer & Backend Developer',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Banjarmasin',
+        addressRegion: 'South Kalimantan',
+        addressCountry: 'ID',
+      },
+      sameAs: [contact.github, contact.linkedin, contact.instagram],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Junaidi A. Rahman',
+      url: 'https://junaidi.web.id',
+    },
+  ],
 })
 </script>
 

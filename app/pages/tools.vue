@@ -21,12 +21,9 @@ const handleMakeQrFromWa = (url: string) => {
   activeTool.value = 'qr'
 }
 
-useSeoMeta({
+usePageSeo({
   title: () => t.value.toolsPage.seoTitle,
   description: () => t.value.toolsPage.seoDescription,
-  ogTitle: () => t.value.toolsPage.seoTitle,
-  ogDescription: () => t.value.toolsPage.seoDescription,
-  ogImage: '/img/og-image.jpeg',
 })
 </script>
 

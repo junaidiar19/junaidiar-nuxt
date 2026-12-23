@@ -17,12 +17,9 @@ const filteredProjects = computed(() => {
   return projects.filter(p => p.tag === selectedTag.value)
 })
 
-useSeoMeta({
+usePageSeo({
   title: () => t.value.projectsPage.seoTitle,
   description: () => t.value.projectsPage.seoDescription,
-  ogTitle: () => t.value.projectsPage.seoTitle,
-  ogDescription: () => t.value.projectsPage.seoDescription,
-  ogImage: '/img/og-image.jpeg',
 })
 </script>
 

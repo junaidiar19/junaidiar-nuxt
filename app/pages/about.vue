@@ -2,12 +2,9 @@
 const { t } = useLang()
 const { yearsOfExperience, experiences, awards, activities, books, contact } = usePortfolio()
 
-useSeoMeta({
+usePageSeo({
   title: () => t.value.aboutPage.seoTitle,
   description: () => t.value.aboutPage.seoDescription,
-  ogTitle: () => t.value.aboutPage.seoTitle,
-  ogDescription: () => t.value.aboutPage.seoDescription,
-  ogImage: '/img/og-image.jpeg',
 })
 </script>
 

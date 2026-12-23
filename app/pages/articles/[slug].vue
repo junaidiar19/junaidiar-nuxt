@@ -95,12 +95,30 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateProgress)
 })
 
-useSeoMeta({
+usePageSeo({
   title: () => `${article.value?.title} — Junaidi A. Rahman`,
   description: () => article.value?.description ?? '',
-  ogTitle: () => article.value?.title ?? '',
-  ogDescription: () => article.value?.description ?? '',
-  ogImage: '/img/og-image.jpeg',
+  type: 'article',
+  publishedTime: article.value?.date,
+  author: 'Junaidi A. Rahman',
+  jsonLd: () => ({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.value?.title,
+    description: article.value?.description,
+    datePublished: article.value?.date,
+    url: `https://junaidi.web.id${route.path}`,
+    image: 'https://junaidi.web.id/img/og-image.jpeg',
+    author: {
+      '@type': 'Person',
+      name: 'Junaidi A. Rahman',
+      url: 'https://junaidi.web.id/about',
+    },
+    publisher: {
+      '@type': 'Person',
+      name: 'Junaidi A. Rahman',
+    },
+  }),
 })
 </script>
 
