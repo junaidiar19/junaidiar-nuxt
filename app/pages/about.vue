@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { t } = useLang()
-const { experiences, activities, books, contact } = usePortfolio()
+const { yearsOfExperience, experiences, activities, books, contact } = usePortfolio()
 
 useSeoMeta({
   title: () => t.value.aboutPage.seoTitle,
@@ -13,69 +13,153 @@ useSeoMeta({
 
 <template>
   <main>
-    <!-- About Intro & Photo Showcase -->
-    <section class="pt-28 pb-16 lg:pt-36 lg:pb-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="max-w-3xl mb-16 text-outfit">
-          <UiSectionBadge :label="t.aboutPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
-            {{ t.aboutPage.title }}
-          </h1>
-          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
-            {{ t.aboutPage.subtitle }}
-          </p>
-        </div>
+    <!-- Section 1: Open Editorial Magazine About Me -->
+    <section class="pt-28 pb-20 lg:pt-36 lg:pb-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <!-- Top Row: Compact Portrait + Editorial Title & Inline Specs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-14 border-b border-brand-ink/10">
+          <!-- Left: Exclusive Layered Portrait Frame (junaidi-new.jpg) -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-start">
+            <div class="relative w-full max-w-[290px] sm:max-w-[310px] group">
+              <!-- Outer Blueprint Dashed Frame -->
+              <div class="absolute -inset-3 rounded-[34px] border border-dashed border-brand-primary/30 rotate-3 transition-transform duration-500 group-hover:rotate-1 pointer-events-none"></div>
+              <!-- Secondary Warm Amber Accent Frame -->
+              <div class="absolute -inset-2 rounded-[32px] border-2 border-brand-accent/80 -rotate-2 transition-transform duration-500 group-hover:rotate-0 pointer-events-none"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <!-- Photo Grid -->
-          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
-            <figure class="bg-white rounded-[32px] overflow-hidden border border-brand-ink/5 shadow-sm">
-              <div class="aspect-[4/3] overflow-hidden">
+              <!-- Main Crisp White-Bordered Portrait -->
+              <div class="relative aspect-square rounded-[28px] overflow-hidden border-4 border-white shadow-[0_24px_60px_rgba(17,57,45,0.18)] bg-brand-primary">
                 <NuxtImg
                   src="/img/junaidi-new.jpg"
                   alt="Junaidi Abdul Rahman"
-                  class="w-full h-full object-cover object-top"
+                  width="968"
+                  height="968"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                 />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                  <span class="inline-flex items-center space-x-1.5 text-xs font-bold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+                    <span>Banjarmasin, ID</span>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md font-mono text-[10px] font-bold text-brand-accent">
+                    {{ yearsOfExperience }}+ YRS
+                  </span>
+                </div>
               </div>
-              <figcaption class="px-6 py-4 text-xs font-semibold text-brand-ink-muted">
-                {{ t.aboutPage.photoPrimaryCaption }}
-              </figcaption>
-            </figure>
-
-            <figure class="bg-white rounded-[32px] overflow-hidden border border-brand-ink/5 shadow-sm">
-              <div class="aspect-[4/3] overflow-hidden">
-                <NuxtImg
-                  src="/img/photo-profile-2.jpg"
-                  alt="Junaidi Abdul Rahman speaking and collaborating"
-                  loading="lazy"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <figcaption class="px-6 py-4 text-xs font-semibold text-brand-ink-muted">
-                {{ t.aboutPage.photoSecondaryCaption }}
-              </figcaption>
-            </figure>
+            </div>
           </div>
 
-          <!-- Narrative Bio -->
-          <div class="lg:col-span-7 bg-white rounded-[40px] p-8 lg:p-14 border border-brand-ink/5 shadow-sm text-outfit">
-            <h2 class="text-3xl font-black text-brand-ink mb-8 tracking-tight">
-              {{ t.aboutPage.storyHeading }}
+          <!-- Right: Editorial Title + Minimal Typographic Meta Strip -->
+          <div class="lg:col-span-8 text-outfit">
+            <UiSectionBadge :label="t.aboutPage.badge" variant="primary" class="mb-4" />
+
+            <h1 class="text-3xl sm:text-5xl font-black text-brand-ink tracking-tight leading-[1.1] mb-4">
+              {{ t.aboutPage.title }}
+            </h1>
+
+            <p class="font-editorial italic text-2xl sm:text-3xl text-brand-primary leading-snug mb-8">
+              {{ t.aboutPage.subtitle }}
+            </p>
+
+            <!-- Modern Minimalist Specs Strip (No Classic Icon Cards) -->
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-6 border-t border-brand-ink/10">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
+                  {{ t.aboutPage.locationLabel }}
+                </p>
+                <p class="text-sm font-extrabold text-brand-ink">{{ t.aboutPage.locationValue }}</p>
+              </div>
+              <div class="hidden sm:block h-8 w-px bg-brand-ink/10"></div>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
+                  {{ t.aboutPage.focusLabel }}
+                </p>
+                <p class="text-sm font-extrabold text-brand-ink">{{ t.aboutPage.focusValue }}</p>
+              </div>
+              <div class="hidden sm:block h-8 w-px bg-brand-ink/10"></div>
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mb-0.5">
+                  Delivery
+                </p>
+                <p class="text-sm font-extrabold text-brand-ink">30+ Systems &bull; 7x MSIB Mentor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Open Editorial Story + Compact Manifesto Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-14 items-start">
+          <!-- Left: Clean Narrative Directly on Canvas -->
+          <div class="lg:col-span-7 text-outfit">
+            <h2 class="text-2xl font-black text-brand-ink mb-6 tracking-tight flex items-center space-x-3">
+              <span class="w-6 h-0.5 bg-brand-accent"></span>
+              <span>{{ t.aboutPage.storyHeading }}</span>
             </h2>
-            <div class="space-y-6 text-brand-ink-muted text-lg leading-relaxed">
+
+            <div class="space-y-5 text-brand-ink-muted text-base sm:text-lg leading-relaxed">
               <p v-for="(paragraph, idx) in t.aboutPage.storyParagraphs" :key="idx">
                 {{ paragraph }}
               </p>
+            </div>
+          </div>
+
+          <!-- Right: Compact Deep Forest Focus & Action Card -->
+          <div class="lg:col-span-5 bg-brand-primary text-white rounded-[28px] p-7 sm:p-8 space-y-6 shadow-lg">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-widest text-brand-accent mb-2">
+                &lt;principles /&gt;
+              </p>
+              <p class="font-editorial italic text-2xl sm:text-3xl text-white leading-snug">
+                &ldquo;{{ t.journey.quote }}&rdquo;
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-white/10 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-white/80 font-medium">Backend &amp; APIs</span>
+                <span class="font-mono text-xs text-brand-accent">01</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/80 font-medium">System Architecture</span>
+                <span class="font-mono text-xs text-brand-accent">02</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/80 font-medium">Engineering Leadership</span>
+                <span class="font-mono text-xs text-brand-accent">03</span>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+              <NuxtLink
+                to="/projects"
+                class="inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors"
+              >
+                {{ t.aboutPage.ctaProjects }}
+              </NuxtLink>
+              <NuxtLink
+                to="/contact"
+                class="inline-flex items-center space-x-2 pl-5 pr-2 py-2 rounded-full bg-brand-accent text-brand-ink text-xs font-bold hover:bg-white transition-colors"
+              >
+                <span>{{ t.aboutPage.ctaContact }}</span>
+                <span class="w-6 h-6 rounded-full bg-brand-primary text-white flex items-center justify-center">
+                  <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </span>
+              </NuxtLink>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <LandingJourney :show-read-more="false" />
+    <!-- Section 2: Vertical Work Experience Timeline -->
     <LandingExperiences :experiences="experiences" />
+
+    <!-- Section 3: Left Info + Right 3-Column Marquee Gallery -->
     <LandingActivities :activities="activities" />
+
+    <!-- Section 4: Editorial Reading Grid (Self Growth) -->
     <LandingBookshelf :books="books" />
+
     <LandingCta :contact="contact" />
   </main>
 </template>

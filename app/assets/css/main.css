@@ -65,3 +65,30 @@ body {
   background: #d6d0c4;
   border-radius: 10px;
 }
+
+@keyframes marquee-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee-up {
+  animation: marquee-up 28s linear infinite;
+}
+
+.animate-marquee-down {
+  animation: marquee-down 32s linear infinite;
+}
+

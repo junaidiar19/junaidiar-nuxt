@@ -4,7 +4,7 @@ export const en: TranslationSchema = {
   seo: {
     title: 'Junaidi Abdul Rahman — Software Engineer, Backend Developer & Technical Leader',
     description:
-      'Portfolio of Junaidi Abdul Rahman — Software Engineer, Backend Developer, and Technical Leader based in Yogyakarta, Indonesia. Building reliable web systems and helping teams deliver better software.',
+      'Portfolio of Junaidi Abdul Rahman — Software Engineer, Backend Developer, and Technical Leader based in Banjarmasin, South Kalimantan, Indonesia. Building reliable web systems and helping teams deliver better software.',
     ogDescription:
       'Building reliable web systems, scaling backend architectures, and helping technical teams move with clarity and speed.',
   },
@@ -46,14 +46,14 @@ export const en: TranslationSchema = {
   journey: {
     badge: 'ABOUT ME',
     title: 'From Programmer to Technical Leader.',
-    originLabel: 'Origin',
-    evolvingLabel: 'EVOLVING & MOVING',
-    nowBaseLabel: 'Now Base',
+    baseLabel: 'Engineering Base',
+    baseCity: 'Banjarmasin',
+    baseRegion: 'South Kalimantan, Indonesia',
     paragraph1:
       'My journey started as a programmer building systems from real-world needs. Over time, my focus evolved: not just writing code, but building software that is clear, reliable, and impactful.',
     paragraph2:
       'Today, I combine backend engineering depth, modern productivity workflows, and technical leadership to help development move faster, cleaner, and with better direction.',
-    quote: 'Build with Clarity, Lead with Direction.',
+    quote: 'Systems Built to Scale. Teams Built to Ship.',
     readMore: 'Read Full Story & Experiences',
   },
   expertise: {
@@ -122,16 +122,16 @@ export const en: TranslationSchema = {
   activities: {
     badge: 'BEYOND THE CODE',
     title: 'Activity Gallery',
-    subtitle: 'Professional moments beyond coding that shape my mindset.',
+    subtitle: 'Professional moments beyond coding—presentations, workshops, mentoring, and community milestones that shape my mindset.',
+    hoverHint: 'Hover any column to pause & inspect',
     prevAria: 'Previous activity',
     nextAria: 'Next activity',
   },
   experiences: {
+    badge: 'CAREER TIMELINE',
     title: 'Work Experiences',
     subtitle: 'My professional journey in building systems and leading teams.',
-    swipeHint: 'Swipe to see more',
-    prevAria: 'Previous experience',
-    nextAria: 'Next experience',
+    presentLabel: 'Current',
   },
   projects: {
     badge: 'CASE STUDIES',
@@ -179,12 +179,16 @@ export const en: TranslationSchema = {
   aboutPage: {
     seoTitle: 'About Me — Junaidi Abdul Rahman',
     seoDescription:
-      'Learn about Junaidi Abdul Rahman: journey from programmer in Banjarmasin to Technical Leader in Yogyakarta, work experiences, activities, and reading list.',
+      'Learn about Junaidi Abdul Rahman: Software Engineer, Backend Developer, and Technical Leader based in Banjarmasin, South Kalimantan, Indonesia.',
     badge: 'ABOUT ME',
     title: 'Building Systems, Leading Teams, Sharing Knowledge.',
     subtitle:
       'Software Engineer, Backend Developer, and Technical Leader with hands-on experience delivering EdTech, enterprise, and SaaS web platforms.',
-    photoPrimaryCaption: 'Yogyakarta, Indonesia — Engineering & Leadership Base',
+    locationLabel: 'Based In',
+    locationValue: 'Banjarmasin, South Kalimantan, Indonesia',
+    focusLabel: 'Core Focus',
+    focusValue: 'Backend Architecture & Technical Leadership',
+    photoPrimaryCaption: 'Banjarmasin, South Kalimantan — Engineering & Leadership',
     photoSecondaryCaption: 'Continuous growth through community, mentoring, and real-world delivery',
     storyHeading: 'The Story Behind the Code',
     storyParagraphs: [
@@ -192,6 +196,8 @@ export const en: TranslationSchema = {
       'Across roles as Head of Programmer at Digitaliz, Technical Leader at guruinovatif.id, Mentor at MSIB Kemendikbud RI, and General Manager at Spinotek, I have learned that great software is born from clear architecture, disciplined execution, and strong team communication.',
       'Outside of building systems, I actively write technical guides, present solutions to institutional partners, and continuously learn from books on leadership, strategy, and technology.',
     ],
+    ctaProjects: 'Explore Projects',
+    ctaContact: 'Get in Touch',
   },
   projectsPage: {
     seoTitle: 'Projects & Case Studies — Junaidi Abdul Rahman',
@@ -267,7 +273,7 @@ export const en: TranslationSchema = {
       'Whether you need help architecting a scalable backend, leading a technical delivery, or collaborating on a digital product, feel free to reach out.',
     availabilityBadge: 'Open for Consulting & Collaboration',
     locationLabel: 'Based In',
-    locationValue: 'Yogyakarta, Indonesia (Remote Friendly)',
+    locationValue: 'Banjarmasin, South Kalimantan, Indonesia (Remote Friendly)',
     directChannelsTitle: 'Direct Channels',
     quickMessageTitle: 'Quick Message Builder',
     quickMessageSubtitle:

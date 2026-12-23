@@ -4,7 +4,7 @@ export const id: TranslationSchema = {
   seo: {
     title: 'Junaidi Abdul Rahman — Software Engineer, Backend Developer & Technical Leader',
     description:
-      'Portofolio Junaidi Abdul Rahman — Software Engineer, Backend Developer, dan Technical Leader yang berbasis di Yogyakarta, Indonesia. Membangun sistem web yang andal dan membantu tim menghasilkan software lebih baik.',
+      'Portofolio Junaidi Abdul Rahman — Software Engineer, Backend Developer, dan Technical Leader yang berbasis di Banjarmasin, Kalimantan Selatan, Indonesia. Membangun sistem web yang andal dan membantu tim menghasilkan software lebih baik.',
     ogDescription:
       'Membangun sistem web yang andal, merancang arsitektur backend yang skalabel, dan membantu tim teknis bergerak lebih cepat serta terarah.',
   },
@@ -46,14 +46,14 @@ export const id: TranslationSchema = {
   journey: {
     badge: 'TENTANG SAYA',
     title: 'Dari Programmer ke Technical Leader.',
-    originLabel: 'Asal',
-    evolvingLabel: 'BERTUMBUH & BERGERAK',
-    nowBaseLabel: 'Saat Ini',
+    baseLabel: 'Basis Engineering',
+    baseCity: 'Banjarmasin',
+    baseRegion: 'Kalimantan Selatan, Indonesia',
     paragraph1:
       'Saya memulai perjalanan sebagai programmer yang terbiasa membangun sistem dari kebutuhan nyata. Seiring waktu, fokus saya berkembang: bukan hanya menulis kode, tapi membangun software yang jelas, andal, dan berdampak.',
     paragraph2:
       'Hari ini saya memadukan kedalaman backend engineering, workflow produktivitas modern, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.',
-    quote: 'Build with Clarity, Lead with Direction.',
+    quote: 'Systems Built to Scale. Teams Built to Ship.',
     readMore: 'Baca Cerita & Pengalaman Lengkap',
   },
   expertise: {
@@ -122,16 +122,16 @@ export const id: TranslationSchema = {
   activities: {
     badge: 'DI LUAR DUNIA CODING',
     title: 'Galeri Aktivitas',
-    subtitle: 'Momen profesional di luar coding yang membentuk mindset saya.',
+    subtitle: 'Momen profesional di luar coding—presentasi, workshop, mentoring, dan kolaborasi yang membentuk mindset saya.',
+    hoverHint: 'Arahkan kursor ke kolom untuk pause & lihat detail',
     prevAria: 'Aktivitas sebelumnya',
     nextAria: 'Aktivitas berikutnya',
   },
   experiences: {
+    badge: 'JEJAK KARIER',
     title: 'Pengalaman Kerja',
     subtitle: 'Perjalanan profesional saya dalam membangun sistem dan memimpin tim.',
-    swipeHint: 'Geser untuk melihat lainnya',
-    prevAria: 'Pengalaman sebelumnya',
-    nextAria: 'Pengalaman berikutnya',
+    presentLabel: 'Saat Ini',
   },
   projects: {
     badge: 'STUDI KASUS',
@@ -179,12 +179,16 @@ export const id: TranslationSchema = {
   aboutPage: {
     seoTitle: 'Tentang Saya — Junaidi Abdul Rahman',
     seoDescription:
-      'Mengenal Junaidi Abdul Rahman: perjalanan dari programmer di Banjarmasin hingga Technical Leader di Yogyakarta, pengalaman kerja, aktivitas, dan daftar bacaan.',
+      'Mengenal Junaidi Abdul Rahman: Software Engineer, Backend Developer, dan Technical Leader yang berbasis di Banjarmasin, Kalimantan Selatan, Indonesia.',
     badge: 'TENTANG SAYA',
     title: 'Membangun Sistem, Memimpin Tim, Berbagi Pengetahuan.',
     subtitle:
       'Software Engineer, Backend Developer, dan Technical Leader berpengalaman membangun platform EdTech, enterprise, dan SaaS.',
-    photoPrimaryCaption: 'Yogyakarta, Indonesia — Basis Engineering & Kepemimpinan',
+    locationLabel: 'Berbasis Di',
+    locationValue: 'Banjarmasin, Kalimantan Selatan, Indonesia',
+    focusLabel: 'Fokus Utama',
+    focusValue: 'Arsitektur Backend & Kepemimpinan Teknis',
+    photoPrimaryCaption: 'Banjarmasin, Kalimantan Selatan — Engineering & Leadership',
     photoSecondaryCaption: 'Terus bertumbuh melalui komunitas, mentoring, dan eksekusi nyata',
     storyHeading: 'Cerita di Balik Kode',
     storyParagraphs: [
@@ -192,6 +196,8 @@ export const id: TranslationSchema = {
       'Melalui peran sebagai Head of Programmer di Digitaliz, Technical Leader di guruinovatif.id, Mentor di MSIB Kemendikbud RI, hingga General Manager di Spinotek, saya belajar bahwa software yang hebat lahir dari arsitektur yang jelas, eksekusi disiplin, dan komunikasi tim yang solid.',
       'Di luar membangun sistem, saya aktif menulis panduan teknis, mempresentasikan solusi kepada mitra institusi, serta terus memperkaya wawasan dari buku kepemimpinan, strategi, dan teknologi.',
     ],
+    ctaProjects: 'Lihat Proyek',
+    ctaContact: 'Hubungi Saya',
   },
   projectsPage: {
     seoTitle: 'Proyek & Studi Kasus — Junaidi Abdul Rahman',
@@ -267,7 +273,7 @@ export const id: TranslationSchema = {
       'Jika Anda membutuhkan bantuan merancang arsitektur backend yang skalabel, memimpin eksekusi teknis, atau berkolaborasi membangun produk digital, silakan hubungi saya.',
     availabilityBadge: 'Terbuka untuk Konsultasi & Kolaborasi',
     locationLabel: 'Berbasis Di',
-    locationValue: 'Yogyakarta, Indonesia (Terbuka untuk Remote)',
+    locationValue: 'Banjarmasin, Kalimantan Selatan, Indonesia (Terbuka untuk Remote)',
     directChannelsTitle: 'Kanal Langsung',
     quickMessageTitle: 'Buat Pesan Cepat',
     quickMessageSubtitle:

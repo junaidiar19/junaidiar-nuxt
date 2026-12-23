@@ -94,9 +94,9 @@ export interface TranslationSchema {
   journey: {
     badge: string
     title: string
-    originLabel: string
-    evolvingLabel: string
-    nowBaseLabel: string
+    baseLabel: string
+    baseCity: string
+    baseRegion: string
     paragraph1: string
     paragraph2: string
     quote: string
@@ -137,15 +137,15 @@ export interface TranslationSchema {
     badge: string
     title: string
     subtitle: string
+    hoverHint: string
     prevAria: string
     nextAria: string
   }
   experiences: {
+    badge: string
     title: string
     subtitle: string
-    swipeHint: string
-    prevAria: string
-    nextAria: string
+    presentLabel: string
   }
   projects: {
     badge: string
@@ -193,10 +193,16 @@ export interface TranslationSchema {
     badge: string
     title: string
     subtitle: string
+    locationLabel: string
+    locationValue: string
+    focusLabel: string
+    focusValue: string
     photoPrimaryCaption: string
     photoSecondaryCaption: string
     storyHeading: string
     storyParagraphs: string[]
+    ctaProjects: string
+    ctaContact: string
   }
   projectsPage: {
     seoTitle: string

@@ -21,48 +21,34 @@ const { t } = useLang()
 
     <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-center">
-        <!-- Left: Visual Story -->
+        <!-- Left: Single Base Visual Card -->
         <div class="lg:col-span-5 order-2 lg:order-1">
           <div class="relative bg-white/[0.06] backdrop-blur-md rounded-[36px] p-8 sm:p-10 border border-white/10">
-            <div class="space-y-0">
-              <!-- Origin Card -->
-              <div class="relative group">
-                <div class="flex items-center space-x-5">
-                  <div class="w-16 h-16 shrink-0 bg-brand-accent rounded-2xl flex items-center justify-center text-brand-ink shadow-lg group-hover:rotate-6 transition-transform duration-300">
-                    <i class="fa-solid fa-map-location-dot text-xl"></i>
-                  </div>
-                  <div>
-                    <p class="text-[11px] font-black text-brand-accent uppercase tracking-widest mb-1">{{ t.journey.originLabel }}</p>
-                    <h4 class="text-2xl font-black text-white">Banjarmasin, ID</h4>
-                  </div>
-                </div>
-                <div class="flex justify-center my-2">
-                  <div class="w-px h-12 border-l-2 border-dashed border-white/25"></div>
-                </div>
+            <div class="flex items-center space-x-4 mb-8">
+              <div class="w-14 h-14 shrink-0 bg-brand-accent rounded-2xl flex items-center justify-center text-brand-ink shadow-lg">
+                <i class="fa-solid fa-location-dot text-xl"></i>
               </div>
-
-              <!-- Growth Indicator -->
-              <div class="flex justify-center">
-                <div class="px-5 py-1.5 bg-white/10 rounded-full text-[10px] font-black text-brand-accent uppercase tracking-[0.25em]">
-                  {{ t.journey.evolvingLabel }}
-                </div>
+              <div>
+                <p class="text-[11px] font-black text-brand-accent uppercase tracking-widest mb-1">
+                  {{ t.journey.baseLabel }}
+                </p>
+                <h4 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  {{ t.journey.baseCity }}
+                </h4>
+                <p class="text-sm text-white/70 font-medium">
+                  {{ t.journey.baseRegion }}
+                </p>
               </div>
+            </div>
 
-              <div class="flex justify-center my-2">
-                <div class="w-px h-12 border-l-2 border-dashed border-white/25"></div>
+            <div class="grid grid-cols-2 gap-3 pt-6 border-t border-white/10">
+              <div class="p-4 rounded-2xl bg-white/[0.05]">
+                <p class="font-mono text-xs text-brand-accent mb-1">&lt;backend /&gt;</p>
+                <p class="text-sm font-bold text-white">Laravel &amp; APIs</p>
               </div>
-
-              <!-- Current Base Card -->
-              <div class="relative group">
-                <div class="flex items-center space-x-5">
-                  <div class="w-16 h-16 shrink-0 bg-white rounded-2xl flex items-center justify-center text-brand-primary shadow-lg group-hover:-rotate-6 transition-transform duration-300">
-                    <i class="fa-solid fa-house-laptop text-xl"></i>
-                  </div>
-                  <div>
-                    <p class="text-[11px] font-black text-white/60 uppercase tracking-widest mb-1">{{ t.journey.nowBaseLabel }}</p>
-                    <h4 class="text-2xl font-black text-white">Yogyakarta, ID</h4>
-                  </div>
-                </div>
+              <div class="p-4 rounded-2xl bg-white/[0.05]">
+                <p class="font-mono text-xs text-brand-accent mb-1">{ lead }</p>
+                <p class="text-sm font-bold text-white">Tech Leadership</p>
               </div>
             </div>
           </div>

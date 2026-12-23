@@ -85,7 +85,7 @@ onUnmounted(() => {
               leave-to-class="opacity-0 -translate-y-2"
             >
               <p :key="currentSlide?.title" class="font-editorial italic text-2xl sm:text-3xl text-brand-primary">
-                {{ currentSlide?.title }} &mdash; Yogyakarta, ID
+                {{ currentSlide?.title }} &mdash; Banjarmasin, ID
               </p>
             </Transition>
           </div>
