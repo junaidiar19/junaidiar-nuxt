@@ -154,7 +154,7 @@ const THEME_STORAGE_KEY = 'junaidi-theme-id'
 const TYPO_STORAGE_KEY = 'junaidi-typo-id'
 
 const DEFAULT_THEME_ID = 'cobalt-amber'
-const DEFAULT_TYPO_ID = 'editorial-clean'
+const DEFAULT_TYPO_ID = 'modern-editorial'
 
 export function useThemeCustomizer() {
   const activeThemeId = useState('customizer-theme', () => DEFAULT_THEME_ID)
