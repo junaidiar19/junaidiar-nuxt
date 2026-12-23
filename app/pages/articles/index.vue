@@ -44,8 +44,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="pt-32">
-    <section class="py-16 lg:py-24 bg-white">
+  <main>
+    <section class="pt-28 pb-16 lg:pt-36 lg:pb-24">
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mb-12 text-outfit">
           <UiSectionBadge :label="t.articlesPage.badge" variant="red" class="mb-6" />

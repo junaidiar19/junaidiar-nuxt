@@ -24,9 +24,9 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="pt-32">
+  <main>
     <!-- Page Header + Filter -->
-    <section class="pt-16 pb-8 bg-white">
+    <section class="pt-28 pb-8 lg:pt-36">
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mb-12 text-outfit">
           <UiSectionBadge :label="t.projectsPage.badge" variant="red" class="mb-6" />

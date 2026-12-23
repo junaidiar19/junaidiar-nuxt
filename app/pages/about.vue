@@ -12,9 +12,9 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="pt-32">
+  <main>
     <!-- About Intro & Photo Showcase -->
-    <section class="py-16 lg:py-24 bg-white">
+    <section class="pt-28 pb-16 lg:pt-36 lg:pb-24">
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mb-16 text-outfit">
           <UiSectionBadge :label="t.aboutPage.badge" variant="red" class="mb-6" />

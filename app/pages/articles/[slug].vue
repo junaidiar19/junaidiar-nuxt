@@ -24,8 +24,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="pt-32">
-    <article v-if="article" class="py-16 lg:py-24 bg-white">
+  <main>
+    <article v-if="article" class="pt-28 pb-16 lg:pt-36 lg:pb-24">
       <div class="max-w-3xl mx-auto px-6">
         <NuxtLink
           to="/articles"
