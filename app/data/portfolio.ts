@@ -510,35 +510,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    title: 'SIT BKI',
-    tag: 'Enterprise System',
-    date: '2026-12-11',
-    year: '2026',
-    stack: ['Laravel', 'Bootstrap', 'Sass'],
-    url: 'https://sit-bki.on-forge.com/login',
-    image: '',
-    problem: {
-      id: 'Diperlukan sistem informasi terpadu untuk mengelola dokumen, aset media internal, serta pencatatan aktivitas pengguna dengan kontrol akses yang ketat.',
-      en: 'Required an integrated information system to manage internal media assets, documents, and auditable user activity logs with strict access control.',
-    },
-    solution: {
-      id: 'Merancang Sistem Informasi Terpadu (SIT BKI) berbasis Laravel dengan manajemen media terstruktur, pencatatan activity log, dan autentikasi aman.',
-      en: 'Architected the SIT BKI integrated information system on Laravel with structured media library management, comprehensive activity logging, and secure authentication.',
-    },
-    impact: {
-      id: [
-        'Audit trail lengkap atas setiap perubahan data melalui activity log.',
-        'Manajemen file dan media internal yang terorganisir.',
-        'Alur kerja operasional internal yang lebih tertib dan terukur.',
-      ],
-      en: [
-        'Full audit trail across data mutations via activity logging.',
-        'Organized internal file and media asset management.',
-        'More structured and measurable internal operational workflows.',
-      ],
-    },
-  },
-  {
     title: 'Ficons Media',
     tag: 'Media & Commerce',
     date: '2026-11-20',
@@ -636,7 +607,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Tailwind'],
     url: 'https://umrohbarengepsgroup.com/',
-    image: '',
+    image: '/img/projects/umroh-eps.webp',
     problem: {
       id: 'Agen perjalanan Umroh membutuhkan platform web yang memudahkan calon jamaah memilih paket sekaligus melacak konversi leads dari tim agen via WhatsApp.',
       en: 'An Umrah travel agency needed a web platform that simplifies package discovery for pilgrims while tracking agent WhatsApp lead conversions.',
@@ -659,42 +630,13 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    title: 'Tambatan Kapal',
-    tag: 'Industrial Fleet Management',
-    date: '2026-04-28',
-    year: '2026',
-    stack: ['Nuxt', 'Vue', 'Supabase', 'Tailwind'],
-    url: 'https://tambatan.vercel.app/',
-    image: '',
-    problem: {
-      id: 'Pencatatan aktivitas tambatan kapal di lapangan sering terkendala akses dan membutuhkan aplikasi yang ringan, cepat, serta bisa dipakai seperti aplikasi native.',
-      en: 'Field recording of vessel mooring operations needed a fast, lightweight application with native-like offline/PWA usability.',
-    },
-    solution: {
-      id: 'Membangun aplikasi web PWA Tambatan Kapal menggunakan Nuxt, Vue, Tailwind CSS, dan database Supabase untuk sinkronisasi data lapangan secara cepat.',
-      en: 'Built the Tambatan Kapal PWA using Nuxt, Vue, Tailwind CSS, and Supabase for fast, reliable field data synchronization.',
-    },
-    impact: {
-      id: [
-        'Dapat diinstal sebagai PWA untuk akses cepat langsung dari perangkat lapangan.',
-        'Sinkronisasi data operasional kapal secara real-time dengan Supabase.',
-        'Antarmuka ringkas dan responsif untuk penggunaan di lapangan.',
-      ],
-      en: [
-        'Installable as a PWA for instant access on field devices.',
-        'Real-time vessel mooring data synchronization via Supabase.',
-        'Clean, responsive interface designed for field operators.',
-      ],
-    },
-  },
-  {
     title: 'Spinotek ERP',
     tag: 'Enterprise System',
     date: '2026-12-22',
     year: '2026',
     stack: ['Laravel', 'Vue', 'Horizon', 'Tailwind'],
     url: 'https://erp.spinotek.com/',
-    image: '/img/projects/spinotek-erp-1.webp',
+    image: '/img/projects/spinotek-erp-3.webp',
     images: [
       '/img/projects/spinotek-erp-1.webp',
       '/img/projects/spinotek-erp-2.webp',
@@ -786,7 +728,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Inertia', 'Vue', 'Tailwind'],
     url: 'https://kickpreneur.spinotek.com/',
-    image: '',
+    image: '/img/projects/kickpreneur.webp',
     problem: {
       id: 'Dibutuhkan platform pengembangan kewirausahaan modern dengan pengalaman login aman (termasuk Passkeys) dan antarmuka interaktif untuk para founder maupun peserta program.',
       en: 'Needed a modern entrepreneurship platform with passwordless Passkey authentication and an interactive SPA interface for founders and program participants.',
@@ -815,7 +757,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Filament', 'Tailwind'],
     url: 'https://greenville.id/',
-    image: '',
+    image: '/img/projects/greenville.webp',
     problem: {
       id: 'Diperlukan website resmi dan katalog properti dengan pengelolaan aset media yang rapi serta kontrol SEO untuk meningkatkan konversi calon pembeli.',
       en: 'Required an official corporate website and property catalog with clean media asset management and SEO controls to drive buyer inquiries.',
@@ -844,7 +786,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Filament', 'Tailwind'],
     url: 'https://innovera.co.id/',
-    image: '',
+    image: '/img/projects/innovera.webp',
     problem: {
       id: 'Innovera membutuhkan landing platform korporat yang profesional, cepat dimuat, dan kontennya mudah diperbarui oleh tim internal tanpa bantuan developer.',
       en: 'Innovera needed a fast, professional corporate landing platform whose content could be updated effortlessly by internal teams.',
@@ -936,7 +878,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Filament', 'Tailwind'],
     url: 'https://wbstech.id/',
-    image: '',
+    image: '/img/projects/wbstech.webp',
     problem: {
       id: 'WBSTech memerlukan portal korporat resmi untuk mempresentasikan layanan teknologi, dokumentasi produk, dan profil perusahaan secara terpercaya.',
       en: 'WBSTech needed an official corporate portal to present its technology services, product documentation, and company profile.',
@@ -1027,20 +969,20 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    title: 'The New You Institute',
+    title: 'Thenewyou ID',
     tag: 'EdTech Innovation',
     date: '2026-06-01',
     year: '2026',
     stack: ['Laravel', 'MySQL'],
     url: 'https://thenewyou.id/',
-    image: '',
+    image: '/img/projects/thenewyou.webp',
     problem: {
       id: 'Individu maupun organisasi membutuhkan satu platform terpadu untuk mengakses pembelajaran video, e-book, webinar, dan pelatihan offline secara terstruktur.',
       en: 'Individuals and organizations needed a unified learning hub to access video courses, e-books, webinars, and offline workshops in one place.',
     },
     solution: {
-      id: 'Mengembangkan platform pembelajaran The New You Institute berbasis Laravel & MySQL dengan modul Video Learning, katalog E-Book, jadwal Webinar, Workshop offline, dan portal Artikel.',
-      en: 'Developed The New You Institute platform on Laravel and MySQL featuring Video Learning modules, an E-Book catalog, Webinar schedules, offline Workshops, and an Articles hub.',
+      id: 'Mengembangkan platform pembelajaran Thenewyou ID berbasis Laravel & MySQL dengan modul Video Learning, katalog E-Book, jadwal Webinar, Workshop offline, dan portal Artikel.',
+      en: 'Developed the Thenewyou ID learning platform on Laravel and MySQL featuring Video Learning modules, an E-Book catalog, Webinar schedules, offline Workshops, and an Articles hub.',
     },
     impact: {
       id: [
