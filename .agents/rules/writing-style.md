@@ -23,11 +23,17 @@ Every technical article should help readers genuinely understand and apply the t
 - **English (`en`)**:
   - Clear, pragmatic, senior-engineer-to-peer tone — concise, direct, and free of corporate buzzwords.
 
-## 3. Code & Formatting Standards
+## 3. Anti-AI Patterns to Avoid
+When drafting or reviewing prose, watch out specifically for these three habits:
+- **Dashes as universal connector**: Don't rely on em-dashes (`—`) to join clauses in every paragraph. Prefer commas, periods, or parentheses; save dashes for rare moments where a pause really helps.
+- **Not-X-but-Y contrasts**: Avoid staged *"bukan X, tapi Y"* / *"not just X, but Y"* phrasing when the negative half adds nothing. State the point directly, and only keep a contrast when both halves genuinely inform the reader.
+- **Forced triads**: Don't force every list or set of examples into groups of three (*A, B, and C*). Use 1, 2, or 4 examples naturally depending on what actually fits.
+
+## 4. Code & Formatting Standards
 - Use **Before vs After** code snippets where contrast helps, or step-by-step code walkthroughs where appropriate.
 - Keep code examples realistic (Laravel 11/12 & Vue 3 / Nuxt style) and concise.
 - Use clear `##` and `###` headings so the article Table of Contents (TOC) stays scannable.
 
-## 4. Portfolio Copywriting (`app/data/portfolio.ts`)
+## 5. Portfolio Copywriting (`app/data/portfolio.ts`)
 - Never repeat tech stack names inside `problem`, `solution`, or `impact` prose (they are already shown in the `stack` badges).
 - Focus on the real business/user problem and concrete operational outcome in plain language.

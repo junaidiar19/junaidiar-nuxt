@@ -10,20 +10,20 @@ tags: ["Laravel", "Architecture", "Backend"]
 published: true
 ---
 
-If you've ever maintained a growing Laravel app—whether it's a **multi-tenant SaaS**, an **order & billing platform**, or an **internal operations system**—you know the exact moment when `app/Http/Controllers` and `app/Models` turn into a giant maze.
+If you've ever maintained a growing Laravel app, whether it's a **multi-tenant SaaS** or an **internal operations system**, you know the exact moment when `app/Http/Controllers` and `app/Models` turn into a giant maze.
 
 Many teams immediately think: *"Let's split this into microservices!"*
 
-In production reality, jumping straight to microservices with a small or mid-sized team usually trades one problem for three harder ones: complex deployments, painful cross-service debugging, and distributed database transactions.
+In production reality, jumping straight to microservices with a small or mid-sized team usually creates harder problems: complex deployments and painful cross-service debugging.
 
 The pragmatic middle ground that has consistently worked well in production is a **Modular Monolith**.
 
-## A Simple Analogy: A Shopping Mall
+## One App, Clear Module Boundaries
 
-Think of your app as one building (**monolith** — one repo, one deployment, one database):
-- Each **module** (`CRM`, `Billing`, `Operations`) is a store with its own entrance, register, and internal rules.
-- `CRM` shouldn't reach into `Billing`'s warehouse and mutate its tables directly.
-- When something important happens, stores communicate through formal channels (**Domain Events** or **Public Contracts/DTOs**).
+Your app stays in one repository and one deployment. Instead of grouping everything by file type, you organize code around business domains (`CRM`, `Billing`, `Operations`):
+- Each **module** owns its own actions, models, and internal rules.
+- `CRM` shouldn't reach into `Billing`'s tables and mutate them directly.
+- Cross-module communication goes through **Domain Events** or **Public Contracts/DTOs**.
 
 ![Modular Monolith Architecture in Laravel](/img/articles/laravel-modular-monolith.svg)
 
@@ -100,8 +100,8 @@ Only extract a module into a separate service when:
 ## Common Pitfalls
 
 1. **Over-engineering on day one**: Avoid deep interface hierarchies for simple CRUD.
-2. **Blocking transactions with side effects**: Queue external listeners (email, WhatsApp, PDF) using `ShouldQueue` or `afterCommit()`.
-3. **Catch-all module names**: Never create a `General` or `Misc` module—it quickly becomes a dumping ground.
+2. **Blocking transactions with side effects**: Queue external listeners (such as sending emails or generating PDFs) using `ShouldQueue` or `afterCommit()`.
+3. **Catch-all module names**: Avoid creating a `General` or `Misc` module, because it quickly becomes a dumping ground.
 
 ## Modular Backend Checklist
 

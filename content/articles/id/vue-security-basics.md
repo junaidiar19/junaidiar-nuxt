@@ -10,9 +10,9 @@ tags: ["Vue", "Nuxt", "Security"]
 published: true
 ---
 
-Masih banyak yang mikir urusan keamanan itu 100% kerjaan backend. Padahal di *real project*, satu celah kecil di frontend Vue atau Nuxt—kayak pakai `v-html` sembarangan atau nyimpen token sensitif di tempat yang salah—udah cukup buat bikin akun user dibajak.
+Masih banyak yang mikir urusan keamanan itu 100% kerjaan backend. Padahal di *real project*, satu celah kecil di frontend Vue atau Nuxt (kayak pakai `v-html` sembarangan atau nyimpen token sensitif di tempat yang salah) udah cukup buat bikin akun user dibajak.
 
-Aturan dasarnya simpel: apa pun yang sampai ke browser user (HTML, bundle JS, state Pinia, sampai `NUXT_PUBLIC_*`) sifatnya publik—siapa aja bisa intip dan ubah lewat DevTools. Jadi semua validasi final dan secret key tetap wajib tinggal di backend.
+Aturan dasarnya simpel: apa pun yang sampai ke browser user (HTML, bundle JS, state Pinia, sampai `NUXT_PUBLIC_*`) sifatnya publik. Siapa aja bisa intip dan ubah lewat DevTools, jadi semua validasi final dan secret key tetap wajib tinggal di backend.
 
 ![Trust boundary antara Browser Client dan Backend Server](/img/articles/vue-trust-boundary.svg)
 
@@ -44,8 +44,8 @@ Untuk aplikasi web modern (misalnya Laravel Sanctum + Nuxt), jauh lebih aman pak
 
 ## 3. Pisahkan Secret Key dari `NUXT_PUBLIC_`
 
-Semua variable yang masuk ke `runtimeConfig.public` atau prefix `VITE_` bakal ikut kebawa ke bundle browser dan bisa dilihat siapa saja. Jadi API key sensitif—seperti payment gateway, AI API, atau SMTP—wajib cuma ada di server-side `runtimeConfig`.
+Semua variable yang masuk ke `runtimeConfig.public` atau prefix `VITE_` bakal ikut kebawa ke bundle browser dan bisa dilihat siapa saja. Jadi API key sensitif (seperti payment gateway atau AI API) wajib cuma ada di server-side `runtimeConfig`.
 
 ## Pegangan Simpel di Frontend
 
-Anggap aja validasi form di Vue itu murni buat bikin UX enak, bukan tembok keamanan utama. Hindari `v-html` kecuali input-nya udah disanitasi, biasakan pasang `rel="noopener noreferrer"` di link eksternal `target="_blank"`, dan pastikan nggak ada secret key yang nyasar ke bundle client.
+Validasi form di Vue itu fungsinya untuk bikin UX enak, sedangkan validasi keamanan asli tetap harus ada di backend. Hindari `v-html` kecuali input-nya udah disanitasi, biasakan pasang `rel="noopener noreferrer"` di link eksternal `target="_blank"`, dan pastikan nggak ada secret key yang nyasar ke bundle client.

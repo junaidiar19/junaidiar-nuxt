@@ -16,7 +16,7 @@ Ever opened a clean-looking Vue app that still feels sluggish to scroll or slow 
 
 ## 1. Lazy Load Heavy Components
 
-Don't ship large modals, chart libraries, or rich text editors in the initial page bundle if users haven't opened them yet.
+Don't ship large modals or chart libraries in the initial page bundle if users haven't opened them yet.
 
 ```ts
 const HeavyChartModal = defineAsyncComponent(
@@ -41,7 +41,7 @@ For hundreds or thousands of read-only items (logs, product archives), `ref()` d
 
 ## Performance Checklist
 
-- [ ] Lazy load heavy modals, charts, and editors with `defineAsyncComponent` / `<Lazy*>`.
+- [ ] Lazy load heavy modals and charts with `defineAsyncComponent` / `<Lazy*>`.
 - [ ] Replace repeated template calculations with `computed`.
 - [ ] Use `shallowRef` for large replaced lists.
 - [ ] Debounce search inputs that trigger network requests.

@@ -10,15 +10,15 @@ tags: ["Vue", "Best Practice", "TypeScript"]
 published: true
 ---
 
-When adopting Vue 3's Composition API, it's tempting to drop everything into a single `.vue` file: API calls, filter state, form validation, date formatting, and 500 lines of template markup. Eventually, that file becomes tough to read and impossible to reuse.
+When adopting Vue 3's Composition API, it's tempting to drop everything into a single `.vue` file: API calls, filter state, form validation, and 500 lines of template markup. Eventually, that file becomes tough to read and hard to reuse.
 
-## A Simple Analogy: UI, Engine, and Pure Tools
+Splitting responsibilities across three layers keeps things manageable:
 
 ![Component, composable, and pure utils separation in Vue 3](/img/articles/vue-composable-pattern.svg)
 
-- **Component (`.vue`)**: Draws UI, accepts typed `props`, emits clear events.
+- **Component (`.vue`)**: Renders UI, accepts typed `props`, and emits clear events.
 - **Composable (`use*.ts`)**: Holds reactive state (`ref`, `computed`), API calls, and lifecycle hooks.
-- **Pure Utils (`.ts`)**: Stateless helper functions (formatting, calculations, validation) that are trivial to unit test.
+- **Pure Utils (`.ts`)**: Stateless helper functions (formatting or calculations) that are easy to unit test.
 
 ## Typed Props & Emits
 
@@ -40,7 +40,7 @@ const emit = defineEmits<{
 ## `computed` vs `watch`
 
 - Reach for **`computed`** when deriving a value from existing state (e.g. `filteredProjects`).
-- Reserve **`watch`** for side effects (saving to `localStorage`, resetting pagination, fetching data on ID change).
+- Reserve **`watch`** for side effects (saving to `localStorage` or fetching data when an ID changes).
 
 ## Vue 3 Best Practice Checklist
 

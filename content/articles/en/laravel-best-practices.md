@@ -10,14 +10,13 @@ tags: ["Laravel", "Best Practice", "Clean Code"]
 published: true
 ---
 
-Early in a project, putting validation, business logic, and JSON formatting straight into a Controller feels fast. Six months later, that 300-line controller method feels like defusing a bomb on every small change.
+Early in a project, putting validation, business logic, and JSON formatting straight into a Controller feels fast. Six months later, that 300-line controller method makes every small edit stressful because you're afraid of breaking another feature.
 
-## A Simple Analogy: A Well-Run Kitchen
-
-- **FormRequest** is the cashier checking that the order is complete and valid.
-- **Controller** is the manager passing the ticket to the kitchen.
-- **Action / Service** is the chef executing the business logic.
-- **API Resource** is the plating that keeps every response consistent.
+Separating responsibilities keeps each file focused on one job:
+- **FormRequest** validates the incoming payload.
+- **Controller** coordinates the HTTP request and response.
+- **Action / Service** runs the business logic.
+- **API Resource** keeps JSON output consistent.
 
 ![Clean Laravel layering diagram](/img/articles/laravel-clean-architecture.svg)
 

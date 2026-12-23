@@ -1,6 +1,6 @@
 ---
 title: "Bikin Laravel Ngebut: Berantas N+1 Query, Indexing, hingga Caching"
-description: "Langkah praktis mempercepat aplikasi Laravel di production tanpa langsung upgrade server—mulai dari eager loading, indexing database, sampai caching."
+description: "Langkah praktis mempercepat aplikasi Laravel di production tanpa langsung upgrade server, mulai dari eager loading, indexing database, sampai caching."
 date: "2026-12-22"
 category: "Laravel"
 readTime: "6 min read"
@@ -10,9 +10,9 @@ tags: ["Laravel", "Performance", "Database"]
 published: true
 ---
 
-Aplikasi Laravel yang rasanya kenceng pas data masih 50 baris sering tiba-tiba melambat begitu data di production udah tembus puluhan ribu baris. Biasanya masalahnya bukan di spesifikasi server, tapi di **cara kita ngambil data dari database**.
+Aplikasi Laravel yang rasanya kenceng pas data masih 50 baris sering tiba-tiba melambat begitu data di production udah tembus puluhan ribu baris. Biasanya penyebab utamanya ada di **cara kita ngambil data dari database**.
 
-Sebelum buru-buru upgrade VPS, coba cek 4 hal ini dulu—biasanya efeknya langsung kerasa.
+Sebelum buru-buru upgrade VPS, coba cek 4 hal ini dulu karena efeknya biasanya langsung kerasa.
 
 ## 1. Berantas N+1 Query dengan Eager Loading
 
@@ -47,11 +47,11 @@ Kalau kamu sering pakai query seperti `WHERE status = 'paid' AND tenant_id = 3 O
 $table->index(['tenant_id', 'status', 'created_at']);
 ```
 
-Tanpa index, database bakal melakukan *full table scan*—ngecek semua baris satu per satu tiap halaman dibuka. Pas datanya ratusan ribu, di situlah halaman mulai terasa lemot.
+Tanpa index, database bakal melakukan *full table scan* dengan mengecek semua baris satu per satu tiap halaman dibuka. Pas datanya ratusan ribu, di situlah halaman mulai terasa lemot.
 
 ## 3. Pakai `Cache::remember()` untuk Data yang Jarang Berubah
 
-Data seperti statistik dashboard, daftar kategori, atau setting aplikasi yang dibaca berkali-kali tapi jarang berubah nggak perlu selalu nembak database tiap request:
+Data seperti statistik dashboard atau daftar kategori yang dibaca berkali-kali tapi jarang berubah nggak perlu selalu nembak database tiap request:
 
 ```php
 $categories = Cache::remember('catalog.categories', now()->addMinutes(30), function () {
@@ -64,7 +64,7 @@ $categories = Cache::remember('catalog.categories', now()->addMinutes(30), funct
 
 ## 4. Lempar Proses Berat ke Queue
 
-Jangan bikin user nunggu loading 8 detik cuma karena sistem lagi kirim email, generate PDF, atau nembak API WhatsApp. Pindahkan ke **Queue Job** supaya response API tetap balik dalam hitungan milidetik.
+Jangan bikin user nunggu loading 8 detik cuma karena sistem lagi kirim email atau generate PDF. Pindahkan ke **Queue Job** supaya response API tetap balik dalam hitungan milidetik.
 
 ## Kebiasaan Kecil Biar Nggak Kecolongan
 

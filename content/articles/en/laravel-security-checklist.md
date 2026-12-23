@@ -1,6 +1,6 @@
 ---
 title: "7 Laravel Security Pitfalls That Sneak Into Production"
-description: "A practical guide to closing the most common Laravel security gaps—mass assignment, raw SQL injection, IDOR, and rate limiting."
+description: "A practical guide to closing the most common Laravel security gaps, including mass assignment, raw SQL injection, IDOR, and rate limiting."
 date: "2026-12-23"
 category: "Laravel"
 readTime: "6 min read"
@@ -12,15 +12,11 @@ published: true
 
 Have you ever assumed a Laravel app was safe simply because it uses Eloquent and Blade, only to discover a regular user could promote themselves to `admin` or open another customer's invoice by changing an ID in the URL?
 
-Relax—it happens all the time in real projects. The good news is that most of these gaps are easy to close once you think in security layers.
-
-## A Simple Analogy: Building Security
-
-Think of your app like an office building:
-- **Rate Limiter** is the front-gate guard stopping someone from knocking 100 times a second.
-- **Auth & CSRF** is the employee badge verifying identity and request origin.
-- **Policy / Gate** is the door lock for each room—having a building badge doesn't mean you can walk into someone else's office.
-- **FormRequest Validation** is the bag check before anyone enters.
+It happens all the time in real projects. The good news is that most of these gaps are easy to close once you think in security layers:
+- **Rate Limiter** stops brute-force floods at the edge.
+- **Auth & CSRF** verifies user identity and request origin.
+- **Policy / Gate** checks whether the user actually owns or can access a record.
+- **FormRequest Validation** filters input before it touches your models.
 
 ![Laravel defense-in-depth request lifecycle](/img/articles/laravel-security-layers.svg)
 

@@ -1,6 +1,6 @@
 ---
 title: "7 Celah Keamanan Laravel yang Sering Lolos ke Production"
-description: "Panduan praktis nutup celah keamanan yang paling sering lolos di Laravel—mulai dari mass assignment, raw SQL injection, IDOR, sampai rate limiting."
+description: "Panduan praktis nutup celah keamanan yang paling sering lolos di Laravel, mulai dari mass assignment, raw SQL injection, sampai IDOR dan rate limiting."
 date: "2026-12-23"
 category: "Laravel"
 readTime: "6 min read"
@@ -74,9 +74,9 @@ Route::post('/login', [AuthController::class, 'login'])
 
 ## 3 Hal Lain yang Sering Kelewat
 
-1. **Kelupaan matiin `APP_DEBUG=true`** di production — pas ada error, stack trace bisa ngebocorin isi `.env` termasuk credential database.
-2. **Upload file tanpa cek MIME type & ekstensi di backend** — jangan cuma ngandelin atribut `accept="..."` di input HTML.
-3. **Ngira backend udah aman karena tombolnya di-hide di frontend** — siapa pun tetap bisa nembak API langsung pakai Postman atau `curl`.
+1. **Kelupaan matiin `APP_DEBUG=true`** di production, karena saat ada error stack trace bisa ngebocorin isi `.env` termasuk credential database.
+2. **Upload file tanpa cek MIME type & ekstensi di backend**, jadi jangan cuma ngandelin atribut `accept="..."` di input HTML.
+3. **Ngira backend udah aman karena tombolnya di-hide di frontend**, padahal siapa pun tetap bisa nembak API langsung pakai Postman atau `curl`.
 
 ## Checklist Cepat Sebelum Deploy
 

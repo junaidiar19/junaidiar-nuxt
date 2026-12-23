@@ -18,7 +18,7 @@ Biar tetap rapi waktu proyek makin besar, biasanya paling nyaman membagi kode ke
 
 - **Component (`.vue`)**: Fokus di tampilan UI, terima `props`, dan kirim event lewat `emits`.
 - **Composable (`use*.ts`)**: Tempatnya state reaktif (`ref`, `computed`), panggilan API, dan *lifecycle* yang bisa dipakai ulang lintas halaman.
-- **Pure Utils (`.ts`)**: Fungsi murni (format tanggal, hitung harga, parsing string) tanpa ketergantungan Vue — enak banget buat di-unit test.
+- **Pure Utils (`.ts`)**: Fungsi murni (format tanggal atau hitung harga) tanpa ketergantungan Vue, jadi enak banget buat di-unit test.
 
 ## Biasakan Pakai Typed Props & Emits
 
@@ -43,7 +43,7 @@ const emit = defineEmits<{
 
 Ini yang paling sering ketukar pas pakai Composition API:
 - Pakai **`computed`** kalau kamu cuma mau ngolah data turunan dari state lain (misalnya `filteredProjects` yang dihitung dari `projects` + `searchQuery`).
-- Pakai **`watch`** khusus buat *side-effect*—misalnya nyimpen preferensi ke `localStorage`, nge-fetch ulang data saat ID berubah, atau me-reset halaman pagination ke 1.
+- Pakai **`watch`** khusus buat *side-effect*, misalnya nyimpen preferensi ke `localStorage` atau nge-fetch ulang data saat ID berubah.
 
 ## Patokan Cepat
 

@@ -10,17 +10,17 @@ tags: ["Laravel", "Architecture", "Backend"]
 published: true
 ---
 
-Kalau kamu pernah pegang *real project* Laravel yang fiturnya terus nambah—entah itu aplikasi SaaS, platform order & billing, atau sistem operasional bisnis—pasti pernah ngerasain momen di mana folder `app/Http/Controllers` dan `app/Models` mulai penuh sesak dan susah dicari.
+Kalau kamu pernah pegang *real project* Laravel yang fiturnya terus nambah, misalnya aplikasi SaaS atau sistem operasional bisnis, pasti pernah ngerasain momen di mana folder `app/Http/Controllers` dan `app/Models` mulai penuh sesak dan susah dicari.
 
 Biasanya, reaksi pertama banyak tim adalah: *"Udah, pecah aja jadi microservices!"*
 
-Padahal kalau dilihat dari pengalaman di production, langsung lompat ke microservices dengan tim kecil sampai menengah justru sering bikin PR baru: deployment makin ribet, debugging lintas server makan waktu, dan jaga konsistensi transaksi database jauh lebih pusing.
+Padahal kalau dilihat dari pengalaman di production, langsung lompat ke microservices dengan tim kecil sampai menengah justru sering bikin PR baru: deployment makin ribet dan debugging lintas server makan waktu.
 
 Jalan tengah yang jauh lebih masuk akal dan enak dirawat adalah **Modular Monolith**.
 
 ## Satu Aplikasi, Tapi Tiap Modul Punya Batasnya Sendiri
 
-Konsepnya simpel: aplikasi tetap satu repo, satu deployment, dan satu database. Bedanya, kode tidak lagi dicampur berdasarkan jenis file (*Controllers*, *Models*, *Services*), tapi dikelompokkan berdasarkan **domain bisnisnya**—misalnya `CRM`, `Billing`, dan `Operations`.
+Konsepnya simpel: aplikasi tetap satu repo dan satu deployment. Bedanya, kode dikelompokkan berdasarkan **domain bisnisnya**, misalnya `CRM`, `Billing`, dan `Operations`.
 
 Aturan mainnya cuma satu: tiap modul ngurusin dapurnya sendiri. Modul `CRM` nggak boleh seenaknya ngubah tabel milik `Billing`. Kalau ada sesuatu yang perlu diketahui modul lain, komunikasinya lewat jalur yang rapi: **Event** atau **Contract/DTO**.
 
@@ -107,7 +107,7 @@ Selama belum sampai titik itu, Modular Monolith kasih kamu kecepatan ngoding ala
 ## Tiga Jebakan yang Sering Kejadian
 
 - **Over-engineering sejak hari pertama**: Bikin 15 interface dan repository cuma buat CRUD simpel justru bikin tim jalan di tempat.
-- **Side-effect nahan transaksi database**: Listener yang manggil pihak ketiga (kirim email, WhatsApp, generate PDF) sebaiknya jalan pakai `ShouldQueue` atau `afterCommit()`, jangan sampai bikin transaksi utama ikut timeout.
+- **Side-effect nahan transaksi database**: Listener yang manggil pihak ketiga (seperti kirim email atau generate PDF) sebaiknya jalan pakai `ShouldQueue` atau `afterCommit()`, jangan sampai bikin transaksi utama ikut timeout.
 - **Bikin modul "tempat sampah"**: Hindari bikin folder `General` atau `Misc`, karena lama-lama semua kode yang bingung mau ditaruh mana bakal numpuk di situ.
 
 ## Intinya

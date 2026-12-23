@@ -18,7 +18,7 @@ Berikut 4 *quick wins* yang biasanya paling cepat kerasa efeknya di *real projec
 
 ## 1. Lazy Load Komponen yang Berat
 
-Modal detail yang kompleks, rich text editor, atau library chart nggak perlu ikut di-load pas halaman pertama kali dibuka—apalagi kalau user belum tentu ngeklik fitur itu.
+Modal detail yang kompleks atau library chart nggak perlu ikut di-load pas halaman pertama kali dibuka, apalagi kalau user belum tentu ngeklik fitur itu.
 
 ```ts
 const HeavyChartModal = defineAsyncComponent(

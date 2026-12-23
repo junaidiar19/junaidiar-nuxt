@@ -10,9 +10,9 @@ tags: ["Laravel", "Best Practice", "Clean Code"]
 published: true
 ---
 
-Di awal *real project*, nulis validasi, logic bisnis, sampai format JSON langsung di dalam Controller memang terasa paling cepat. Tapi enam bulan kemudian—pas satu method Controller udah tembus 300 baris—kita jadi bingung pengen ngubah baris kode tertentu, takut ngerusak fitur yang lain.
+Di awal *real project*, nulis validasi, logic bisnis, dan format JSON langsung di dalam Controller memang terasa paling cepat. Tapi enam bulan kemudian, pas satu method Controller udah tembus 300 baris, kita jadi bingung pengen ngubah baris kode tertentu, takut ngerusak fitur yang lain.
 
-Solusinya bukan langsung bikin arsitektur super kompleks, cukup pisahkan tanggung jawab tiap bagian biar masing-masing file punya satu fokus yang jelas.
+Cara merapikannya cukup dengan memisahkan tanggung jawab tiap bagian biar masing-masing file punya satu fokus yang jelas.
 
 ![Arsitektur layer Laravel yang bersih](/img/articles/laravel-clean-architecture.svg)
 
@@ -27,7 +27,7 @@ public function store(Request $request)
 }
 ```
 
-Masalahnya bukan cuma susah dibaca. Begitu logic yang sama dibutuhin di Artisan Command atau Queue Job, ujung-ujungnya kode di atas bakal di-copy-paste ke mana-mana.
+Begitu logic yang sama dibutuhin di Artisan Command atau Queue Job, ujung-ujungnya kode di atas bakal di-copy-paste ke mana-mana.
 
 ## Langkah Merapikannya
 
@@ -35,7 +35,7 @@ Masalahnya bukan cuma susah dibaca. Begitu logic yang sama dibutuhin di Artisan 
 Biar Controller nggak penuh sama aturan validasi dan custom error message.
 
 ### 2. Bungkus Logic Bisnis ke `Action` Class + `DB::transaction()`
-Satu Action fokus ke satu pekerjaan bisnis yang spesifik—misalnya `CreateOrderAction` atau `ApproveQuotationAction`, bukan `Helper::process()`. Kalau ada proses tulis ke beberapa tabel sekaligus, bungkus pakai `DB::transaction()` biar datanya nggak setengah masuk saat terjadi error.
+Satu Action fokus ke satu pekerjaan bisnis yang spesifik, misalnya `CreateOrderAction` atau `ApproveQuotationAction`. Kalau ada proses tulis ke beberapa tabel sekaligus, bungkus pakai `DB::transaction()` biar datanya nggak setengah masuk saat terjadi error.
 
 ```php
 final class CreateOrderAction
