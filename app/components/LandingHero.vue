@@ -160,36 +160,20 @@ onUnmounted(() => {
               />
             </div>
 
-            <!-- Floating Service Badges (Tablet & Desktop) -->
-            <div class="hidden sm:flex absolute top-12 -left-6 px-4 py-2 rounded-full bg-white shadow-lg items-center space-x-2">
-              <i class="fa-solid fa-globe text-brand-primary text-xs"></i>
-              <span class="text-xs font-extrabold text-brand-ink">{{ t.hero.badges.webApp }}</span>
+            <!-- Clean Floating Service Badges (Compact on Mobile) -->
+            <div class="absolute top-8 -left-2 sm:top-12 sm:-left-6 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white shadow-md sm:shadow-lg flex items-center space-x-1.5 sm:space-x-2">
+              <i class="fa-solid fa-globe text-brand-primary text-[10px] sm:text-xs"></i>
+              <span class="text-[10px] sm:text-xs font-extrabold text-brand-ink">{{ t.hero.badges.webApp }}</span>
             </div>
 
-            <div class="hidden sm:flex absolute top-1/2 -right-6 px-4 py-2 rounded-full bg-brand-accent shadow-lg items-center space-x-2">
-              <i class="fa-solid fa-layer-group text-brand-ink text-xs"></i>
-              <span class="text-xs font-extrabold text-brand-ink">{{ t.hero.badges.customSystem }}</span>
+            <div class="absolute top-[52%] -right-2 sm:top-1/2 sm:-right-6 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-brand-accent shadow-md sm:shadow-lg flex items-center space-x-1.5 sm:space-x-2">
+              <i class="fa-solid fa-layer-group text-brand-ink text-[10px] sm:text-xs"></i>
+              <span class="text-[10px] sm:text-xs font-extrabold text-brand-ink">{{ t.hero.badges.customSystem }}</span>
             </div>
 
-            <div class="hidden sm:flex absolute -bottom-3 left-6 px-4 py-2 rounded-full bg-brand-primary text-white shadow-lg items-center space-x-2">
-              <i class="fa-solid fa-chart-line text-brand-accent text-xs"></i>
-              <span class="text-xs font-extrabold">{{ t.hero.badges.dashboard }}</span>
-            </div>
-
-            <!-- Inline Service Badges below Portrait (Mobile) -->
-            <div class="flex sm:hidden flex-wrap items-center justify-center gap-2 mt-4">
-              <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white shadow-sm text-[11px] font-extrabold text-brand-ink">
-                <i class="fa-solid fa-globe text-brand-primary text-[10px]"></i>
-                <span>{{ t.hero.badges.webApp }}</span>
-              </span>
-              <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-brand-accent shadow-sm text-[11px] font-extrabold text-brand-ink">
-                <i class="fa-solid fa-layer-group text-brand-ink text-[10px]"></i>
-                <span>{{ t.hero.badges.customSystem }}</span>
-              </span>
-              <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-brand-primary shadow-sm text-[11px] font-extrabold text-white">
-                <i class="fa-solid fa-chart-line text-brand-accent text-[10px]"></i>
-                <span>{{ t.hero.badges.dashboard }}</span>
-              </span>
+            <div class="absolute -bottom-2.5 left-4 sm:-bottom-3 sm:left-6 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-brand-primary text-white shadow-md sm:shadow-lg flex items-center space-x-1.5 sm:space-x-2">
+              <i class="fa-solid fa-chart-line text-brand-accent text-[10px] sm:text-xs"></i>
+              <span class="text-[10px] sm:text-xs font-extrabold">{{ t.hero.badges.dashboard }}</span>
             </div>
           </div>
         </div>
