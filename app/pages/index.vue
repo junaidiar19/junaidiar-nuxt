@@ -15,7 +15,7 @@ const { data: latestArticles } = await useAsyncData(
   },
 )
 
-const featuredProjects = computed(() => projects.slice(0, 2))
+const featuredProjects = computed(() => projects.filter(p => p.featured).slice(0, 3))
 
 usePageSeo({
   title: () => t.value.seo.title,

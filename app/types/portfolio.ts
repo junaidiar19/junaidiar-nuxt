@@ -243,6 +243,22 @@ export interface TranslationSchema {
     statsProjectsLabel: string
     statsCategoriesLabel: string
     terminalStatus: string
+    featuredTitle: string
+    featuredBadge: string
+    archiveTitle: string
+    searchPlaceholder: string
+    allYears: string
+    sortNewest: string
+    sortOldest: string
+    loadMore: string
+    showAll: string
+    showingPrefix: string
+    showingOf: string
+    showingSuffix: string
+    noResults: string
+    resetFilters: string
+    prevProject: string
+    nextProject: string
   }
   articlesPage: {
     seoTitle: string

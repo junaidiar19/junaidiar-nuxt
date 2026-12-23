@@ -4,9 +4,15 @@ import { formatProjectDate } from '~/utils/date'
 import { getStackIcon } from '~/utils/stackIcons'
 import { getHostname } from '~/utils/url'
 
-defineProps<{
-  projects: Project[]
-}>()
+withDefaults(
+  defineProps<{
+    projects: Project[]
+    sectionClass?: string
+  }>(),
+  {
+    sectionClass: 'pt-6 pb-20 lg:pt-8 lg:pb-24 bg-brand-surface',
+  },
+)
 
 const emit = defineEmits<{
   select: [project: Project]
@@ -16,7 +22,7 @@ const { t, lang, localize } = useLang()
 </script>
 
 <template>
-  <section class="pt-6 pb-20 lg:pt-8 lg:pb-24 bg-brand-surface">
+  <section :class="sectionClass">
     <div data-aos="fade-up" class="max-w-7xl mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
         <article

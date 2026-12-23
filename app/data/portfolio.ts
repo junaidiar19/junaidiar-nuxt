@@ -290,7 +290,6 @@ export const PROJECTS: Project[] = [
   {
     title: 'LMS BIM University',
     tag: 'Education Ecosystem',
-    featured: true,
     date: '2026-04-20',
     year: '2026',
     stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],

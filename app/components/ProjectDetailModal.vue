@@ -6,10 +6,14 @@ import { getHostname } from '~/utils/url'
 
 const props = defineProps<{
   project: Project | null
+  hasPrev?: boolean
+  hasNext?: boolean
 }>()
 
 const emit = defineEmits<{
   close: []
+  prev: []
+  next: []
 }>()
 
 const { t, lang, localize } = useLang()
@@ -264,13 +268,38 @@ onBeforeUnmount(() => {
             </a>
             <span v-else></span>
 
-            <button
-              type="button"
-              class="px-5 py-2 sm:py-2.5 rounded-full bg-brand-surface hover:bg-brand-primary text-brand-ink hover:text-white text-xs font-semibold transition-colors cursor-pointer"
-              @click="emit('close')"
-            >
-              {{ t.projects.closeLabel }}
-            </button>
+            <div class="flex items-center gap-2 ml-auto">
+              <div v-if="hasPrev || hasNext" class="inline-flex items-center gap-1.5 mr-1">
+                <button
+                  type="button"
+                  :disabled="!hasPrev"
+                  :aria-label="t.projectsPage.prevProject"
+                  class="px-3.5 py-2 rounded-full bg-brand-surface text-brand-ink text-xs font-semibold transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed hover:bg-brand-primary hover:text-white inline-flex items-center gap-1.5"
+                  @click="emit('prev')"
+                >
+                  <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                  <span class="hidden sm:inline">{{ t.projectsPage.prevProject }}</span>
+                </button>
+                <button
+                  type="button"
+                  :disabled="!hasNext"
+                  :aria-label="t.projectsPage.nextProject"
+                  class="px-3.5 py-2 rounded-full bg-brand-surface text-brand-ink text-xs font-semibold transition-colors cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed hover:bg-brand-primary hover:text-white inline-flex items-center gap-1.5"
+                  @click="emit('next')"
+                >
+                  <span class="hidden sm:inline">{{ t.projectsPage.nextProject }}</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="px-5 py-2 sm:py-2.5 rounded-full bg-brand-surface hover:bg-brand-primary text-brand-ink hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                @click="emit('close')"
+              >
+                {{ t.projects.closeLabel }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
