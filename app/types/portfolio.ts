@@ -256,37 +256,89 @@ export interface TranslationSchema {
     seoTitle: string
     seoDescription: string
     badge: string
-    title: string
+    titlePrefix: string
+    titleHighlight: string
     subtitle: string
+    copyBtn: string
+    copied: string
+    clearBtn: string
+    sampleBtn: string
     tabs: {
-      json: string
-      jwt: string
-      caseConverter: string
+      qr: string
+      whatsapp: string
+      password: string
+      image: string
+      wordCounter: string
+      pomodoro: string
     }
-    json: {
-      inputLabel: string
-      outputLabel: string
-      formatBtn: string
-      minifyBtn: string
-      copyBtn: string
-      copied: string
-      sampleBtn: string
-      clearBtn: string
-    }
-    jwt: {
+    qr: {
       inputLabel: string
       placeholder: string
-      headerLabel: string
-      payloadLabel: string
-      sampleBtn: string
+      styleLabel: string
+      downloadPng: string
+      downloadSvg: string
+      emptyHint: string
     }
-    caseConverter: {
+    whatsapp: {
+      phoneLabel: string
+      phonePlaceholder: string
+      formattedLabel: string
+      messageLabel: string
+      messagePlaceholder: string
+      templatesLabel: string
+      previewLabel: string
+      openBtn: string
+      makeQrBtn: string
+    }
+    password: {
+      lengthLabel: string
+      optionsLabel: string
+      uppercase: string
+      lowercase: string
+      numbers: string
+      symbols: string
+      regenerateBtn: string
+      strengthLabel: string
+      strengths: {
+        weak: string
+        medium: string
+        strong: string
+        veryStrong: string
+      }
+    }
+    image: {
+      dropzoneTitle: string
+      dropzoneHint: string
+      changeBtn: string
+      qualityLabel: string
+      formatLabel: string
+      maxWidthLabel: string
+      originalSize: string
+      compressedSize: string
+      savedLabel: string
+      downloadBtn: string
+    }
+    wordCounter: {
       inputLabel: string
       placeholder: string
-      slugLabel: string
-      snakeLabel: string
-      camelLabel: string
-      copyBtn: string
+      words: string
+      characters: string
+      noSpaces: string
+      sentences: string
+      paragraphs: string
+      readingTime: string
+      speakingTime: string
+      minuteUnit: string
+    }
+    pomodoro: {
+      focusMode: string
+      shortBreak: string
+      longBreak: string
+      startBtn: string
+      pauseBtn: string
+      resetBtn: string
+      sessionsLabel: string
+      readyHint: string
     }
   }
   contactPage: {
