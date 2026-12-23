@@ -20,8 +20,8 @@ describe('locales', () => {
     expect(idKeys).toEqual(enKeys)
   })
 
-  it('has matching nav item ids and hero slide counts', () => {
-    expect(id.nav.items.map(i => i.id)).toEqual(en.nav.items.map(i => i.id))
+  it('has matching nav routes and hero slide counts', () => {
+    expect(id.nav.items.map(i => i.to)).toEqual(en.nav.items.map(i => i.to))
     expect(id.hero.slides.length).toBe(en.hero.slides.length)
   })
 })

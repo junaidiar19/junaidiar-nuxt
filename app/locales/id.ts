@@ -2,19 +2,19 @@ import type { TranslationSchema } from '~/types/portfolio'
 
 export const id: TranslationSchema = {
   seo: {
-    title: 'Junaidi Abdul Rahman — Software Engineer, AI-Native Developer & Technical Leader',
+    title: 'Junaidi Abdul Rahman — Software Engineer, Backend Developer & Technical Leader',
     description:
-      'Portofolio Junaidi Abdul Rahman — Software Engineer, AI-Native Developer, dan Technical Leader yang berbasis di Yogyakarta, Indonesia. Membangun sistem web yang andal dan membantu tim menghasilkan software lebih baik.',
+      'Portofolio Junaidi Abdul Rahman — Software Engineer, Backend Developer, dan Technical Leader yang berbasis di Yogyakarta, Indonesia. Membangun sistem web yang andal dan membantu tim menghasilkan software lebih baik.',
     ogDescription:
-      'Membangun sistem web yang andal, meningkatkan workflow development dengan AI, dan membantu tim teknis bergerak lebih cepat serta terarah.',
+      'Membangun sistem web yang andal, merancang arsitektur backend yang skalabel, dan membantu tim teknis bergerak lebih cepat serta terarah.',
   },
   nav: {
     items: [
-      { id: 'about', label: 'Tentang' },
-      { id: 'expertise', label: 'Keahlian' },
-      { id: 'experiences', label: 'Pengalaman' },
-      { id: 'projects', label: 'Proyek' },
-      { id: 'contact', label: 'Kontak' },
+      { to: '/', label: 'Beranda' },
+      { to: '/about', label: 'Tentang' },
+      { to: '/projects', label: 'Proyek' },
+      { to: '/articles', label: 'Artikel' },
+      { to: '/contact', label: 'Kontak' },
     ],
     hireMe: 'Hubungi Saya',
     langId: 'Bahasa',
@@ -25,11 +25,11 @@ export const id: TranslationSchema = {
     available: 'Tersedia untuk Proyek Baru',
     slides: [
       { title: 'Software Engineer', desc: 'Membangun Sistem ', accent: 'Andal' },
-      { title: 'AI-Native Developer', desc: 'Bekerja Lebih Cepat ', accent: 'dengan AI' },
+      { title: 'Backend Developer', desc: 'Merancang API ', accent: 'yang Skalabel' },
       { title: 'Technical Leader', desc: 'Membantu Tim ', accent: 'Bekerja Terarah' },
     ],
     intro:
-      'Saya membangun sistem web yang andal, memanfaatkan AI dalam proses development, dan membantu tim teknis bekerja lebih rapi, cepat, dan terarah.',
+      'Saya membangun sistem web yang andal, merancang arsitektur backend yang skalabel, dan membantu tim teknis bekerja lebih rapi, cepat, dan terarah.',
     ctaWork: 'Bekerjasama',
     ctaPortfolio: 'Lihat Portofolio',
     stayingIn: 'Sedang Berada Di',
@@ -45,14 +45,15 @@ export const id: TranslationSchema = {
     paragraph1:
       'Saya memulai perjalanan sebagai programmer yang terbiasa membangun sistem dari kebutuhan nyata. Seiring waktu, fokus saya berkembang: bukan hanya menulis kode, tapi membangun software yang jelas, andal, dan berdampak.',
     paragraph2:
-      'Hari ini saya memadukan pengalaman software engineering, cara kerja AI-native, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.',
+      'Hari ini saya memadukan kedalaman backend engineering, workflow produktivitas modern, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.',
     quote: 'Build with Clarity, Lead with Direction.',
+    readMore: 'Baca Cerita & Pengalaman Lengkap',
   },
   expertise: {
     badge: 'KEAHLIAN SAYA',
-    title: 'Tiga Pilar Cara Saya Bekerja',
+    title: 'Empat Pilar Cara Saya Bekerja',
     subtitle:
-      'Saya berfokus pada tiga hal utama: membangun software yang andal, bekerja lebih cepat dengan AI, dan membantu tim teknis bergerak lebih terarah.',
+      'Saya berfokus pada empat hal utama: membangun backend yang andal, merancang arsitektur skalabel, menciptakan antarmuka rapi, dan memimpin tim teknis.',
     yearsLabel: 'Tahun Pengalaman',
     projectsLabel: 'Proyek Selesai',
     backend: {
@@ -79,20 +80,14 @@ export const id: TranslationSchema = {
         'Membantu tim teknis bekerja lebih terarah lewat mentoring, code review, perencanaan, SOP, dan keputusan engineering yang lebih konsisten.',
       tags: ['Team Management', 'Scrum/Agile', 'Strategic Planning'],
     },
-    aiNative: {
-      title: 'AI-Native Development',
-      description:
-        'Saya menggunakan AI sebagai bagian natural dari workflow development untuk mempercepat riset, coding, debugging, dokumentasi, dan review tanpa melepas kontrol engineering.',
-      cta: 'Lihat Cara Saya Bekerja dengan AI',
-    },
   },
   aiWorkflow: {
-    badge: 'Workflow Masa Depan',
-    titlePrefix: 'Membangun Lebih Cepat, ',
-    titleHighlight: 'Lebih Cerdas ',
-    titleSuffix: 'dengan AI.',
+    badge: 'Produktivitas Berbasis AI',
+    titlePrefix: 'Tingkatkan ',
+    titleHighlight: 'Produktivitas ',
+    titleSuffix: 'Engineering dengan AI.',
     subtitle:
-      'Saya memanfaatkan AI tidak hanya sebagai pembantu, tetapi sebagai katalisator untuk produktivitas. Coding menjadi lebih rapi, terdokumentasi, dan proses belajar teknologi baru menjadi jauh lebih instan.',
+      'Saya memanfaatkan AI sebagai akselerator produktivitas dalam workflow harian—mempercepat riset, pembuatan boilerplate, debugging, hingga dokumentasi tanpa melepas kendali penuh sebagai engineer.',
     cards: {
       productivity: { title: 'Produktivitas', desc: 'Penyelesaian tugas 2x lebih cepat.' },
       cleanCode: { title: 'Kode Rapi', desc: 'Konsistensi gaya dan dokumentasi.' },
@@ -136,7 +131,9 @@ export const id: TranslationSchema = {
     title: 'Proyek Pilihan',
     challengeLabel: 'Tantangan Utama',
     solutionLabel: 'Arsitektur & Solusi',
+    impactLabel: 'Dampak Utama',
     visitLabel: 'LIHAT PROYEK',
+    viewAll: 'Lihat Semua Proyek',
   },
   bookshelf: {
     badge: 'PERTUMBUHAN DIRI',
@@ -153,14 +150,15 @@ export const id: TranslationSchema = {
       'Saya selalu terbuka untuk mendiskusikan tantangan bisnis Anda dan bagaimana teknologi dapat menyelesaikannya secara elegan dan terukur.',
     emailMe: 'Email Saya',
     whatsappMe: 'Hubungi WhatsApp',
+    contactPage: 'Ke Halaman Kontak',
   },
   footer: {
     tagline:
       'Membangun solusi digital masa depan dengan presisi engineering dan sentuhan artistik.',
     nav: {
       about: 'Tentang',
-      expertise: 'Keahlian',
       projects: 'Proyek',
+      articles: 'Artikel',
       contact: 'Kontak',
     },
     rightsReserved: 'Semua Hak Dilindungi.',
@@ -169,5 +167,78 @@ export const id: TranslationSchema = {
   floatingCta: {
     kicker: 'TANYA SAYA',
     label: 'Chat Sekarang',
+  },
+  homeArticles: {
+    badge: 'TULISAN & CATATAN',
+    title: 'Artikel Terbaru',
+    subtitle: 'Catatan praktis seputar backend engineering, kepemimpinan teknis, dan produktivitas developer.',
+    readAll: 'Lihat Semua Artikel',
+    readArticle: 'Baca Artikel',
+  },
+  aboutPage: {
+    seoTitle: 'Tentang Saya — Junaidi Abdul Rahman',
+    seoDescription:
+      'Mengenal Junaidi Abdul Rahman: perjalanan dari programmer di Banjarmasin hingga Technical Leader di Yogyakarta, pengalaman kerja, aktivitas, dan daftar bacaan.',
+    badge: 'TENTANG SAYA',
+    title: 'Membangun Sistem, Memimpin Tim, Berbagi Pengetahuan.',
+    subtitle:
+      'Software Engineer, Backend Developer, dan Technical Leader berpengalaman membangun platform EdTech, enterprise, dan SaaS.',
+    photoPrimaryCaption: 'Yogyakarta, Indonesia — Basis Engineering & Kepemimpinan',
+    photoSecondaryCaption: 'Terus bertumbuh melalui komunitas, mentoring, dan eksekusi nyata',
+    storyHeading: 'Cerita di Balik Kode',
+    storyParagraphs: [
+      'Saya mulai menulis kode sejak 2018 dari rasa ingin tahu sederhana tentang bagaimana software dapat menyelesaikan masalah operasional nyata. Seiring waktu, perjalanan ini berkembang ke arah memimpin tim engineering, merancang ekosistem SSO terpadu, dan membimbing puluhan developer muda.',
+      'Melalui peran sebagai Head of Programmer di Digitaliz, Technical Leader di guruinovatif.id, Mentor di MSIB Kemendikbud RI, hingga General Manager di Spinotek, saya belajar bahwa software yang hebat lahir dari arsitektur yang jelas, eksekusi disiplin, dan komunikasi tim yang solid.',
+      'Di luar membangun sistem, saya aktif menulis panduan teknis, mempresentasikan solusi kepada mitra institusi, serta terus memperkaya wawasan dari buku kepemimpinan, strategi, dan teknologi.',
+    ],
+  },
+  projectsPage: {
+    seoTitle: 'Proyek & Studi Kasus — Junaidi Abdul Rahman',
+    seoDescription:
+      'Jelajahi seluruh proyek dan studi kasus software engineering oleh Junaidi Abdul Rahman di bidang EdTech, Manajemen Armada Industri, dan Kolaborasi Tim.',
+    badge: 'PORTOFOLIO',
+    title: 'Semua Proyek & Studi Kasus',
+    subtitle:
+      'Kumpulan lengkap sistem yang pernah saya rancang, pimpin, dan bangun—mulai dari tantangan bisnis, solusi teknis, hingga dampak terukur.',
+    allFilter: 'Semua Proyek',
+  },
+  articlesPage: {
+    seoTitle: 'Artikel & Wawasan — Junaidi Abdul Rahman',
+    seoDescription:
+      'Baca artikel praktis seputar Backend Engineering, arsitektur Laravel, Technical Leadership, dan produktivitas developer dengan AI.',
+    badge: 'ARTIKEL',
+    title: 'Catatan & Wawasan Engineering',
+    subtitle:
+      'Pemikiran praktis, pelajaran arsitektur, dan pengalaman kepemimpinan teknis yang ditulis agar bermanfaat bagi sesama developer dan builder.',
+    searchPlaceholder: 'Cari artikel berdasarkan judul atau topik...',
+    allCategories: 'Semua',
+    readArticle: 'Baca Artikel',
+    emptyState: 'Belum ada artikel yang sesuai dengan pencarian atau kategori yang dipilih.',
+    backToArticles: 'Kembali ke Semua Artikel',
+    publishedOn: 'Diterbitkan',
+  },
+  contactPage: {
+    seoTitle: 'Kontak — Junaidi Abdul Rahman',
+    seoDescription:
+      'Hubungi Junaidi Abdul Rahman untuk konsultasi software engineering, arsitektur backend, kepemimpinan teknis, atau kolaborasi proyek.',
+    badge: 'HUBUNGI SAYA',
+    title: 'Mari Diskusikan Sistem Anda Berikutnya.',
+    subtitle:
+      'Jika Anda membutuhkan bantuan merancang arsitektur backend yang skalabel, memimpin eksekusi teknis, atau berkolaborasi membangun produk digital, silakan hubungi saya.',
+    availabilityBadge: 'Terbuka untuk Konsultasi & Kolaborasi',
+    locationLabel: 'Berbasis Di',
+    locationValue: 'Yogyakarta, Indonesia (Terbuka untuk Remote)',
+    directChannelsTitle: 'Kanal Langsung',
+    quickMessageTitle: 'Buat Pesan Cepat',
+    quickMessageSubtitle:
+      'Tulis ringkasan kebutuhan Anda di bawah ini dan kirim langsung lewat WhatsApp atau Email.',
+    nameLabel: 'Nama Anda',
+    namePlaceholder: 'cth. Budi Santoso',
+    topicLabel: 'Topik / Proyek',
+    topicPlaceholder: 'cth. Konsultasi Arsitektur Backend',
+    messageLabel: 'Pesan',
+    messagePlaceholder: 'Ceritakan singkat tujuan, timeline, atau tantangan sistem Anda...',
+    sendWhatsApp: 'Kirim via WhatsApp',
+    sendEmail: 'Kirim via Email',
   },
 }

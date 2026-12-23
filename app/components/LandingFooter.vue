@@ -19,12 +19,12 @@ const year = new Date().getFullYear()
       <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-16 gap-12">
         <!-- Brand -->
         <div>
-          <a href="/" class="flex items-center space-x-3 mb-6 group">
+          <NuxtLink to="/" class="flex items-center space-x-3 mb-6 group">
             <div class="w-10 h-10 rounded-xl overflow-hidden shadow-lg shadow-red-900/40 group-hover:rotate-12 transition-transform">
               <img src="/favicon.png" alt="Junaidi" class="w-full h-full object-cover">
             </div>
             <span class="text-2xl font-black text-white tracking-tight">Junaidi<span class="text-[#FF2D20]">.</span></span>
-          </a>
+          </NuxtLink>
           <p class="text-gray-500 max-w-xs text-sm leading-relaxed">
             {{ t.footer.tagline }}
           </p>
@@ -32,10 +32,10 @@ const year = new Date().getFullYear()
 
         <!-- Navigation Links -->
         <nav class="flex flex-wrap gap-x-12 gap-y-4 text-xs font-black text-gray-400 uppercase tracking-[0.2em]">
-          <a href="#about" class="hover:text-white transition-colors">{{ t.footer.nav.about }}</a>
-          <a href="#expertise" class="hover:text-white transition-colors">{{ t.footer.nav.expertise }}</a>
-          <a href="#projects" class="hover:text-white transition-colors">{{ t.footer.nav.projects }}</a>
-          <a href="#contact" class="hover:text-white transition-colors">{{ t.footer.nav.contact }}</a>
+          <NuxtLink to="/about" class="hover:text-white transition-colors">{{ t.footer.nav.about }}</NuxtLink>
+          <NuxtLink to="/projects" class="hover:text-white transition-colors">{{ t.footer.nav.projects }}</NuxtLink>
+          <NuxtLink to="/articles" class="hover:text-white transition-colors">{{ t.footer.nav.articles }}</NuxtLink>
+          <NuxtLink to="/contact" class="hover:text-white transition-colors">{{ t.footer.nav.contact }}</NuxtLink>
         </nav>
 
         <!-- Social Links -->

@@ -2,9 +2,19 @@
 import type { Project } from '~/types/portfolio'
 import { getHostname } from '~/utils/url'
 
-defineProps<{
-  projects: Project[]
-}>()
+withDefaults(
+  defineProps<{
+    projects: Project[]
+    showViewAll?: boolean
+    showImpact?: boolean
+    showHeader?: boolean
+  }>(),
+  {
+    showViewAll: false,
+    showImpact: false,
+    showHeader: true,
+  },
+)
 
 const { t, localize } = useLang()
 </script>
@@ -12,7 +22,7 @@ const { t, localize } = useLang()
 <template>
   <section id="projects" class="py-32 bg-gray-50/30">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-24">
+      <div v-if="showHeader" class="text-center mb-24">
         <UiSectionBadge :label="t.projects.badge" variant="red" class="mb-4" />
         <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] tracking-tight">
           {{ t.projects.title }}
@@ -57,6 +67,21 @@ const { t, localize } = useLang()
                 <h4 class="text-[10px] font-black text-[#FF2D20] uppercase tracking-widest mb-3">{{ t.projects.solutionLabel }}</h4>
                 <p class="text-[#1a202c] text-lg leading-relaxed font-bold">{{ localize(project.solution) }}</p>
               </div>
+
+              <!-- Impact (Full Case Study View) -->
+              <div v-if="showImpact" class="relative pl-8 border-l-2 border-gray-100 group-hover:border-emerald-500 transition-colors">
+                <h4 class="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-3">{{ t.projects.impactLabel }}</h4>
+                <ul class="space-y-2.5">
+                  <li
+                    v-for="(item, idx) in localize(project.impact)"
+                    :key="idx"
+                    class="flex items-start space-x-3 text-gray-600 text-sm leading-relaxed"
+                  >
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs shrink-0"></i>
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <!-- Live Link -->
@@ -78,6 +103,16 @@ const { t, localize } = useLang()
             </div>
           </div>
         </div>
+      </div>
+
+      <div v-if="showViewAll" class="mt-20 text-center">
+        <NuxtLink
+          to="/projects"
+          class="inline-flex items-center space-x-3 px-10 py-5 bg-[#1a202c] text-white rounded-2xl font-bold hover:bg-[#FF2D20] transition-all shadow-lg hover:-translate-y-0.5"
+        >
+          <span>{{ t.projects.viewAll }}</span>
+          <i class="fa-solid fa-arrow-right text-sm"></i>
+        </NuxtLink>
       </div>
     </div>
   </section>

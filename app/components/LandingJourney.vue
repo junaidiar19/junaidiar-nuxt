@@ -1,4 +1,13 @@
 <script setup lang="ts">
+withDefaults(
+  defineProps<{
+    showReadMore?: boolean
+  }>(),
+  {
+    showReadMore: true,
+  },
+)
+
 const { t } = useLang()
 </script>
 
@@ -25,7 +34,6 @@ const { t } = useLang()
                     <h4 class="text-2xl font-black text-[#1a202c]">Banjarmasin, ID</h4>
                   </div>
                 </div>
-                <!-- Garis bawah: Origin → badge -->
                 <div class="flex justify-center mt-2 mb-0">
                   <div class="w-px h-16 border-l-2 border-dashed border-gray-300"></div>
                 </div>
@@ -38,7 +46,6 @@ const { t } = useLang()
                 </div>
               </div>
 
-              <!-- Garis atas: badge → Current Base -->
               <div class="flex justify-center mt-0 mb-2">
                 <div class="w-px h-16 border-l-2 border-dashed border-gray-300"></div>
               </div>
@@ -74,13 +81,22 @@ const { t } = useLang()
               <p>{{ t.journey.paragraph1 }}</p>
               <p>{{ t.journey.paragraph2 }}</p>
 
-              <div class="pt-8 border-t border-gray-100 mt-12">
+              <div class="pt-8 border-t border-gray-100 mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div class="flex items-center space-x-4">
                   <div class="w-12 h-1 bg-[#FF2D20]"></div>
                   <p class="text-[#1a202c] font-black italic text-2xl tracking-tight">
                     {{ t.journey.quote }}
                   </p>
                 </div>
+
+                <NuxtLink
+                  v-if="showReadMore"
+                  to="/about"
+                  class="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-[0.2em] text-[#FF2D20] hover:text-[#1a202c] transition-colors shrink-0"
+                >
+                  <span>{{ t.journey.readMore }}</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </NuxtLink>
               </div>
             </div>
           </div>

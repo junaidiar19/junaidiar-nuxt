@@ -52,7 +52,7 @@ export interface HeroSlide {
 }
 
 export interface NavItem {
-  id: 'about' | 'expertise' | 'experiences' | 'projects' | 'contact'
+  to: '/' | '/about' | '/projects' | '/articles' | '/contact'
   label: string
 }
 
@@ -94,6 +94,7 @@ export interface TranslationSchema {
     paragraph1: string
     paragraph2: string
     quote: string
+    readMore: string
   }
   expertise: {
     badge: string
@@ -105,11 +106,6 @@ export interface TranslationSchema {
     architecture: ExpertisePillar
     frontend: ExpertisePillar
     leadership: ExpertisePillar
-    aiNative: {
-      title: string
-      description: string
-      cta: string
-    }
   }
   aiWorkflow: {
     badge: string
@@ -150,7 +146,9 @@ export interface TranslationSchema {
     title: string
     challengeLabel: string
     solutionLabel: string
+    impactLabel: string
     visitLabel: string
+    viewAll: string
   }
   bookshelf: {
     badge: string
@@ -165,13 +163,14 @@ export interface TranslationSchema {
     subtitle: string
     emailMe: string
     whatsappMe: string
+    contactPage: string
   }
   footer: {
     tagline: string
     nav: {
       about: string
-      expertise: string
       projects: string
+      articles: string
       contact: string
     }
     rightsReserved: string
@@ -180,5 +179,65 @@ export interface TranslationSchema {
   floatingCta: {
     kicker: string
     label: string
+  }
+  homeArticles: {
+    badge: string
+    title: string
+    subtitle: string
+    readAll: string
+    readArticle: string
+  }
+  aboutPage: {
+    seoTitle: string
+    seoDescription: string
+    badge: string
+    title: string
+    subtitle: string
+    photoPrimaryCaption: string
+    photoSecondaryCaption: string
+    storyHeading: string
+    storyParagraphs: string[]
+  }
+  projectsPage: {
+    seoTitle: string
+    seoDescription: string
+    badge: string
+    title: string
+    subtitle: string
+    allFilter: string
+  }
+  articlesPage: {
+    seoTitle: string
+    seoDescription: string
+    badge: string
+    title: string
+    subtitle: string
+    searchPlaceholder: string
+    allCategories: string
+    readArticle: string
+    emptyState: string
+    backToArticles: string
+    publishedOn: string
+  }
+  contactPage: {
+    seoTitle: string
+    seoDescription: string
+    badge: string
+    title: string
+    subtitle: string
+    availabilityBadge: string
+    locationLabel: string
+    locationValue: string
+    directChannelsTitle: string
+    quickMessageTitle: string
+    quickMessageSubtitle: string
+    nameLabel: string
+    namePlaceholder: string
+    topicLabel: string
+    topicPlaceholder: string
+    messageLabel: string
+    messagePlaceholder: string
+    sendWhatsApp: string
+    sendEmail: string
   }
 }

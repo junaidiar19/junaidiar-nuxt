@@ -2,19 +2,19 @@ import type { TranslationSchema } from '~/types/portfolio'
 
 export const en: TranslationSchema = {
   seo: {
-    title: 'Junaidi Abdul Rahman — Software Engineer, AI-Native Developer & Technical Leader',
+    title: 'Junaidi Abdul Rahman — Software Engineer, Backend Developer & Technical Leader',
     description:
-      'Portfolio of Junaidi Abdul Rahman — Software Engineer, AI-Native Developer, and Technical Leader based in Yogyakarta, Indonesia. Building reliable web systems and helping teams deliver better software.',
+      'Portfolio of Junaidi Abdul Rahman — Software Engineer, Backend Developer, and Technical Leader based in Yogyakarta, Indonesia. Building reliable web systems and helping teams deliver better software.',
     ogDescription:
-      'Building reliable web systems, improving development workflows with AI, and helping technical teams move with clarity and speed.',
+      'Building reliable web systems, scaling backend architectures, and helping technical teams move with clarity and speed.',
   },
   nav: {
     items: [
-      { id: 'about', label: 'About' },
-      { id: 'expertise', label: 'Expertise' },
-      { id: 'experiences', label: 'Experiences' },
-      { id: 'projects', label: 'Projects' },
-      { id: 'contact', label: 'Contact' },
+      { to: '/', label: 'Home' },
+      { to: '/about', label: 'About' },
+      { to: '/projects', label: 'Projects' },
+      { to: '/articles', label: 'Articles' },
+      { to: '/contact', label: 'Contact' },
     ],
     hireMe: 'Hire Me',
     langId: 'Bahasa',
@@ -25,11 +25,11 @@ export const en: TranslationSchema = {
     available: 'Available for New Projects',
     slides: [
       { title: 'Software Engineer', desc: 'Building ', accent: 'Reliable Systems' },
-      { title: 'AI-Native Developer', desc: 'Working Faster ', accent: 'with AI' },
+      { title: 'Backend Developer', desc: 'Designing ', accent: 'Scalable APIs' },
       { title: 'Technical Leader', desc: 'Helping Teams ', accent: 'Build Better' },
     ],
     intro:
-      'I build reliable web systems, use AI to improve development workflows, and help technical teams deliver better software with clarity and speed.',
+      'I build reliable web systems, architect scalable backend solutions, and help technical teams deliver better software with clarity and speed.',
     ctaWork: "Let's Work Together",
     ctaPortfolio: 'View My Work',
     stayingIn: 'Currently Staying In',
@@ -45,14 +45,15 @@ export const en: TranslationSchema = {
     paragraph1:
       'My journey started as a programmer building systems from real-world needs. Over time, my focus evolved: not just writing code, but building software that is clear, reliable, and impactful.',
     paragraph2:
-      'Today, I combine software engineering experience, AI-native development workflows, and technical leadership to help development move faster, cleaner, and with better direction.',
+      'Today, I combine backend engineering depth, modern productivity workflows, and technical leadership to help development move faster, cleaner, and with better direction.',
     quote: 'Build with Clarity, Lead with Direction.',
+    readMore: 'Read Full Story & Experiences',
   },
   expertise: {
     badge: 'MY EXPERTISE',
-    title: 'Three Pillars of How I Work',
+    title: 'Four Pillars of How I Work',
     subtitle:
-      'I focus on three core areas: building reliable software, working faster with AI, and helping technical teams move with better direction.',
+      'I focus on four core areas: engineering reliable backends, designing scalable architectures, building clean interfaces, and leading technical teams.',
     yearsLabel: 'Years Experience',
     projectsLabel: 'Projects Delivered',
     backend: {
@@ -79,20 +80,14 @@ export const en: TranslationSchema = {
         'Helping technical teams work with better direction through mentoring, code review, planning, SOPs, and more consistent engineering decisions.',
       tags: ['Team Management', 'Scrum/Agile', 'Strategic Planning'],
     },
-    aiNative: {
-      title: 'AI-Native Development',
-      description:
-        'I use AI as a natural part of the development workflow to accelerate research, coding, debugging, documentation, and review without losing engineering control.',
-      cta: 'How I Work with AI',
-    },
   },
   aiWorkflow: {
-    badge: 'Next-Gen Workflow',
-    titlePrefix: 'Build Faster, ',
-    titleHighlight: 'Smarter ',
+    badge: 'AI-Assisted Productivity',
+    titlePrefix: 'Boost Engineering ',
+    titleHighlight: 'Productivity ',
     titleSuffix: 'with AI.',
     subtitle:
-      'I leverage AI not just as an assistant, but as a catalyst for productivity. Code becomes cleaner, better documented, and the process of learning new technologies becomes instant.',
+      'I leverage AI as a productivity multiplier in my daily workflow—accelerating research, boilerplate generation, debugging, and documentation while keeping full engineering control.',
     cards: {
       productivity: { title: 'Productivity', desc: 'Tasks completed 2x faster.' },
       cleanCode: { title: 'Clean Code', desc: 'Style and documentation consistency.' },
@@ -136,7 +131,9 @@ export const en: TranslationSchema = {
     title: 'Featured Projects',
     challengeLabel: 'Core Challenge',
     solutionLabel: 'Solution & Architecture',
+    impactLabel: 'Key Impact',
     visitLabel: 'VISIT PROJECT',
+    viewAll: 'View All Projects',
   },
   bookshelf: {
     badge: 'SELF GROWTH',
@@ -153,14 +150,15 @@ export const en: TranslationSchema = {
       "I'm always open to discussing your business challenges and how technology can solve them elegantly and scalably.",
     emailMe: 'Email Me',
     whatsappMe: 'Contact WhatsApp',
+    contactPage: 'Go to Contact Page',
   },
   footer: {
     tagline:
       "Building tomorrow's digital solutions with engineering precision and an artistic touch.",
     nav: {
       about: 'About',
-      expertise: 'Expertise',
       projects: 'Projects',
+      articles: 'Articles',
       contact: 'Contact',
     },
     rightsReserved: 'All Rights Reserved.',
@@ -169,5 +167,78 @@ export const en: TranslationSchema = {
   floatingCta: {
     kicker: 'ASK ME ANYTHING',
     label: 'Chat Now',
+  },
+  homeArticles: {
+    badge: 'WRITINGS & NOTES',
+    title: 'Latest Articles',
+    subtitle: 'Practical notes on backend engineering, technical leadership, and engineering productivity.',
+    readAll: 'Browse All Articles',
+    readArticle: 'Read Article',
+  },
+  aboutPage: {
+    seoTitle: 'About Me — Junaidi Abdul Rahman',
+    seoDescription:
+      'Learn about Junaidi Abdul Rahman: journey from programmer in Banjarmasin to Technical Leader in Yogyakarta, work experiences, activities, and reading list.',
+    badge: 'ABOUT ME',
+    title: 'Building Systems, Leading Teams, Sharing Knowledge.',
+    subtitle:
+      'Software Engineer, Backend Developer, and Technical Leader with hands-on experience delivering EdTech, enterprise, and SaaS web platforms.',
+    photoPrimaryCaption: 'Yogyakarta, Indonesia — Engineering & Leadership Base',
+    photoSecondaryCaption: 'Continuous growth through community, mentoring, and real-world delivery',
+    storyHeading: 'The Story Behind the Code',
+    storyParagraphs: [
+      'I started coding in 2018 with a simple curiosity about how software solves real operational problems. Over the years, that curiosity grew into leading engineering teams, designing unified SSO ecosystems, and mentoring dozens of young developers.',
+      'Across roles as Head of Programmer at Digitaliz, Technical Leader at guruinovatif.id, Mentor at MSIB Kemendikbud RI, and General Manager at Spinotek, I have learned that great software is born from clear architecture, disciplined execution, and strong team communication.',
+      'Outside of building systems, I actively write technical guides, present solutions to institutional partners, and continuously learn from books on leadership, strategy, and technology.',
+    ],
+  },
+  projectsPage: {
+    seoTitle: 'Projects & Case Studies — Junaidi Abdul Rahman',
+    seoDescription:
+      'Explore all software engineering and architecture case studies built by Junaidi Abdul Rahman across EdTech, Industrial Fleet Management, and Team Collaboration.',
+    badge: 'PORTFOLIO',
+    title: 'All Projects & Case Studies',
+    subtitle:
+      'A complete look at the systems I have architected, led, and delivered—highlighting the real business challenges, technical solutions, and measurable impact.',
+    allFilter: 'All Projects',
+  },
+  articlesPage: {
+    seoTitle: 'Articles & Insights — Junaidi Abdul Rahman',
+    seoDescription:
+      'Read practical articles on Backend Engineering, Laravel architecture, Technical Leadership, and AI-assisted developer productivity.',
+    badge: 'ARTICLES',
+    title: 'Engineering Notes & Insights',
+    subtitle:
+      'Practical thoughts, architectural lessons, and leadership experiences written to be useful for fellow developers and builders.',
+    searchPlaceholder: 'Search articles by title or topic...',
+    allCategories: 'All',
+    readArticle: 'Read Article',
+    emptyState: 'No articles matched your search or selected category.',
+    backToArticles: 'Back to All Articles',
+    publishedOn: 'Published',
+  },
+  contactPage: {
+    seoTitle: 'Contact — Junaidi Abdul Rahman',
+    seoDescription:
+      'Get in touch with Junaidi Abdul Rahman for software engineering consulting, backend architecture, technical leadership, or project collaboration.',
+    badge: 'GET IN TOUCH',
+    title: "Let's Discuss Your Next System.",
+    subtitle:
+      'Whether you need help architecting a scalable backend, leading a technical delivery, or collaborating on a digital product, feel free to reach out.',
+    availabilityBadge: 'Open for Consulting & Collaboration',
+    locationLabel: 'Based In',
+    locationValue: 'Yogyakarta, Indonesia (Remote Friendly)',
+    directChannelsTitle: 'Direct Channels',
+    quickMessageTitle: 'Quick Message Builder',
+    quickMessageSubtitle:
+      'Compose your inquiry below and send it directly via WhatsApp or Email.',
+    nameLabel: 'Your Name',
+    namePlaceholder: 'e.g. Budi Santoso',
+    topicLabel: 'Topic / Project',
+    topicPlaceholder: 'e.g. Backend Architecture Consultation',
+    messageLabel: 'Message',
+    messagePlaceholder: 'Tell me briefly about your goals, timeline, or challenge...',
+    sendWhatsApp: 'Send via WhatsApp',
+    sendEmail: 'Send via Email',
   },
 }

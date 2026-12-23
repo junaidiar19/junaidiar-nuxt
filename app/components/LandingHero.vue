@@ -60,12 +60,12 @@ onUnmounted(() => {
         </p>
 
         <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-          <a href="#contact" class="w-full sm:w-auto px-10 py-5 orange-gradient text-white rounded-2xl font-bold shadow-xl shadow-red-200 hover:shadow-red-300 hover:-translate-y-1 transition-all text-center">
+          <NuxtLink to="/contact" class="w-full sm:w-auto px-10 py-5 orange-gradient text-white rounded-2xl font-bold shadow-xl shadow-red-200 hover:shadow-red-300 hover:-translate-y-1 transition-all text-center">
             {{ t.hero.ctaWork }}
-          </a>
-          <a href="#projects" class="w-full sm:w-auto px-10 py-5 bg-white text-[#1a202c] border border-gray-200 rounded-2xl font-bold hover:bg-gray-50 transition-all text-center">
+          </NuxtLink>
+          <NuxtLink to="/projects" class="w-full sm:w-auto px-10 py-5 bg-white text-[#1a202c] border border-gray-200 rounded-2xl font-bold hover:bg-gray-50 transition-all text-center">
             {{ t.hero.ctaPortfolio }}
-          </a>
+          </NuxtLink>
         </div>
       </div>
 

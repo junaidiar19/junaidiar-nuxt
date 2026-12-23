@@ -106,27 +106,6 @@ const standardPillars = computed(() => [
               </div>
             </div>
           </div>
-
-          <!-- Pillar 5: AI-Native Development -->
-          <div class="group p-8 lg:p-12 bg-[#1a202c] rounded-[48px] border-2 border-transparent hover:border-[#FF2D20] transition-all duration-500 shadow-2xl shadow-gray-200/50">
-            <div class="flex flex-col md:flex-row md:items-start gap-8">
-              <div class="w-20 h-20 shrink-0 rounded-3xl bg-white/5 flex items-center justify-center text-[#FF2D20] group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
-                <i class="fa-solid fa-microchip text-3xl"></i>
-              </div>
-              <div>
-                <h3 class="text-3xl font-black text-white mb-4 tracking-tight group-hover:text-[#FF2D20] transition-colors">
-                  {{ t.expertise.aiNative.title }}
-                </h3>
-                <p class="text-gray-400 text-lg leading-relaxed mb-8">
-                  {{ t.expertise.aiNative.description }}
-                </p>
-                <a href="#ai-workflow" class="inline-flex items-center space-x-2 text-[#FF2D20] font-black uppercase tracking-[0.2em] text-[10px]">
-                  <span>{{ t.expertise.aiNative.cta }}</span>
-                  <i class="fa-solid fa-arrow-down animate-bounce ml-2"></i>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
