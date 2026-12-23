@@ -45,7 +45,8 @@ export const id: TranslationSchema = {
   },
   journey: {
     badge: 'TENTANG SAYA',
-    title: 'Menulis Kode, Mengeksplorasi Ide, Membangun Dampak.',
+    titlePrefix: 'Menulis Kode, Mengeksplorasi Ide, ',
+    titleHighlight: 'Membangun Dampak.',
     coreTag: '<core_expertise />',
     pillars: {
       backend: { title: 'Backend Engineering', desc: 'API andal, logika bisnis & integritas data' },

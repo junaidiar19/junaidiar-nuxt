@@ -45,7 +45,8 @@ export const en: TranslationSchema = {
   },
   journey: {
     badge: 'ABOUT ME',
-    title: 'Writing Code, Exploring Ideas, Building Impact.',
+    titlePrefix: 'Writing Code, Exploring Ideas, ',
+    titleHighlight: 'Building Impact.',
     coreTag: '<core_expertise />',
     pillars: {
       backend: { title: 'Backend Engineering', desc: 'Reliable APIs, business logic & data integrity' },

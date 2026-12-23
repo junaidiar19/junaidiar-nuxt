@@ -105,7 +105,8 @@ export interface TranslationSchema {
   }
   journey: {
     badge: string
-    title: string
+    titlePrefix: string
+    titleHighlight: string
     coreTag: string
     pillars: {
       backend: { title: string; desc: string }
