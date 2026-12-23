@@ -65,7 +65,7 @@ const formatYearRange = (periodText: string): string => {
         </div>
 
         <div class="flex items-center space-x-2 shrink-0">
-          <span class="font-mono text-xs font-bold text-brand-ink-muted mr-2">
+          <span class="text-xs font-bold text-brand-ink-muted mr-2">
             {{ String(selectedCompanyIndex + 1).padStart(2, '0') }} / {{ String(experiences.length).padStart(2, '0') }}
           </span>
           <button
@@ -130,7 +130,7 @@ const formatYearRange = (periodText: string): string => {
                   :class="selectedCompanyIndex === index ? 'text-white/75' : 'text-brand-ink-muted'"
                 >
                   <span
-                    class="font-mono font-bold mr-1.5"
+                    class="font-bold mr-1.5"
                     :class="selectedCompanyIndex === index ? 'text-brand-accent' : 'text-brand-primary'"
                   >{{ formatYearRange(exp.period.en) }}</span>
                   &bull; {{ exp.roles[0]?.title }}
@@ -212,7 +212,7 @@ const formatYearRange = (periodText: string): string => {
 
                 <!-- Interactive Role Stepper / Tabs (for Multi-Role Tenures like Digitaliz) -->
                 <div v-if="activeCompany.roles.length > 1" class="mb-6">
-                  <p class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+                  <p class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
                     {{ lang === 'id' ? 'Jenjang Peran (Klik untuk melihat detail):' : 'Career Progression (Click to inspect):' }}
                   </p>
                   <div class="flex flex-wrap gap-2">
@@ -230,7 +230,7 @@ const formatYearRange = (periodText: string): string => {
                     >
                       <span>{{ role.title }}</span>
                       <span
-                        class="font-mono text-[10px] opacity-80"
+                        class="text-[10px] opacity-80"
                         :class="selectedRoleIndex === rIdx ? 'text-brand-accent' : 'text-brand-primary'"
                       >
                         {{ formatYearRange(role.period.en) }}
@@ -254,7 +254,7 @@ const formatYearRange = (periodText: string): string => {
                       <h4 class="text-lg sm:text-xl font-black text-brand-primary">
                         {{ activeRole.title }}
                       </h4>
-                      <span class="font-mono text-xs font-bold text-brand-ink-muted bg-brand-surface px-3 py-1 rounded-full">
+                      <span class="text-xs font-bold text-brand-ink-muted bg-brand-surface px-3 py-1 rounded-full">
                         {{ localize(activeRole.period) }}
                       </span>
                     </div>
@@ -293,7 +293,7 @@ const formatYearRange = (periodText: string): string => {
               </div>
 
               <div>
-                <p class="font-mono text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-1">
+                <p class="text-[10px] font-black uppercase tracking-[0.25em] text-brand-accent mb-1">
                   {{ t.experiences.awardsBadge }}
                 </p>
                 <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
@@ -305,7 +305,7 @@ const formatYearRange = (periodText: string): string => {
               </div>
             </div>
 
-            <div class="self-start sm:self-center shrink-0 px-5 py-2.5 rounded-full bg-white/10 font-mono text-sm font-black text-brand-accent tracking-widest">
+            <div class="self-start sm:self-center shrink-0 px-5 py-2.5 rounded-full bg-white/10 text-sm font-black text-brand-accent tracking-widest">
               {{ award.year }}
             </div>
           </div>

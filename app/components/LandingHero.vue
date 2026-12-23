@@ -30,10 +30,10 @@ onUnmounted(() => {
 <template>
   <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
     <!-- Subtle Tech Ornaments (Code Brackets & Coordinates) -->
-    <div class="hidden lg:block absolute top-36 right-12 font-mono text-xs text-brand-primary/20 select-none pointer-events-none">
+    <div class="hidden lg:block absolute top-36 right-12 text-xs text-brand-primary/20 select-none pointer-events-none">
       &lt;system_arch /&gt;
     </div>
-    <div class="hidden lg:block absolute bottom-12 left-12 font-mono text-xs text-brand-primary/20 select-none pointer-events-none">
+    <div class="hidden lg:block absolute bottom-12 left-12 text-xs text-brand-primary/20 select-none pointer-events-none">
       { status: &quot;shipping&quot; }
     </div>
 

@@ -96,7 +96,7 @@ onUnmounted(() => {
             @click="quickSearchOpen = true"
           >
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
-            <span class="hidden md:inline font-mono text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
+            <span class="hidden md:inline text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
               ⌘/
             </span>
           </button>
@@ -177,7 +177,7 @@ onUnmounted(() => {
           >
             <span class="flex items-center space-x-3.5">
               <span
-                class="font-mono text-xs font-bold"
+                class="text-xs font-bold"
                 :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted'"
               >
                 {{ String(index + 1).padStart(2, '0') }}
@@ -194,7 +194,7 @@ onUnmounted(() => {
         <!-- Bottom Bar: Language Switcher + CTA -->
         <div class="max-w-md w-full mx-auto pt-8 flex flex-col gap-4">
           <div class="flex items-center justify-between bg-white rounded-2xl p-3 shadow-xs">
-            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-brand-ink-muted pl-2">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ink-muted pl-2">
               Language
             </span>
             <div class="flex items-center space-x-1 bg-brand-surface-muted p-1 rounded-full">

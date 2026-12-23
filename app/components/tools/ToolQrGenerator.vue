@@ -96,7 +96,7 @@ const copySvg = async () => {
     <div class="lg:col-span-7 space-y-6">
       <div>
         <div class="flex items-center justify-between mb-2">
-          <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+          <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
             {{ t.toolsPage.qr.inputLabel }}
           </label>
           <button
@@ -132,7 +132,7 @@ const copySvg = async () => {
 
       <!-- Color Themes -->
       <div>
-        <label class="block font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+        <label class="block text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
           {{ t.toolsPage.qr.styleLabel }}
         </label>
         <div class="flex flex-wrap gap-2.5">

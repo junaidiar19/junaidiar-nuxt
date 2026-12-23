@@ -30,7 +30,7 @@ const copyText = async () => {
     <!-- Left Editor -->
     <div class="lg:col-span-7 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+        <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
           {{ t.toolsPage.wordCounter.inputLabel }}
         </label>
 
@@ -74,18 +74,18 @@ const copyText = async () => {
       <!-- Time Highlights -->
       <div class="bg-brand-primary text-white rounded-[24px] p-5 grid grid-cols-2 gap-4">
         <div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-brand-accent mb-1">
+          <div class="text-[10px] uppercase tracking-widest text-brand-accent mb-1">
             {{ t.toolsPage.wordCounter.readingTime }}
           </div>
-          <div class="text-2xl sm:text-3xl font-black font-mono">
+          <div class="text-2xl sm:text-3xl font-black">
             {{ stats.readingMinutes }} <span class="text-sm font-bold text-white/75">{{ t.toolsPage.wordCounter.minuteUnit }}</span>
           </div>
         </div>
         <div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-brand-accent mb-1">
+          <div class="text-[10px] uppercase tracking-widest text-brand-accent mb-1">
             {{ t.toolsPage.wordCounter.speakingTime }}
           </div>
-          <div class="text-2xl sm:text-3xl font-black font-mono">
+          <div class="text-2xl sm:text-3xl font-black">
             {{ stats.speakingMinutes }} <span class="text-sm font-bold text-white/75">{{ t.toolsPage.wordCounter.minuteUnit }}</span>
           </div>
         </div>
@@ -94,7 +94,7 @@ const copyText = async () => {
       <!-- Counter Grid -->
       <div class="grid grid-cols-2 gap-3">
         <div class="bg-brand-surface rounded-2xl p-4">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-brand-primary">
+          <div class="text-2xl sm:text-3xl font-black text-brand-primary">
             {{ stats.words }}
           </div>
           <div class="text-xs font-bold text-brand-ink-muted mt-0.5">
@@ -103,7 +103,7 @@ const copyText = async () => {
         </div>
 
         <div class="bg-brand-surface rounded-2xl p-4">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-brand-ink">
+          <div class="text-2xl sm:text-3xl font-black text-brand-ink">
             {{ stats.characters }}
           </div>
           <div class="text-xs font-bold text-brand-ink-muted mt-0.5">
@@ -112,7 +112,7 @@ const copyText = async () => {
         </div>
 
         <div class="bg-brand-surface rounded-2xl p-4">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-brand-ink">
+          <div class="text-2xl sm:text-3xl font-black text-brand-ink">
             {{ stats.charactersNoSpaces }}
           </div>
           <div class="text-xs font-bold text-brand-ink-muted mt-0.5">
@@ -121,7 +121,7 @@ const copyText = async () => {
         </div>
 
         <div class="bg-brand-surface rounded-2xl p-4">
-          <div class="text-2xl sm:text-3xl font-black font-mono text-brand-ink">
+          <div class="text-2xl sm:text-3xl font-black text-brand-ink">
             {{ stats.sentences }} / {{ stats.paragraphs }}
           </div>
           <div class="text-xs font-bold text-brand-ink-muted mt-0.5">

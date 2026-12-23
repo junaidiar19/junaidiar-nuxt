@@ -41,10 +41,10 @@ const copyLink = async () => {
     <div class="lg:col-span-6 space-y-5">
       <div>
         <div class="flex items-center justify-between mb-2">
-          <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+          <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
             {{ t.toolsPage.whatsapp.phoneLabel }}
           </label>
-          <span v-if="normalizedPhone" class="font-mono text-[11px] font-bold text-brand-primary">
+          <span v-if="normalizedPhone" class="text-[11px] font-bold text-brand-primary">
             {{ t.toolsPage.whatsapp.formattedLabel }}: +{{ normalizedPhone }}
           </span>
         </div>
@@ -53,13 +53,13 @@ const copyLink = async () => {
           v-model="phone"
           type="tel"
           :placeholder="t.toolsPage.whatsapp.phonePlaceholder"
-          class="w-full px-4 py-3.5 rounded-2xl bg-brand-surface text-brand-ink font-mono text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+          class="w-full px-4 py-3.5 rounded-2xl bg-brand-surface text-brand-ink text-sm sm:text-base font-bold focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
         >
       </div>
 
       <div>
         <div class="flex items-center justify-between mb-2">
-          <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+          <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
             {{ t.toolsPage.whatsapp.messageLabel }}
           </label>
           <button
@@ -94,7 +94,7 @@ const copyLink = async () => {
 
       <!-- Generated URL & Actions -->
       <div class="bg-brand-surface rounded-2xl p-4 space-y-3">
-        <div class="font-mono text-xs text-brand-ink-muted break-all">
+        <div class="text-xs text-brand-ink-muted break-all">
           {{ waLink || 'https://wa.me/...' }}
         </div>
 

@@ -18,7 +18,7 @@ const { t } = useLang()
           style="background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px); background-size: 26px 26px;"
         ></div>
         <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-brand-accent/15 blur-3xl pointer-events-none"></div>
-        <div class="hidden lg:block absolute top-10 right-12 font-mono text-xs text-brand-accent/35 select-none pointer-events-none">
+        <div class="hidden lg:block absolute top-10 right-12 text-xs text-brand-accent/35 select-none pointer-events-none">
           &lt;collaborate /&gt;
         </div>
 

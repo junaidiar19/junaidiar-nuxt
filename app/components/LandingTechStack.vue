@@ -69,7 +69,7 @@ const devopsItems: StackItem[] = [
 
           <div class="relative z-10 flex items-center justify-between gap-4 mb-5">
             <div>
-              <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-accent mb-1">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-brand-accent mb-1">
                 &lt;core_engine /&gt;
               </p>
               <h3 class="text-xl sm:text-2xl font-black tracking-tight">
@@ -100,7 +100,7 @@ const devopsItems: StackItem[] = [
         <div class="lg:col-span-5 rounded-[28px] bg-brand-accent/35 p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-0.5 transition-transform duration-300">
           <div class="flex items-center justify-between gap-4 mb-5">
             <div>
-              <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-primary/80 mb-1">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-brand-primary/80 mb-1">
                 &lt;interface /&gt;
               </p>
               <h3 class="text-xl sm:text-2xl font-black text-brand-ink tracking-tight">
@@ -128,7 +128,7 @@ const devopsItems: StackItem[] = [
         <div class="lg:col-span-6 rounded-[28px] bg-white p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 transition-transform duration-300">
           <div class="flex items-center justify-between gap-4 mb-5">
             <div>
-              <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-primary/70 mb-1">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-brand-primary/70 mb-1">
                 &lt;data_layer /&gt;
               </p>
               <h3 class="text-xl font-black text-brand-ink tracking-tight">
@@ -156,7 +156,7 @@ const devopsItems: StackItem[] = [
         <div class="lg:col-span-6 rounded-[28px] bg-white p-6 sm:p-7 shadow-xs hover:-translate-y-0.5 transition-transform duration-300">
           <div class="flex items-center justify-between gap-4 mb-5">
             <div>
-              <p class="font-mono text-[10px] font-bold uppercase tracking-widest text-brand-primary/70 mb-1">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-brand-primary/70 mb-1">
                 &lt;infrastructure /&gt;
               </p>
               <h3 class="text-xl font-black text-brand-ink tracking-tight">

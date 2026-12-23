@@ -71,9 +71,9 @@ usePageSeo({
                 <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/25"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/15"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-brand-primary/10"></span>
-                <span class="ml-2 font-mono text-[11px] text-brand-ink-muted/70">~/projects</span>
+                <span class="ml-2 text-[11px] text-brand-ink-muted/70">~/projects</span>
               </div>
-              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-brand-surface font-mono text-[10px] text-brand-primary">
+              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-brand-surface text-[10px] text-brand-primary">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
                 <span>{{ t.projectsPage.terminalStatus }}</span>
               </span>
@@ -82,7 +82,7 @@ usePageSeo({
             <!-- Calm Tilted Stat Pills -->
             <div class="flex flex-wrap items-center gap-3.5">
               <div class="flex-1 min-w-[130px] bg-brand-surface rounded-2xl px-4 py-3.5 -rotate-1">
-                <div class="text-3xl font-black font-mono text-brand-primary leading-none mb-1">
+                <div class="text-3xl font-black text-brand-primary leading-none mb-1">
                   {{ String(projects.length).padStart(2, '0') }}+
                 </div>
                 <div class="text-xs font-bold text-brand-ink-muted tracking-tight">
@@ -91,7 +91,7 @@ usePageSeo({
               </div>
 
               <div class="flex-1 min-w-[130px] bg-brand-surface rounded-2xl px-4 py-3.5 rotate-1">
-                <div class="text-3xl font-black font-mono text-brand-ink leading-none mb-1">
+                <div class="text-3xl font-black text-brand-ink leading-none mb-1">
                   {{ String(tags.length - 1).padStart(2, '0') }}
                 </div>
                 <div class="text-xs font-bold text-brand-ink-muted tracking-tight">

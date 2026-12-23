@@ -187,7 +187,7 @@ onBeforeUnmount(() => {
       <div v-if="mode === 'custom'" class="inline-flex items-center space-x-2 bg-brand-surface px-4 py-2 rounded-full">
         <button
           type="button"
-          class="px-2.5 py-1 rounded-full bg-white text-xs font-mono font-bold text-brand-ink hover:bg-brand-primary hover:text-white transition-colors cursor-pointer"
+          class="px-2.5 py-1 rounded-full bg-white text-xs font-bold text-brand-ink hover:bg-brand-primary hover:text-white transition-colors cursor-pointer"
           @click="adjustCustomMinutes(-5)"
         >
           -5m
@@ -197,12 +197,12 @@ onBeforeUnmount(() => {
           type="number"
           min="1"
           max="180"
-          class="w-16 text-center bg-white rounded-full py-1 font-mono text-sm font-black text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
+          class="w-16 text-center bg-white rounded-full py-1 text-sm font-black text-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/30"
         >
-        <span class="font-mono text-xs text-brand-ink-muted">min</span>
+        <span class="text-xs text-brand-ink-muted">min</span>
         <button
           type="button"
-          class="px-2.5 py-1 rounded-full bg-white text-xs font-mono font-bold text-brand-ink hover:bg-brand-primary hover:text-white transition-colors cursor-pointer"
+          class="px-2.5 py-1 rounded-full bg-white text-xs font-bold text-brand-ink hover:bg-brand-primary hover:text-white transition-colors cursor-pointer"
           @click="adjustCustomMinutes(5)"
         >
           +5m
@@ -235,10 +235,10 @@ onBeforeUnmount(() => {
         </svg>
 
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div class="font-mono text-4xl sm:text-5xl font-black text-brand-ink tracking-tight">
+          <div class="text-4xl sm:text-5xl font-black text-brand-ink tracking-tight">
             {{ formatTimer(remaining) }}
           </div>
-          <span class="font-mono text-[10px] uppercase tracking-widest text-brand-ink-muted mt-1">
+          <span class="text-[10px] uppercase tracking-widest text-brand-ink-muted mt-1">
             {{ mode === 'focus' ? t.toolsPage.pomodoro.focusMode : mode === 'short' ? t.toolsPage.pomodoro.shortBreak : mode === 'long' ? t.toolsPage.pomodoro.longBreak : `${customMinutes}m custom` }}
           </span>
         </div>
@@ -268,7 +268,7 @@ onBeforeUnmount(() => {
       <!-- Sessions Counter -->
       <div class="inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-brand-surface text-xs font-bold text-brand-ink-muted">
         <span>{{ t.toolsPage.pomodoro.sessionsLabel }}:</span>
-        <span class="font-mono font-black text-brand-primary">{{ completedSessions }}</span>
+        <span class="font-black text-brand-primary">{{ completedSessions }}</span>
         <span class="text-brand-ink-muted/60">• {{ t.toolsPage.pomodoro.readyHint }}</span>
       </div>
     </div>
@@ -294,7 +294,7 @@ onBeforeUnmount(() => {
 
           <!-- Top Bar -->
           <div class="relative z-10 flex items-center justify-between max-w-5xl w-full mx-auto">
-            <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/8 font-mono text-xs text-brand-accent">
+            <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/8 text-xs text-brand-accent">
               <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
               <span>DEEP FOCUS MODE</span>
             </span>
@@ -349,7 +349,7 @@ onBeforeUnmount(() => {
             <div v-if="mode === 'custom'" class="inline-flex items-center space-x-2 bg-white/8 px-4 py-2 rounded-full">
               <button
                 type="button"
-                class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-mono font-bold hover:bg-brand-accent hover:text-brand-ink transition-colors cursor-pointer"
+                class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-bold hover:bg-brand-accent hover:text-brand-ink transition-colors cursor-pointer"
                 @click="adjustCustomMinutes(-5)"
               >
                 -5m
@@ -359,12 +359,12 @@ onBeforeUnmount(() => {
                 type="number"
                 min="1"
                 max="180"
-                class="w-16 text-center bg-white/10 rounded-full py-1 font-mono text-sm font-black text-brand-accent focus:outline-none"
+                class="w-16 text-center bg-white/10 rounded-full py-1 text-sm font-black text-brand-accent focus:outline-none"
               >
-              <span class="font-mono text-xs text-white/60">min</span>
+              <span class="text-xs text-white/60">min</span>
               <button
                 type="button"
-                class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-mono font-bold hover:bg-brand-accent hover:text-brand-ink transition-colors cursor-pointer"
+                class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-bold hover:bg-brand-accent hover:text-brand-ink transition-colors cursor-pointer"
                 @click="adjustCustomMinutes(5)"
               >
                 +5m
@@ -396,10 +396,10 @@ onBeforeUnmount(() => {
               </svg>
 
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <div class="font-mono text-5xl sm:text-6xl font-black text-white tracking-tight">
+                <div class="text-5xl sm:text-6xl font-black text-white tracking-tight">
                   {{ formatTimer(remaining) }}
                 </div>
-                <span class="font-mono text-[11px] uppercase tracking-widest text-white/50 mt-2">
+                <span class="text-[11px] uppercase tracking-widest text-white/50 mt-2">
                   {{ mode === 'focus' ? t.toolsPage.pomodoro.focusMode : mode === 'short' ? t.toolsPage.pomodoro.shortBreak : mode === 'long' ? t.toolsPage.pomodoro.longBreak : `${customMinutes}m custom` }}
                 </span>
               </div>
@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
           <div class="relative z-10 text-center">
             <span class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-white/8 text-xs font-bold text-white/70">
               <span>{{ t.toolsPage.pomodoro.sessionsLabel }}:</span>
-              <span class="font-mono font-black text-brand-accent">{{ completedSessions }}</span>
+              <span class="font-black text-brand-accent">{{ completedSessions }}</span>
             </span>
           </div>
         </div>

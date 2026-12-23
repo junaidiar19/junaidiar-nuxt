@@ -60,7 +60,7 @@ const { t, lang, localize } = useLang()
               </span>
             </div>
 
-            <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-brand-ink font-mono font-black text-[11px] flex items-center justify-center shadow-sm">
+            <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-brand-ink font-black text-[11px] flex items-center justify-center shadow-sm">
               {{ String(index + 1).padStart(2, '0') }}
             </span>
 
@@ -76,7 +76,7 @@ const { t, lang, localize } = useLang()
                 <span class="inline-block px-3 py-0.5 rounded-full bg-brand-accent/45 text-brand-ink text-[10px] font-black tracking-widest uppercase">
                   {{ project.tag }}
                 </span>
-                <span v-if="project.date || project.year" class="font-mono text-[11px] font-bold text-brand-primary/55">
+                <span v-if="project.date || project.year" class="text-[11px] font-bold text-brand-primary/55">
                   {{ project.date ? formatProjectDate(project.date, lang) : project.year }}
                 </span>
               </div>

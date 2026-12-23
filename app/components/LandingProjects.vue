@@ -32,7 +32,7 @@ const { t, localize } = useLang()
     :class="showHeader ? 'py-20 lg:py-24' : 'pt-8 pb-20 lg:pt-10 lg:pb-24'"
   >
     <!-- Subtle Tech Monospace Ornament -->
-    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 text-xs text-brand-primary/25 select-none pointer-events-none">
       <i class="fa-solid fa-diagram-project text-[10px]"></i>
       <span>&lt;case_studies /&gt;</span>
     </div>
@@ -80,7 +80,7 @@ const { t, localize } = useLang()
                 <div v-else class="absolute inset-0 flex items-center justify-center bg-brand-surface-muted">
                   <i class="devicon-laravel-plain text-[96px] text-brand-primary/15"></i>
                 </div>
-                <span class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 text-brand-ink font-mono font-black text-xs flex items-center justify-center shadow-sm">
+                <span class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 text-brand-ink font-black text-xs flex items-center justify-center shadow-sm">
                   {{ String(index + 1).padStart(2, '0') }}
                 </span>
                 <span class="absolute bottom-3.5 left-3.5 w-8 h-8 rounded-xl bg-brand-primary/90 backdrop-blur-md text-brand-accent flex items-center justify-center shadow-sm">
@@ -104,7 +104,7 @@ const { t, localize } = useLang()
                       {{ project.tag }}
                     </span>
                     <span
-                      class="font-mono text-[11px]"
+                      class="text-[11px]"
                       :class="index % 2 === 0 ? 'text-white/45' : 'text-brand-primary/45'"
                     >
                       // case_{{ String(index + 1).padStart(2, '0') }}
@@ -129,7 +129,7 @@ const { t, localize } = useLang()
                     <!-- Challenge -->
                     <div class="space-y-1.5">
                       <span
-                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-black uppercase tracking-widest"
+                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest"
                         :class="index % 2 === 0 ? 'bg-white/10 text-white/80' : 'bg-brand-surface text-brand-ink-muted'"
                       >
                         <i class="fa-solid fa-bullseye text-[9px]"></i>
@@ -146,7 +146,7 @@ const { t, localize } = useLang()
                     <!-- Solution -->
                     <div class="space-y-1.5">
                       <span
-                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-black uppercase tracking-widest"
+                        class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest"
                         :class="index % 2 === 0 ? 'bg-white/12 text-brand-accent' : 'bg-brand-primary/8 text-brand-primary'"
                       >
                         <i class="fa-solid fa-code-commit text-[9px]"></i>
@@ -167,7 +167,7 @@ const { t, localize } = useLang()
                       :class="index % 2 === 0 ? 'bg-white/10 text-white' : 'bg-brand-surface text-brand-ink'"
                     >
                       <h4
-                        class="font-mono text-[10px] font-black uppercase tracking-widest mb-2"
+                        class="text-[10px] font-black uppercase tracking-widest mb-2"
                         :class="index % 2 === 0 ? 'text-brand-accent' : 'text-brand-primary'"
                       >
                         {{ t.projects.impactLabel }}

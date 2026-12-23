@@ -93,7 +93,7 @@ usePageSeo({
               </div>
 
               <div>
-                <p class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-accent mb-1.5">
+                <p class="text-[10px] font-black uppercase tracking-widest text-brand-accent mb-1.5">
                   {{ t.contactPage.locationLabel }}
                 </p>
                 <p class="text-xl sm:text-2xl font-black text-white leading-snug">
@@ -142,7 +142,7 @@ usePageSeo({
                   <i :class="ch.icon" class="text-lg"></i>
                 </div>
                 <div class="min-w-0">
-                  <p class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted">
+                  <p class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted">
                     {{ ch.label }}
                   </p>
                   <p class="text-sm sm:text-base font-black text-brand-ink group-hover:text-brand-primary transition-colors truncate">

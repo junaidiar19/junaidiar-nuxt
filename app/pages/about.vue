@@ -13,10 +13,10 @@ usePageSeo({
     <!-- Section 1: Open Editorial Magazine About Me -->
     <section class="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
       <!-- Subtle Tech Monospace Ornaments -->
-      <div class="hidden lg:block absolute top-24 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+      <div class="hidden lg:block absolute top-24 right-12 text-xs text-brand-primary/25 select-none pointer-events-none">
         &lt;about_me /&gt;
       </div>
-      <div class="hidden lg:block absolute bottom-10 left-10 font-mono text-xs text-brand-primary/20 select-none pointer-events-none">
+      <div class="hidden lg:block absolute bottom-10 left-10 text-xs text-brand-primary/20 select-none pointer-events-none">
         { role: &quot;backend_&_leadership&quot; }
       </div>
 
@@ -46,7 +46,7 @@ usePageSeo({
                     <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
                     <span>Banjarmasin, ID</span>
                   </span>
-                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md font-mono text-[10px] font-bold text-brand-accent">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-md text-[10px] font-bold text-brand-accent">
                     {{ yearsOfExperience }}+ YRS
                   </span>
                 </div>
@@ -86,7 +86,7 @@ usePageSeo({
               <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
                 <i class="fa-solid fa-code text-xs text-brand-primary"></i>
                 <div>
-                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                  <p class="text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
                     {{ t.aboutPage.focusLabel }}
                   </p>
                   <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
@@ -98,7 +98,7 @@ usePageSeo({
               <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
                 <i class="fa-solid fa-rocket text-xs text-brand-primary"></i>
                 <div>
-                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                  <p class="text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
                     Delivery
                   </p>
                   <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
@@ -110,7 +110,7 @@ usePageSeo({
               <div class="inline-flex items-center space-x-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-2xs">
                 <i class="fa-solid fa-location-dot text-xs text-brand-primary"></i>
                 <div>
-                  <p class="font-mono text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
+                  <p class="text-[9px] uppercase tracking-wider text-brand-ink-muted leading-none mb-0.5">
                     {{ t.aboutPage.locationLabel }}
                   </p>
                   <p class="text-xs sm:text-sm font-semibold text-brand-ink leading-tight">
@@ -174,7 +174,7 @@ usePageSeo({
             ></div>
 
             <div class="relative z-10">
-              <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 font-mono text-[10px] text-brand-accent mb-3">
+              <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-[10px] text-brand-accent mb-3">
                 <i class="fa-solid fa-terminal text-[9px]"></i>
                 <span>&lt;principles /&gt;</span>
               </span>

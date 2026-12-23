@@ -28,7 +28,7 @@ withDefaults(
     <!-- Subtle Tech Monospace Ornament -->
     <div
       v-if="ornamentText"
-      class="hidden lg:flex items-center space-x-2 absolute top-24 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none"
+      class="hidden lg:flex items-center space-x-2 absolute top-24 right-12 text-xs text-brand-primary/25 select-none pointer-events-none"
     >
       <i :class="[ornamentIcon, 'text-[10px]']"></i>
       <span>{{ ornamentText }}</span>

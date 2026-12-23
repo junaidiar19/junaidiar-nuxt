@@ -151,10 +151,10 @@ onBeforeUnmount(() => {
         <!-- Quality Slider -->
         <div class="bg-brand-surface rounded-2xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+            <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
               {{ t.toolsPage.image.qualityLabel }}
             </label>
-            <span class="px-3 py-0.5 rounded-full bg-white font-mono text-sm font-black text-brand-primary shadow-xs">
+            <span class="px-3 py-0.5 rounded-full bg-white text-sm font-black text-brand-primary shadow-xs">
               {{ quality }}%
             </span>
           </div>
@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
 
         <!-- Format -->
         <div>
-          <label class="block font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+          <label class="block text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
             {{ t.toolsPage.image.formatLabel }}
           </label>
           <div class="flex flex-wrap gap-2">
@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
 
         <!-- Max Width -->
         <div>
-          <label class="block font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+          <label class="block text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
             {{ t.toolsPage.image.maxWidthLabel }}
           </label>
           <div class="flex flex-wrap gap-2">
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
               v-for="opt in widthOptions"
               :key="opt.value"
               type="button"
-              class="px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer"
+              class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer"
               :class="maxWidth === opt.value ? 'bg-brand-primary text-white shadow-xs' : 'bg-brand-surface text-brand-ink-muted hover:text-brand-ink'"
               @click="maxWidth = opt.value"
             >
@@ -231,28 +231,28 @@ onBeforeUnmount(() => {
       <div class="lg:col-span-6 space-y-4">
         <div class="grid grid-cols-3 gap-3">
           <div class="bg-brand-surface rounded-2xl p-3.5 text-center">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-brand-ink-muted mb-1">
+            <div class="text-[10px] uppercase tracking-wider text-brand-ink-muted mb-1">
               {{ t.toolsPage.image.originalSize }}
             </div>
-            <div class="font-mono text-sm font-black text-brand-ink">
+            <div class="text-sm font-black text-brand-ink">
               {{ formatBytes(originalFile.size) }}
             </div>
           </div>
 
           <div class="bg-brand-primary text-white rounded-2xl p-3.5 text-center">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">
+            <div class="text-[10px] uppercase tracking-wider text-white/70 mb-1">
               {{ t.toolsPage.image.compressedSize }}
             </div>
-            <div class="font-mono text-sm font-black text-brand-accent">
+            <div class="text-sm font-black text-brand-accent">
               {{ formatBytes(compressedSize) }}
             </div>
           </div>
 
           <div class="bg-brand-accent rounded-2xl p-3.5 text-center">
-            <div class="font-mono text-[10px] uppercase tracking-wider text-brand-ink/75 mb-1">
+            <div class="text-[10px] uppercase tracking-wider text-brand-ink/75 mb-1">
               {{ t.toolsPage.image.savedLabel }}
             </div>
-            <div class="font-mono text-sm font-black text-brand-ink">
+            <div class="text-sm font-black text-brand-ink">
               {{ savedPercent > 0 ? `-${savedPercent}%` : `${savedPercent}%` }}
             </div>
           </div>
@@ -265,7 +265,7 @@ onBeforeUnmount(() => {
             alt="Compressed Preview"
             class="max-h-64 w-auto rounded-xl object-contain shadow-xs"
           >
-          <div class="mt-3 font-mono text-[11px] text-brand-ink-muted">
+          <div class="mt-3 text-[11px] text-brand-ink-muted">
             {{ dimensions.outWidth }} × {{ dimensions.outHeight }} px
           </div>
         </div>

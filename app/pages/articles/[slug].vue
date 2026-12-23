@@ -169,10 +169,10 @@ usePageSeo({
             <span class="px-3.5 py-1 bg-brand-accent text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
               {{ article.category }}
             </span>
-            <span class="font-mono text-xs font-semibold text-brand-ink-muted">
+            <span class="text-xs font-semibold text-brand-ink-muted">
               {{ formatArticleDate(article.date, lang) }}
             </span>
-            <span class="font-mono text-xs font-semibold text-brand-ink-muted">
+            <span class="text-xs font-semibold text-brand-ink-muted">
               &bull; {{ article.readTime }}
             </span>
           </div>
@@ -223,7 +223,7 @@ usePageSeo({
                     <span class="text-base font-black text-brand-ink leading-tight">
                       Junaidi A. Rahman
                     </span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-brand-accent/45 font-mono text-[10px] font-black text-brand-ink">
+                    <span class="px-2.5 py-0.5 rounded-full bg-brand-accent/45 text-[10px] font-black text-brand-ink">
                       Software Engineer
                     </span>
                   </div>
@@ -249,7 +249,7 @@ usePageSeo({
                 :to="prevArticle.path"
                 class="group bg-white rounded-2xl p-5 shadow-xs hover:shadow-md transition-all text-outfit"
               >
-                <div class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-1.5 flex items-center space-x-1.5">
+                <div class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-1.5 flex items-center space-x-1.5">
                   <i class="fa-solid fa-arrow-left text-[9px]"></i>
                   <span>{{ t.articlesPage.prevArticle }}</span>
                 </div>
@@ -264,7 +264,7 @@ usePageSeo({
                 :to="nextArticle.path"
                 class="group bg-white rounded-2xl p-5 shadow-xs hover:shadow-md transition-all text-right text-outfit"
               >
-                <div class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-1.5 flex items-center justify-end space-x-1.5">
+                <div class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-1.5 flex items-center justify-end space-x-1.5">
                   <span>{{ t.articlesPage.nextArticle }}</span>
                   <i class="fa-solid fa-arrow-right text-[9px]"></i>
                 </div>
@@ -278,11 +278,11 @@ usePageSeo({
           <!-- Modern Spacious Floating TOC -->
           <aside v-if="tocLinks.length" class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28 pl-6">
             <div class="flex items-center justify-between mb-5">
-              <h2 class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-primary/75 flex items-center space-x-2">
+              <h2 class="text-[11px] font-black uppercase tracking-widest text-brand-primary/75 flex items-center space-x-2">
                 <i class="fa-solid fa-list-ul text-[10px]"></i>
                 <span>{{ t.articlesPage.tocTitle }}</span>
               </h2>
-              <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-brand-ink-muted shadow-2xs">
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white text-brand-ink-muted shadow-2xs">
                 {{ Math.round(readingProgress) }}%
               </span>
             </div>

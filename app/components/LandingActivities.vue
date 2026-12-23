@@ -95,7 +95,7 @@ onUnmounted(() => {
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <span class="px-4 py-2 rounded-full bg-white/10 font-mono text-xs font-bold text-brand-accent">
+          <span class="px-4 py-2 rounded-full bg-white/10 text-xs font-bold text-brand-accent">
             {{ activities.length }}+ Moments
           </span>
 
@@ -178,7 +178,7 @@ onUnmounted(() => {
         >
           <div class="relative max-w-4xl w-full bg-brand-primary rounded-3xl overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-6 py-4">
-              <span class="font-mono text-xs font-bold text-brand-accent">
+              <span class="text-xs font-bold text-brand-accent">
                 {{ String((selectedIndex ?? 0) + 1).padStart(2, '0') }} / {{ String(activities.length).padStart(2, '0') }}
               </span>
               <button

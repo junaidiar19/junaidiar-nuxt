@@ -188,7 +188,7 @@ onBeforeUnmount(() => {
             >
             <button
               type="button"
-              class="px-2.5 py-1 rounded-lg bg-brand-surface font-mono text-[10px] font-bold text-brand-ink-muted hover:text-brand-ink cursor-pointer"
+              class="px-2.5 py-1 rounded-lg bg-brand-surface text-[10px] font-bold text-brand-ink-muted hover:text-brand-ink cursor-pointer"
               @click="emit('close')"
             >
               ESC
@@ -229,7 +229,7 @@ onBeforeUnmount(() => {
                 </div>
 
                 <span
-                  class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold shrink-0"
+                  class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0"
                   :class="activeIndex === idx ? 'bg-brand-accent text-brand-ink' : 'bg-brand-surface-muted text-brand-ink-muted'"
                 >
                   {{ item.group }}
@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Footer Hints -->
-          <div class="px-5 py-2.5 bg-white/70 flex items-center justify-between font-mono text-[10px] text-brand-ink-muted">
+          <div class="px-5 py-2.5 bg-white/70 flex items-center justify-between text-[10px] text-brand-ink-muted">
             <div class="flex items-center space-x-3">
               <span>↑↓ {{ lang === 'id' ? 'navigasi' : 'navigate' }}</span>
               <span>↵ {{ lang === 'id' ? 'buka' : 'open' }}</span>

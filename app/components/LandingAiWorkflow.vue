@@ -46,7 +46,7 @@ const truthPillars = computed(() => [
     <div class="hidden lg:flex items-center justify-center absolute -right-12 -bottom-12 text-brand-accent/[0.06] pointer-events-none select-none">
       <i class="fa-solid fa-microchip text-[22rem] -rotate-12"></i>
     </div>
-    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-accent/45 select-none pointer-events-none">
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 text-xs text-brand-accent/45 select-none pointer-events-none">
       <i class="fa-solid fa-sparkles text-[10px]"></i>
       <span>&lt;ai_workflow /&gt;</span>
     </div>
@@ -103,7 +103,7 @@ const truthPillars = computed(() => [
         <div class="lg:col-span-6 relative">
           <!-- Top Mini Pipeline + Floating Robot Medallion -->
           <div class="flex items-center justify-between mb-5 px-1">
-            <div class="inline-flex items-center space-x-2.5 bg-white/10 px-4 py-2 rounded-full text-[11px] font-mono text-white/90">
+            <div class="inline-flex items-center space-x-2.5 bg-white/10 px-4 py-2 rounded-full text-[11px] text-white/90">
               <i class="fa-solid fa-wand-magic-sparkles text-brand-accent"></i>
               <span>AI Draft</span>
               <i class="fa-solid fa-arrow-right text-[9px] text-white/45"></i>
@@ -133,7 +133,7 @@ const truthPillars = computed(() => [
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2 mb-0.5">
                   <h3 class="text-base sm:text-lg font-black tracking-tight">{{ pillar.title }}</h3>
-                  <span class="font-mono text-xs font-black opacity-40">{{ pillar.num }}</span>
+                  <span class="text-xs font-black opacity-40">{{ pillar.num }}</span>
                 </div>
                 <p class="text-xs sm:text-sm leading-snug" :class="pillar.descClass">
                   {{ pillar.desc }}

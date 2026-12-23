@@ -57,7 +57,7 @@ const pillars = computed(() => [
 <template>
   <section id="expertise" class="py-24 lg:py-28 bg-white relative overflow-hidden">
     <!-- Subtle Tech Monospace Ornament -->
-    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 text-xs text-brand-primary/25 select-none pointer-events-none">
       <i class="fa-solid fa-cubes text-[10px]"></i>
       <span>&lt;four_pillars /&gt;</span>
     </div>
@@ -86,7 +86,7 @@ const pillars = computed(() => [
             </div>
           </div>
 
-          <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-surface-muted/70 font-mono text-[11px] font-bold text-brand-primary/70">
+          <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-surface-muted/70 text-[11px] font-bold text-brand-primary/70">
             <i class="fa-solid fa-terminal text-[10px]"></i>
             <span>architecture.clean === true</span>
           </div>
@@ -116,7 +116,7 @@ const pillars = computed(() => [
                 >
                   <i :class="pillar.icon"></i>
                 </div>
-                <span class="font-mono text-2xl font-black" :class="pillar.numClass">
+                <span class="text-2xl font-black" :class="pillar.numClass">
                   {{ pillar.num }}
                 </span>
               </div>

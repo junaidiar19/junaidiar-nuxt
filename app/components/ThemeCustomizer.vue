@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
 
         <!-- Color Themes -->
         <div>
-          <div class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+          <div class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
             Color Theme ({{ themes.length }})
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -128,7 +128,7 @@ onBeforeUnmount(() => {
 
         <!-- Typography Presets -->
         <div>
-          <div class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
+          <div class="text-[10px] font-black uppercase tracking-widest text-brand-ink-muted mb-2.5">
             Typography ({{ typographies.length }})
           </div>
           <div class="space-y-1.5">

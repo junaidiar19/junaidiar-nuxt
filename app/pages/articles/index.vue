@@ -173,7 +173,7 @@ usePageSeo({
                 <span class="px-3 py-1 rounded-full bg-white/12 text-white text-[10px] font-black uppercase tracking-widest">
                   {{ featuredArticle.category }}
                 </span>
-                <span class="font-mono text-xs text-white/65">
+                <span class="text-xs text-white/65">
                   {{ formatArticleDate(featuredArticle.date, lang) }} &bull; {{ featuredArticle.readTime }}
                 </span>
               </div>
@@ -210,7 +210,7 @@ usePageSeo({
                 <span class="px-3 py-1 bg-brand-accent/45 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
                   {{ article.category }}
                 </span>
-                <span class="font-mono text-[11px] font-semibold text-brand-ink-muted">{{ article.readTime }}</span>
+                <span class="text-[11px] font-semibold text-brand-ink-muted">{{ article.readTime }}</span>
               </div>
 
               <h2 class="text-xl font-black text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
@@ -222,7 +222,7 @@ usePageSeo({
             </div>
 
             <div class="pt-3 flex items-center justify-between text-xs font-bold">
-              <span class="font-mono text-[11px] text-brand-ink-muted">{{ formatArticleDate(article.date, lang) }}</span>
+              <span class="text-[11px] text-brand-ink-muted">{{ formatArticleDate(article.date, lang) }}</span>
               <span class="text-brand-primary inline-flex items-center space-x-1.5">
                 <span>{{ t.articlesPage.readArticle }}</span>
                 <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
@@ -250,11 +250,11 @@ usePageSeo({
           </button>
 
           <template v-for="(page, idx) in visiblePages" :key="`${page}-${idx}`">
-            <span v-if="page === '...'" class="px-2 font-mono text-xs text-brand-ink-muted">...</span>
+            <span v-if="page === '...'" class="px-2 text-xs text-brand-ink-muted">...</span>
             <button
               v-else
               type="button"
-              class="w-10 h-10 rounded-full font-mono text-xs font-black transition-all cursor-pointer"
+              class="w-10 h-10 rounded-full text-xs font-black transition-all cursor-pointer"
               :class="currentPage === page ? 'bg-brand-primary text-white shadow-sm' : 'bg-white text-brand-ink-muted hover:text-brand-ink shadow-xs'"
               @click="goToPage(page)"
             >

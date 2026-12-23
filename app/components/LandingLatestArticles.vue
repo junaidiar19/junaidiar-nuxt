@@ -18,7 +18,7 @@ const { t } = useLang()
 <template>
   <section id="articles" class="py-24 lg:py-28 bg-white relative overflow-hidden">
     <!-- Subtle Tech Monospace Ornament -->
-    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 text-xs text-brand-primary/25 select-none pointer-events-none">
       <i class="fa-solid fa-feather-pointed text-[10px]"></i>
       <span>&lt;latest_notes /&gt;</span>
     </div>
@@ -64,7 +64,7 @@ const { t } = useLang()
               <span class="px-3.5 py-1 bg-brand-accent/45 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
                 {{ article.category }}
               </span>
-              <span class="font-mono text-xs font-black text-brand-primary/35 group-hover:text-brand-primary transition-colors">
+              <span class="text-xs font-black text-brand-primary/35 group-hover:text-brand-primary transition-colors">
                 {{ String(index + 1).padStart(2, '0') }}
               </span>
             </div>
@@ -78,7 +78,7 @@ const { t } = useLang()
           </div>
 
           <div class="relative z-10 flex items-center justify-between text-xs font-bold">
-            <div class="flex items-center space-x-2 text-brand-ink-muted font-mono text-[11px]">
+            <div class="flex items-center space-x-2 text-brand-ink-muted text-[11px]">
               <span>{{ article.date }}</span>
               <span>&bull;</span>
               <span>{{ article.readTime }}</span>

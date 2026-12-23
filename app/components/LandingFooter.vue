@@ -17,7 +17,7 @@ const scrollToTop = () => {
 <template>
   <footer class="pt-14 pb-8 bg-brand-surface relative overflow-hidden">
     <!-- Subtle Tech Monospace Ornament -->
-    <div class="hidden lg:flex items-center space-x-2 absolute top-6 right-10 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+    <div class="hidden lg:flex items-center space-x-2 absolute top-6 right-10 text-xs text-brand-primary/25 select-none pointer-events-none">
       <i class="fa-solid fa-terminal text-[10px]"></i>
       <span>&lt;footer /&gt;</span>
     </div>
@@ -42,7 +42,7 @@ const scrollToTop = () => {
               </span>
             </NuxtLink>
 
-            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white text-[11px] font-mono font-bold text-brand-ink-muted shadow-xs">
+            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white text-[11px] font-bold text-brand-ink-muted shadow-xs">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-primary animate-pulse"></span>
               <span>Banjarmasin, ID</span>
             </span>

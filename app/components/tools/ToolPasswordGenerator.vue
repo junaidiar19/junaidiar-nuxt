@@ -59,7 +59,7 @@ const copyPassword = async () => {
     <!-- Generated Password Display -->
     <div class="bg-brand-primary text-white rounded-[28px] p-6 sm:p-8 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <span class="font-mono text-[10px] font-black uppercase tracking-widest text-brand-accent">
+        <span class="text-[10px] font-black uppercase tracking-widest text-brand-accent">
           {{ t.toolsPage.password.strengthLabel }}: {{ t.toolsPage.password.strengths[strength.label] }}
         </span>
 
@@ -75,7 +75,7 @@ const copyPassword = async () => {
       </div>
 
       <div class="bg-black/20 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
-        <div class="font-mono text-lg sm:text-2xl font-bold text-white break-all tracking-wide select-all">
+        <div class="text-lg sm:text-2xl font-bold text-white break-all tracking-wide select-all">
           {{ password || '••••••••••••••••' }}
         </div>
 
@@ -118,10 +118,10 @@ const copyPassword = async () => {
       <!-- Length Slider -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <label class="font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
+          <label class="text-[11px] font-black uppercase tracking-widest text-brand-ink-muted">
             {{ t.toolsPage.password.lengthLabel }}
           </label>
-          <span class="px-3 py-1 rounded-full bg-white font-mono text-sm font-black text-brand-primary shadow-xs">
+          <span class="px-3 py-1 rounded-full bg-white text-sm font-black text-brand-primary shadow-xs">
             {{ length }}
           </span>
         </div>
@@ -136,13 +136,13 @@ const copyPassword = async () => {
 
       <!-- Character Toggles -->
       <div>
-        <label class="block font-mono text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-3">
+        <label class="block text-[11px] font-black uppercase tracking-widest text-brand-ink-muted mb-3">
           {{ t.toolsPage.password.optionsLabel }}
         </label>
         <div class="flex flex-wrap gap-2.5">
           <button
             type="button"
-            class="px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer"
             :class="uppercase ? 'bg-brand-primary text-white shadow-xs' : 'bg-white text-brand-ink-muted'"
             @click="uppercase = !uppercase"
           >
@@ -150,7 +150,7 @@ const copyPassword = async () => {
           </button>
           <button
             type="button"
-            class="px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer"
             :class="lowercase ? 'bg-brand-primary text-white shadow-xs' : 'bg-white text-brand-ink-muted'"
             @click="lowercase = !lowercase"
           >
@@ -158,7 +158,7 @@ const copyPassword = async () => {
           </button>
           <button
             type="button"
-            class="px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer"
             :class="numbers ? 'bg-brand-primary text-white shadow-xs' : 'bg-white text-brand-ink-muted'"
             @click="numbers = !numbers"
           >
@@ -166,7 +166,7 @@ const copyPassword = async () => {
           </button>
           <button
             type="button"
-            class="px-4 py-2 rounded-full font-mono text-xs font-bold transition-all cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer"
             :class="symbols ? 'bg-brand-primary text-white shadow-xs' : 'bg-white text-brand-ink-muted'"
             @click="symbols = !symbols"
           >

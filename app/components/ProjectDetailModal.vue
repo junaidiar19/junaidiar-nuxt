@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
                 </h3>
                 <span
                   v-if="project.date || project.year"
-                  class="px-2.5 py-0.5 rounded-full bg-white font-mono text-xs font-black text-brand-primary shadow-2xs"
+                  class="px-2.5 py-0.5 rounded-full bg-white text-xs font-black text-brand-primary shadow-2xs"
                 >
                   {{ project.date ? formatProjectDate(project.date, lang) : project.year }}
                 </span>
@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
 
             <!-- Challenge -->
             <div class="space-y-1.5">
-              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-white text-brand-ink-muted font-mono text-[10px] font-black uppercase tracking-widest">
+              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-white text-brand-ink-muted text-[10px] font-black uppercase tracking-widest">
                 <i class="fa-solid fa-bullseye text-[9px]"></i>
                 <span>{{ t.projects.challengeLabel }}</span>
               </span>
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
 
             <!-- Solution -->
             <div class="space-y-1.5">
-              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-brand-primary/10 text-brand-primary font-mono text-[10px] font-black uppercase tracking-widest">
+              <span class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-brand-primary/10 text-brand-primary text-[10px] font-black uppercase tracking-widest">
                 <i class="fa-solid fa-code-commit text-[9px]"></i>
                 <span>{{ t.projects.solutionLabel }}</span>
               </span>
@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
 
             <!-- Impact -->
             <div v-if="localize(project.impact).length" class="bg-brand-primary text-white rounded-2xl p-4 sm:p-5">
-              <h4 class="font-mono text-[10px] font-black text-brand-accent uppercase tracking-widest mb-2.5">
+              <h4 class="text-[10px] font-black text-brand-accent uppercase tracking-widest mb-2.5">
                 {{ t.projects.impactLabel }}
               </h4>
               <ul class="space-y-2">
