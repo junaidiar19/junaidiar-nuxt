@@ -201,7 +201,10 @@ useSeoMeta({
       </div>
     </section>
 
-    <!-- Section 2: Vertical Work Experience Timeline -->
+    <!-- Section 2: Tech Stack Marquee -->
+    <LandingTechStack />
+
+    <!-- Section 3: Vertical Work Experience Timeline -->
     <LandingExperiences :experiences="experiences" :awards="awards" />
 
     <!-- Section 3: Left Info + Right 3-Column Marquee Gallery -->

@@ -216,6 +216,9 @@ export interface TranslationSchema {
     storyParagraphs: string[]
     ctaProjects: string
     ctaContact: string
+    techStackBadge: string
+    techStackTitle: string
+    techStackSubtitle: string
   }
   projectsPage: {
     seoTitle: string

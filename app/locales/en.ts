@@ -199,6 +199,9 @@ export const en: TranslationSchema = {
     ],
     ctaProjects: 'Explore Projects',
     ctaContact: 'Get in Touch',
+    techStackBadge: 'TECHNICAL TOOLKIT',
+    techStackTitle: 'Technologies & Infrastructure I Work With',
+    techStackSubtitle: 'From backend frameworks and databases to cloud infrastructure and CI/CD pipelines.',
   },
   projectsPage: {
     seoTitle: 'Projects & Case Studies — Junaidi Abdul Rahman',

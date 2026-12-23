@@ -199,6 +199,9 @@ export const id: TranslationSchema = {
     ],
     ctaProjects: 'Lihat Proyek',
     ctaContact: 'Hubungi Saya',
+    techStackBadge: 'PERANGKAT TEKNIS',
+    techStackTitle: 'Teknologi & Infrastruktur yang Saya Gunakan',
+    techStackSubtitle: 'Mulai dari framework backend dan database hingga infrastruktur cloud serta pipeline CI/CD.',
   },
   projectsPage: {
     seoTitle: 'Proyek & Studi Kasus — Junaidi Abdul Rahman',
