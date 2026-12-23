@@ -997,6 +997,93 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
+  {
+    title: 'Flow by Spinotek',
+    tag: 'Collaboration Tool',
+    date: '2026-03-01',
+    year: '2026',
+    stack: ['Vue', 'TypeScript', 'Tailwind'],
+    url: 'https://flow.spinotek.com/',
+    image: '/img/projects/flow.webp',
+    problem: {
+      id: 'Merancang dan menyepakati alur proses bisnis maupun arsitektur teknologi antar anggota tim sering memakan waktu jika hanya dijelaskan lewat teks atau dokumen panjang.',
+      en: 'Designing and aligning on business workflows or technical architectures across teams often took too long when explained solely through text documents.',
+    },
+    solution: {
+      id: 'Membangun aplikasi pembuat diagram visual berbasis drag & drop untuk menyusun alur digital maupun bisnis, lengkap dengan template siap pakai, ekspor/impor, dan tautan berbagi.',
+      en: 'Built a visual drag-and-drop flow builder for mapping digital and business workflows, complete with ready-to-use templates, export/import, and shareable links.',
+    },
+    impact: {
+      id: [
+        'Mempercepat diskusi dan penyamaan persepsi alur sistem antara tim bisnis dan teknis.',
+        'Menyediakan komponen siap pakai untuk skenario digital (dashboard, auth) maupun proses bisnis.',
+        'Hasil diagram dapat disimpan, diekspor, dan dibagikan langsung ke tim atau klien.',
+      ],
+      en: [
+        'Speeds up alignment between business and engineering teams on system workflows.',
+        'Provides ready-made building blocks for both digital screens and business processes.',
+        'Diagrams can be saved, exported, and shared directly with teammates or clients.',
+      ],
+    },
+  },
+  {
+    title: 'Goldenmulia.com & Gold Card Platform',
+    tag: 'FinTech & E-Commerce',
+    date: '2024-08-01',
+    year: '2024',
+    stack: ['Laravel', 'Vue', 'MySQL'],
+    url: 'https://goldenmulia.com/',
+    image: '/img/projects/goldenmulia.webp',
+    problem: {
+      id: 'Transaksi jual-beli emas digital melalui website dan aplikasi mobile membutuhkan sistem backend yang aman, akurat, serta mampu mengelola verifikasi kartu emas dan kemitraan.',
+      en: 'Digital gold trading across web and mobile apps required a secure, accurate backend capable of handling transactions, gold card verification, and partner management.',
+    },
+    solution: {
+      id: 'Merancang RESTful API transaksi emas untuk aplikasi mobile, dasbor manajemen kartu emas (gold card), serta website resmi e-commerce dan informasi kemitraan Goldenmulia.',
+      en: 'Engineered RESTful APIs for mobile gold transactions, a gold card management dashboard, and the official Goldenmulia e-commerce and partnership website.',
+    },
+    impact: {
+      id: [
+        'Menopang alur transaksi emas digital secara aman antara aplikasi mobile, web, dan tim operasional.',
+        'Memudahkan verifikasi keaslian produk serta pengelolaan kartu emas melalui satu dasbor.',
+        'Mendukung kolaborasi langsung antara tim mobile, desain, dan manajemen bisnis.',
+      ],
+      en: [
+        'Powers secure digital gold transactions across mobile apps, web storefront, and operations.',
+        'Simplifies product authenticity verification and gold card management from one dashboard.',
+        'Delivered in close collaboration with mobile, design, and executive stakeholders.',
+      ],
+    },
+  },
+  {
+    title: 'Website Resmi Politeknik Hasnur',
+    tag: 'Education Ecosystem',
+    date: '2019-10-01',
+    year: '2019',
+    stack: ['CodeIgniter', 'MySQL'],
+    url: 'https://polihasnur.ac.id/',
+    image: '/img/projects/polihasnur.webp',
+    problem: {
+      id: 'Calon mahasiswa dan masyarakat membutuhkan portal informasi kampus yang jelas untuk mengakses profil program studi, berita kampus, pendaftaran beasiswa, dan unduhan formulir.',
+      en: 'Prospective students and the public needed a clear campus portal to access study program details, campus news, scholarship registration, and downloadable forms.',
+    },
+    solution: {
+      id: 'Mengembangkan dan memelihara website resmi Politeknik Hasnur yang menyajikan informasi program studi, profil dosen, berita kemahasiswaan, pendaftaran beasiswa, serta brosur digital.',
+      en: 'Built and maintained the official Politeknik Hasnur website presenting study programs, faculty directories, student news, scholarship registration, and digital brochures.',
+    },
+    impact: {
+      id: [
+        'Memudahkan calon mahasiswa menemukan informasi program studi dan mendaftar beasiswa secara online.',
+        'Menjadi kanal publikasi resmi berita, pengumuman, dan dokumen kampus.',
+        'Menjaga keandalan akses informasi publik kampus secara berkelanjutan.',
+      ],
+      en: [
+        'Helps prospective students explore study programs and apply for scholarships online.',
+        'Serves as the official publishing channel for campus news, announcements, and brochures.',
+        'Maintained reliable public access to institutional information.',
+      ],
+    },
+  },
 ]
 
 export const ACTIVITIES: Activity[] = [
