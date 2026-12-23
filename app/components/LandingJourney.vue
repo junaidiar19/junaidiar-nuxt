@@ -47,8 +47,8 @@ const { t } = useLang()
                 <p class="text-sm font-bold text-white">Laravel &amp; APIs</p>
               </div>
               <div class="p-4 rounded-2xl bg-white/[0.05]">
-                <p class="font-mono text-xs text-brand-accent mb-1">{ lead }</p>
-                <p class="text-sm font-bold text-white">Tech Leadership</p>
+                <p class="font-mono text-xs text-brand-accent mb-1">{ innovate }</p>
+                <p class="text-sm font-bold text-white">Continuous Learning</p>
               </div>
             </div>
           </div>

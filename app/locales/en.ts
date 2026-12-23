@@ -45,14 +45,14 @@ export const en: TranslationSchema = {
   },
   journey: {
     badge: 'ABOUT ME',
-    title: 'From Programmer to Technical Leader.',
+    title: 'Writing Code, Exploring Ideas, Building Impact.',
     baseLabel: 'Engineering Base',
     baseCity: 'Banjarmasin',
     baseRegion: 'South Kalimantan, Indonesia',
     paragraph1:
-      'My journey started as a programmer building systems from real-world needs. Over time, my focus evolved: not just writing code, but building software that is clear, reliable, and impactful.',
+      'My journey started with writing code to solve real-world problems—and I have never stopped learning since. I enjoy exploring new technologies, refining how systems work, and turning ideas into practical products.',
     paragraph2:
-      'Today, I combine backend engineering depth, modern productivity workflows, and technical leadership to help development move faster, cleaner, and with better direction.',
+      'Driven by curiosity and a love for innovation, I continuously experiment with backend architectures, modern workflows, and new ways to build software that creates real value.',
     quote: 'Systems Built to Scale. Teams Built to Ship.',
     readMore: 'Read Full Story & Experiences',
   },

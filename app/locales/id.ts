@@ -45,14 +45,14 @@ export const id: TranslationSchema = {
   },
   journey: {
     badge: 'TENTANG SAYA',
-    title: 'Dari Programmer ke Technical Leader.',
+    title: 'Menulis Kode, Mengeksplorasi Ide, Membangun Dampak.',
     baseLabel: 'Basis Engineering',
     baseCity: 'Banjarmasin',
     baseRegion: 'Kalimantan Selatan, Indonesia',
     paragraph1:
-      'Saya memulai perjalanan sebagai programmer yang terbiasa membangun sistem dari kebutuhan nyata. Seiring waktu, fokus saya berkembang: bukan hanya menulis kode, tapi membangun software yang jelas, andal, dan berdampak.',
+      'Perjalanan saya dimulai dari menulis kode untuk menyelesaikan masalah nyata—dan sejak itu saya tidak pernah berhenti belajar. Saya senang mengeksplorasi teknologi baru, menyempurnakan cara kerja sistem, dan mewujudkan ide menjadi produk yang bermanfaat.',
     paragraph2:
-      'Hari ini saya memadukan kedalaman backend engineering, workflow produktivitas modern, dan kepemimpinan teknis untuk membantu proses development berjalan lebih cepat, rapi, dan terarah.',
+      'Digerakkan oleh rasa ingin tahu dan ketertarikan pada inovasi, saya terus bereksperimen dengan arsitektur backend, workflow modern, serta berbagai cara baru untuk membangun solusi yang berdampak.',
     quote: 'Systems Built to Scale. Teams Built to Ship.',
     readMore: 'Baca Cerita & Pengalaman Lengkap',
   },
