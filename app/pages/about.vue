@@ -20,7 +20,7 @@ usePageSeo({
         { role: &quot;backend_&_leadership&quot; }
       </div>
 
-      <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div data-aos="fade-up" class="max-w-6xl mx-auto px-6 relative z-10">
         <!-- Top Row: Compact Portrait + Editorial Title & Inline Specs -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-14 border-b border-brand-ink/10">
           <!-- Left: Exclusive Layered Portrait Frame (junaidi-new.jpg) -->

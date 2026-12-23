@@ -34,7 +34,7 @@ withDefaults(
       <span>{{ ornamentText }}</span>
     </div>
 
-    <div class="mx-auto px-6 relative z-10" :class="maxWidthClass">
+    <div data-aos="fade-up" class="mx-auto px-6 relative z-10" :class="maxWidthClass">
       <div
         class="mb-10"
         :class="$slots.right ? 'flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12' : 'max-w-3xl'"

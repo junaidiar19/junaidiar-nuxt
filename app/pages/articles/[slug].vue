@@ -164,7 +164,7 @@ usePageSeo({
         </div>
 
         <!-- Editorial Header -->
-        <header class="max-w-4xl mb-14 text-outfit">
+        <header data-aos="fade-up" class="max-w-4xl mb-14 text-outfit">
           <div class="flex flex-wrap items-center gap-3 mb-5">
             <span class="px-3.5 py-1 bg-brand-accent text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
               {{ article.category }}

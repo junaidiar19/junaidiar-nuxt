@@ -37,7 +37,7 @@ onUnmounted(() => {
       { status: &quot;shipping&quot; }
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div data-aos="fade-up" class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <!-- Left Column: Editorial Typography & CTAs -->
         <div class="lg:col-span-7 order-2 lg:order-1">
