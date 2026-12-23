@@ -30,10 +30,10 @@ useSeoMeta({
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mb-12 text-outfit">
           <UiSectionBadge :label="t.projectsPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-[#1a202c] tracking-tight leading-tight mb-6">
+          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
             {{ t.projectsPage.title }}
           </h1>
-          <p class="text-lg lg:text-xl text-gray-500 leading-relaxed">
+          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
             {{ t.projectsPage.subtitle }}
           </p>
         </div>
@@ -44,7 +44,7 @@ useSeoMeta({
             :key="tag"
             type="button"
             class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all"
-            :class="selectedTag === tag ? 'bg-[#FF2D20] text-white shadow-md shadow-red-200' : 'bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-[#1a202c]'"
+            :class="selectedTag === tag ? 'bg-brand-primary text-white shadow-sm' : 'bg-white text-brand-ink-muted hover:text-brand-ink'"
             @click="selectedTag = tag"
           >
             {{ tag === 'ALL' ? t.projectsPage.allFilter : tag }}

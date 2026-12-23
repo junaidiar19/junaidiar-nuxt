@@ -6,99 +6,85 @@ const standardPillars = computed(() => [
   {
     key: 'backend',
     data: t.value.expertise.backend,
-    borderHover: 'hover:border-[#FF2D20]',
-    shadowHover: 'hover:shadow-orange-100/30',
-    iconBg: 'bg-red-50 text-[#FF2D20]',
-    titleHover: 'group-hover:text-[#FF2D20]',
-    iconClass: 'devicon-laravel-plain text-4xl',
+    iconBg: 'bg-brand-primary/10 text-brand-primary',
+    iconClass: 'devicon-laravel-plain text-3xl',
   },
   {
     key: 'architecture',
     data: t.value.expertise.architecture,
-    borderHover: 'hover:border-[#4F46E5]',
-    shadowHover: 'hover:shadow-indigo-100/30',
-    iconBg: 'bg-indigo-50 text-[#4F46E5]',
-    titleHover: 'group-hover:text-[#4F46E5]',
-    iconClass: 'fa-solid fa-sitemap text-3xl',
+    iconBg: 'bg-brand-accent/35 text-brand-ink',
+    iconClass: 'fa-solid fa-sitemap text-2xl',
   },
   {
     key: 'frontend',
     data: t.value.expertise.frontend,
-    borderHover: 'hover:border-[#10B981]',
-    shadowHover: 'hover:shadow-emerald-100/30',
-    iconBg: 'bg-emerald-50 text-[#10B981]',
-    titleHover: 'group-hover:text-[#10B981]',
-    iconClass: 'devicon-vuejs-plain text-4xl',
+    iconBg: 'bg-brand-primary/10 text-brand-primary',
+    iconClass: 'devicon-vuejs-plain text-3xl',
   },
   {
     key: 'leadership',
     data: t.value.expertise.leadership,
-    borderHover: 'hover:border-[#F59E0B]',
-    shadowHover: 'hover:shadow-amber-100/30',
-    iconBg: 'bg-amber-50 text-[#F59E0B]',
-    titleHover: 'group-hover:text-[#F59E0B]',
-    iconClass: 'fa-solid fa-users-gear text-3xl',
+    iconBg: 'bg-brand-accent/35 text-brand-ink',
+    iconClass: 'fa-solid fa-users-gear text-2xl',
   },
 ])
 </script>
 
 <template>
-  <section id="expertise" class="py-32 bg-white relative">
+  <section id="expertise" class="py-28 bg-white relative">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col lg:flex-row gap-20">
-
+      <div class="flex flex-col lg:flex-row gap-16 lg:gap-20">
         <!-- Left Header Section -->
         <div class="lg:w-1/3">
-          <div class="sticky top-32">
-            <UiSectionBadge :label="t.expertise.badge" variant="red" class="mb-6" />
-            <h2 class="text-5xl lg:text-6xl font-black text-[#1a202c] mb-8 tracking-tight leading-tight">
+          <div class="sticky top-28">
+            <UiSectionBadge :label="t.expertise.badge" variant="primary" class="mb-6" />
+            <h2 class="text-4xl lg:text-5xl font-black text-brand-ink mb-6 tracking-tight leading-tight">
               {{ t.expertise.title }}
             </h2>
-            <p class="text-gray-500 text-lg leading-relaxed mb-12">
+            <p class="text-brand-ink-muted text-lg leading-relaxed mb-10">
               {{ t.expertise.subtitle }}
             </p>
 
             <!-- Stats -->
-            <div class="grid grid-cols-2 gap-6">
-              <div class="p-6 bg-gray-50 rounded-3xl border border-gray-100">
-                <p class="text-3xl font-black text-[#1a202c] mb-1">{{ years }}+</p>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ t.expertise.yearsLabel }}</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-6 bg-brand-surface rounded-3xl">
+                <p class="text-3xl font-black text-brand-primary mb-1">{{ years }}+</p>
+                <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.yearsLabel }}</p>
               </div>
-              <div class="p-6 bg-gray-50 rounded-3xl border border-gray-100">
-                <p class="text-3xl font-black text-[#1a202c] mb-1">30+</p>
-                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest">{{ t.expertise.projectsLabel }}</p>
+              <div class="p-6 bg-brand-surface rounded-3xl">
+                <p class="text-3xl font-black text-brand-primary mb-1">30+</p>
+                <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.projectsLabel }}</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Right Content: Pillars -->
-        <div class="lg:w-2/3 space-y-8 text-outfit">
+        <div class="lg:w-2/3 space-y-6 text-outfit">
           <div
             v-for="pillar in standardPillars"
             :key="pillar.key"
-            class="group p-8 lg:p-12 bg-white rounded-[48px] border-2 border-gray-50 transition-all duration-500 hover:shadow-2xl"
-            :class="[pillar.borderHover, pillar.shadowHover]"
+            class="group p-8 lg:p-10 bg-brand-surface rounded-[36px] border border-brand-ink/5 hover:bg-white hover:border-brand-primary/30 transition-all duration-300 hover:shadow-xl"
           >
-            <div class="flex flex-col md:flex-row md:items-start gap-8">
+            <div class="flex flex-col md:flex-row md:items-start gap-6">
               <div
-                class="w-20 h-20 shrink-0 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform duration-500"
+                class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300"
                 :class="pillar.iconBg"
               >
                 <i :class="pillar.iconClass"></i>
               </div>
               <div>
-                <h3 class="text-3xl font-black text-[#1a202c] mb-4 tracking-tight transition-colors" :class="pillar.titleHover">
+                <h3 class="text-2xl lg:text-3xl font-black text-brand-ink mb-3 tracking-tight group-hover:text-brand-primary transition-colors">
                   {{ pillar.data.title }}
                 </h3>
-                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                <p class="text-brand-ink-muted text-base lg:text-lg leading-relaxed mb-6">
                   {{ pillar.data.description }}
                 </p>
-                <div class="flex flex-wrap gap-3">
+                <div class="flex flex-wrap gap-2">
                   <span
                     v-for="tag in pillar.data.tags"
                     :key="tag"
-                    class="px-5 py-2 bg-gray-50 rounded-full text-xs font-bold text-gray-500 uppercase tracking-widest"
+                    class="px-4 py-1.5 bg-white rounded-full text-[11px] font-bold text-brand-ink-muted uppercase tracking-wider"
                   >
                     {{ tag }}
                   </span>

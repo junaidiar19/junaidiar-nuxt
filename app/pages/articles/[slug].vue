@@ -29,26 +29,26 @@ useSeoMeta({
       <div class="max-w-3xl mx-auto px-6">
         <NuxtLink
           to="/articles"
-          class="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-[0.2em] text-gray-400 hover:text-[#FF2D20] transition-colors mb-10"
+          class="inline-flex items-center space-x-2 text-xs font-black uppercase tracking-[0.2em] text-brand-ink-muted hover:text-brand-primary transition-colors mb-10"
         >
           <i class="fa-solid fa-arrow-left text-[10px]"></i>
           <span>{{ t.articlesPage.backToArticles }}</span>
         </NuxtLink>
 
-        <header class="mb-12 pb-10 border-b border-gray-100 text-outfit">
+        <header class="mb-12 pb-10 border-b border-brand-ink/10 text-outfit">
           <div class="flex flex-wrap items-center gap-4 mb-6">
-            <span class="px-3 py-1 bg-red-50 text-[#FF2D20] rounded-lg text-[10px] font-black uppercase tracking-widest">
+            <span class="px-3.5 py-1 bg-brand-accent/40 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
               {{ article.category }}
             </span>
-            <span class="text-xs font-semibold text-gray-400">
+            <span class="text-xs font-semibold text-brand-ink-muted">
               {{ t.articlesPage.publishedOn }} {{ article.date }}
             </span>
-            <span class="text-xs font-semibold text-gray-400">
+            <span class="text-xs font-semibold text-brand-ink-muted">
               &bull; {{ article.readTime }}
             </span>
           </div>
 
-          <h1 class="text-3xl lg:text-5xl font-black text-[#1a202c] tracking-tight leading-tight mb-6">
+          <h1 class="text-3xl lg:text-5xl font-black text-brand-ink tracking-tight leading-tight mb-6">
             {{ article.title }}
           </h1>
           <p class="text-lg text-gray-500 leading-relaxed">
@@ -122,7 +122,7 @@ useSeoMeta({
 }
 
 .article-prose :deep(pre) {
-  background-color: #1a202c;
+  background-color: var(--color-brand-primary);
   color: #f8fafc;
   padding: 1.25rem 1.5rem;
   border-radius: 1rem;
@@ -137,9 +137,9 @@ useSeoMeta({
 }
 
 .article-prose :deep(blockquote) {
-  border-left: 4px solid #ff2d20;
+  border-left: 4px solid var(--color-brand-accent);
   padding-left: 1.25rem;
   font-style: italic;
-  color: #4b5563;
+  color: var(--color-brand-ink-muted);
 }
 </style>

@@ -49,10 +49,10 @@ useSeoMeta({
       <div class="max-w-7xl mx-auto px-6">
         <div class="max-w-3xl mb-12 text-outfit">
           <UiSectionBadge :label="t.articlesPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-[#1a202c] tracking-tight leading-tight mb-6">
+          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
             {{ t.articlesPage.title }}
           </h1>
-          <p class="text-lg lg:text-xl text-gray-500 leading-relaxed">
+          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
             {{ t.articlesPage.subtitle }}
           </p>
         </div>
@@ -65,7 +65,7 @@ useSeoMeta({
               :key="cat"
               type="button"
               class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all"
-              :class="selectedCategory === cat ? 'bg-[#FF2D20] text-white shadow-md shadow-red-200' : 'bg-gray-100 text-gray-500 hover:bg-gray-200 hover:text-[#1a202c]'"
+              :class="selectedCategory === cat ? 'bg-brand-primary text-white shadow-sm' : 'bg-white text-brand-ink-muted hover:text-brand-ink'"
               @click="selectedCategory = cat"
             >
               {{ cat === 'ALL' ? t.articlesPage.allCategories : cat }}
@@ -73,12 +73,12 @@ useSeoMeta({
           </div>
 
           <div class="relative w-full md:w-80">
-            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink-muted text-sm"></i>
             <input
               v-model="searchQuery"
               type="search"
               :placeholder="t.articlesPage.searchPlaceholder"
-              class="w-full pl-11 pr-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-sm text-[#1a202c] placeholder:text-gray-400 focus:outline-none focus:border-[#FF2D20] transition-colors"
+              class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-brand-ink/10 text-sm text-brand-ink placeholder:text-brand-ink-muted focus:outline-none focus:border-brand-primary transition-colors"
             >
           </div>
         </div>
@@ -89,20 +89,20 @@ useSeoMeta({
             v-for="article in filteredArticles"
             :key="article.path"
             :to="article.path"
-            class="group bg-gray-50 rounded-[36px] p-8 border border-gray-100 hover:bg-white hover:border-[#FF2D20]/40 hover:shadow-2xl hover:shadow-orange-100/40 transition-all duration-500 flex flex-col justify-between"
+            class="group bg-white rounded-[36px] p-8 border border-brand-ink/5 hover:border-brand-primary/30 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               <div class="flex items-center justify-between gap-4 mb-6">
-                <span class="px-3 py-1 bg-red-50 text-[#FF2D20] rounded-lg text-[10px] font-black uppercase tracking-widest">
+                <span class="px-3 py-1 bg-brand-accent/40 text-brand-ink rounded-full text-[10px] font-black uppercase tracking-widest">
                   {{ article.category }}
                 </span>
-                <span class="text-xs font-semibold text-gray-400">{{ article.readTime }}</span>
+                <span class="text-xs font-semibold text-brand-ink-muted">{{ article.readTime }}</span>
               </div>
 
-              <h2 class="text-2xl font-black text-[#1a202c] mb-4 tracking-tight leading-snug group-hover:text-[#FF2D20] transition-colors">
+              <h2 class="text-2xl font-black text-brand-ink mb-4 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
                 {{ article.title }}
               </h2>
-              <p class="text-gray-600 text-sm leading-relaxed mb-6">
+              <p class="text-brand-ink-muted text-sm leading-relaxed mb-6">
                 {{ article.description }}
               </p>
 
@@ -110,16 +110,16 @@ useSeoMeta({
                 <span
                   v-for="tag in article.tags"
                   :key="tag"
-                  class="px-3 py-1 bg-white rounded-full border border-gray-200/70 text-[10px] font-bold text-gray-500"
+                  class="px-3 py-1 bg-brand-surface rounded-full text-[10px] font-bold text-brand-ink-muted"
                 >
                   #{{ tag }}
                 </span>
               </div>
             </div>
 
-            <div class="pt-6 border-t border-gray-200/70 flex items-center justify-between text-xs font-bold">
-              <span class="text-gray-400">{{ article.date }}</span>
-              <span class="text-[#1a202c] group-hover:text-[#FF2D20] inline-flex items-center space-x-2 transition-colors">
+            <div class="pt-6 border-t border-brand-ink/10 flex items-center justify-between text-xs font-bold">
+              <span class="text-brand-ink-muted">{{ article.date }}</span>
+              <span class="text-brand-primary inline-flex items-center space-x-2">
                 <span>{{ t.articlesPage.readArticle }}</span>
                 <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
               </span>

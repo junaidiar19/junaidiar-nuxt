@@ -54,20 +54,20 @@ useSeoMeta({
       <div class="max-w-6xl mx-auto px-6">
         <div class="max-w-3xl mb-12 text-outfit">
           <UiSectionBadge :label="t.toolsPage.badge" variant="red" class="mb-6" />
-          <h1 class="text-4xl lg:text-6xl font-black text-[#1a202c] tracking-tight leading-tight mb-6">
+          <h1 class="text-4xl lg:text-6xl font-black text-brand-ink tracking-tight leading-tight mb-6">
             {{ t.toolsPage.title }}
           </h1>
-          <p class="text-lg lg:text-xl text-gray-500 leading-relaxed">
+          <p class="text-lg lg:text-xl text-brand-ink-muted leading-relaxed">
             {{ t.toolsPage.subtitle }}
           </p>
         </div>
 
         <!-- Tool Tabs -->
-        <div class="inline-flex flex-wrap gap-2 p-1.5 bg-gray-100 rounded-full mb-10">
+        <div class="inline-flex flex-wrap gap-2 p-1.5 bg-brand-surface-muted rounded-full mb-10">
           <button
             type="button"
             class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all"
-            :class="activeTab === 'json' ? 'bg-[#1a202c] text-white shadow-sm' : 'text-gray-500 hover:text-[#1a202c]'"
+            :class="activeTab === 'json' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-ink-muted hover:text-brand-ink'"
             @click="activeTab = 'json'"
           >
             {{ t.toolsPage.tabs.json }}
@@ -75,7 +75,7 @@ useSeoMeta({
           <button
             type="button"
             class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all"
-            :class="activeTab === 'jwt' ? 'bg-[#1a202c] text-white shadow-sm' : 'text-gray-500 hover:text-[#1a202c]'"
+            :class="activeTab === 'jwt' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-ink-muted hover:text-brand-ink'"
             @click="activeTab = 'jwt'"
           >
             {{ t.toolsPage.tabs.jwt }}
@@ -83,7 +83,7 @@ useSeoMeta({
           <button
             type="button"
             class="px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all"
-            :class="activeTab === 'case' ? 'bg-[#1a202c] text-white shadow-sm' : 'text-gray-500 hover:text-[#1a202c]'"
+            :class="activeTab === 'case' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-ink-muted hover:text-brand-ink'"
             @click="activeTab = 'case'"
           >
             {{ t.toolsPage.tabs.caseConverter }}
@@ -97,7 +97,7 @@ useSeoMeta({
               <button
                 type="button"
                 class="px-4 py-2 rounded-full text-xs font-bold transition-colors"
-                :class="jsonIndent === 2 ? 'bg-[#FF2D20] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                :class="jsonIndent === 2 ? 'bg-brand-primary text-white' : 'bg-brand-surface text-brand-ink-muted hover:text-brand-ink'"
                 @click="jsonIndent = 2"
               >
                 {{ t.toolsPage.json.formatBtn }}
@@ -105,14 +105,14 @@ useSeoMeta({
               <button
                 type="button"
                 class="px-4 py-2 rounded-full text-xs font-bold transition-colors"
-                :class="jsonIndent === 0 ? 'bg-[#FF2D20] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
+                :class="jsonIndent === 0 ? 'bg-brand-primary text-white' : 'bg-brand-surface text-brand-ink-muted hover:text-brand-ink'"
                 @click="jsonIndent = 0"
               >
                 {{ t.toolsPage.json.minifyBtn }}
               </button>
               <button
                 type="button"
-                class="px-4 py-2 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 text-xs font-bold transition-colors"
+                class="px-4 py-2 rounded-full bg-brand-surface text-brand-ink-muted hover:text-brand-ink text-xs font-bold transition-colors"
                 @click="jsonInput = ''"
               >
                 {{ t.toolsPage.json.clearBtn }}
@@ -122,7 +122,7 @@ useSeoMeta({
             <button
               type="button"
               :disabled="!jsonResult.valid || !jsonResult.output"
-              class="px-5 py-2 rounded-full bg-[#1a202c] text-white text-xs font-bold disabled:opacity-40 hover:bg-[#FF2D20] transition-colors"
+              class="px-5 py-2 rounded-full bg-brand-accent text-brand-ink text-xs font-bold disabled:opacity-40 hover:bg-brand-primary hover:text-white transition-colors"
               @click="copyJsonOutput"
             >
               {{ copiedJson ? t.toolsPage.json.copied : t.toolsPage.json.copyBtn }}
@@ -147,7 +147,7 @@ useSeoMeta({
               </label>
               <pre
                 v-if="jsonResult.valid"
-                class="w-full h-[274px] p-4 rounded-2xl bg-[#0B0F19] text-emerald-300 font-mono text-xs overflow-auto"
+                class="w-full h-[274px] p-4 rounded-2xl bg-brand-primary text-brand-accent font-mono text-xs overflow-auto"
               >{{ jsonResult.output }}</pre>
               <div
                 v-else
@@ -186,13 +186,13 @@ useSeoMeta({
               <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
                 {{ t.toolsPage.jwt.headerLabel }}
               </p>
-              <pre class="p-4 rounded-2xl bg-[#0B0F19] text-cyan-300 font-mono text-xs overflow-auto min-h-[160px]">{{ jwtResult.header }}</pre>
+              <pre class="p-4 rounded-2xl bg-brand-primary text-white font-mono text-xs overflow-auto min-h-[160px]">{{ jwtResult.header }}</pre>
             </div>
             <div>
               <p class="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
                 {{ t.toolsPage.jwt.payloadLabel }}
               </p>
-              <pre class="p-4 rounded-2xl bg-[#0B0F19] text-amber-300 font-mono text-xs overflow-auto min-h-[160px]">{{ jwtResult.payload }}</pre>
+              <pre class="p-4 rounded-2xl bg-brand-primary text-brand-accent font-mono text-xs overflow-auto min-h-[160px]">{{ jwtResult.payload }}</pre>
             </div>
           </div>
 
@@ -221,7 +221,7 @@ useSeoMeta({
                 {{ t.toolsPage.caseConverter.slugLabel }}
               </p>
               <p class="font-mono text-sm text-[#1a202c] break-all mb-4">{{ slugOutput }}</p>
-              <button type="button" class="text-xs font-bold text-[#FF2D20] hover:underline" @click="copyText(slugOutput)">
+              <button type="button" class="text-xs font-bold text-brand-primary hover:underline" @click="copyText(slugOutput)">
                 {{ t.toolsPage.caseConverter.copyBtn }}
               </button>
             </div>
@@ -231,7 +231,7 @@ useSeoMeta({
                 {{ t.toolsPage.caseConverter.snakeLabel }}
               </p>
               <p class="font-mono text-sm text-[#1a202c] break-all mb-4">{{ snakeOutput }}</p>
-              <button type="button" class="text-xs font-bold text-[#FF2D20] hover:underline" @click="copyText(snakeOutput)">
+              <button type="button" class="text-xs font-bold text-brand-primary hover:underline" @click="copyText(snakeOutput)">
                 {{ t.toolsPage.caseConverter.copyBtn }}
               </button>
             </div>
@@ -241,7 +241,7 @@ useSeoMeta({
                 {{ t.toolsPage.caseConverter.camelLabel }}
               </p>
               <p class="font-mono text-sm text-[#1a202c] break-all mb-4">{{ camelOutput }}</p>
-              <button type="button" class="text-xs font-bold text-[#FF2D20] hover:underline" @click="copyText(camelOutput)">
+              <button type="button" class="text-xs font-bold text-brand-primary hover:underline" @click="copyText(camelOutput)">
                 {{ t.toolsPage.caseConverter.copyBtn }}
               </button>
             </div>

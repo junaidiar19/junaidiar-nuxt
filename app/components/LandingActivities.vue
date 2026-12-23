@@ -26,9 +26,9 @@ const scrollRight = () => galleryRef.value?.scrollBy({ left: 350, behavior: 'smo
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div class="max-w-2xl">
           <UiSectionBadge :label="t.activities.badge" variant="compact-red" class="mb-4" />
-          <h2 class="text-4xl font-black text-[#1a202c] tracking-tight">{{ t.activities.title }}</h2>
+          <h2 class="text-4xl font-black text-brand-ink tracking-tight">{{ t.activities.title }}</h2>
         </div>
-        <p class="text-gray-500 text-sm font-medium md:max-w-xs">
+        <p class="text-brand-ink-muted text-sm font-medium md:max-w-xs">
           {{ t.activities.subtitle }}
         </p>
       </div>
@@ -43,7 +43,7 @@ const scrollRight = () => galleryRef.value?.scrollBy({ left: 350, behavior: 'smo
           <div
             v-for="activity in activities"
             :key="activity.image"
-            class="flex-none w-[280px] md:w-[350px] aspect-[4/3] snap-start bg-gray-100 rounded-3xl overflow-hidden relative group/card shadow-sm hover:shadow-xl transition-all duration-500"
+            class="flex-none w-[280px] md:w-[350px] aspect-[4/3] snap-start bg-brand-surface-muted rounded-3xl overflow-hidden relative group/card shadow-sm hover:shadow-xl transition-all duration-500"
           >
             <NuxtImg
               :src="activity.image"
@@ -70,14 +70,14 @@ const scrollRight = () => galleryRef.value?.scrollBy({ left: 350, behavior: 'smo
 
         <!-- Custom Scrollbar Indicator -->
         <div class="mt-8 flex items-center space-x-4">
-          <div class="h-1 flex-1 bg-gray-100 rounded-full overflow-hidden">
-            <div class="h-full bg-[#FF2D20] transition-all duration-150" :style="`width: ${scrollProgress}%`"></div>
+          <div class="h-1 flex-1 bg-brand-surface-muted rounded-full overflow-hidden">
+            <div class="h-full bg-brand-primary transition-all duration-150" :style="`width: ${scrollProgress}%`"></div>
           </div>
           <div class="flex space-x-2">
             <button
               type="button"
               :aria-label="t.activities.prevAria"
-              class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-[#FF2D20] hover:text-white transition-all text-gray-600"
+              class="w-10 h-10 rounded-full border border-brand-ink/15 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all text-brand-ink-muted"
               @click="scrollLeft"
             >
               <i class="fa-solid fa-chevron-left text-xs"></i>
@@ -85,7 +85,7 @@ const scrollRight = () => galleryRef.value?.scrollBy({ left: 350, behavior: 'smo
             <button
               type="button"
               :aria-label="t.activities.nextAria"
-              class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center hover:bg-[#FF2D20] hover:text-white transition-all text-gray-600"
+              class="w-10 h-10 rounded-full border border-brand-ink/15 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-all text-brand-ink-muted"
               @click="scrollRight"
             >
               <i class="fa-solid fa-chevron-right text-xs"></i>

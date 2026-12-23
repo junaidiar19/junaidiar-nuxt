@@ -50,22 +50,15 @@ onUnmounted(() => {
         :href="contact.whatsappUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="flex items-center space-x-3 bg-[#FF2D20] text-white p-2 pr-6 rounded-full group active:scale-95 transition-transform relative"
-        style="box-shadow: 0 8px 30px rgba(255, 45, 32, 0.45);"
+        class="flex items-center space-x-3 bg-brand-primary text-white p-2 pr-5 rounded-full shadow-xl active:scale-95 transition-transform relative"
       >
-        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#FF2D20] shadow-inner">
-          <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <div class="w-11 h-11 bg-brand-accent rounded-full flex items-center justify-center text-brand-ink">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
         </div>
         <div class="flex flex-col">
           <span class="text-[10px] font-black uppercase tracking-widest leading-none opacity-80">{{ t.floatingCta.kicker }}</span>
           <span class="text-sm font-black tracking-tight">{{ t.floatingCta.label }}</span>
         </div>
-
-        <!-- Pulsing decorator -->
-        <span class="absolute -top-1 -right-1 flex h-4 w-4">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-white"></span>
-        </span>
       </a>
     </div>
   </Transition>
