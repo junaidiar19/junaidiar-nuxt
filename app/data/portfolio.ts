@@ -295,7 +295,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://lms.bim.ac.id',
-    image: '/img/projects/lms-bim.png',
+    image: '/img/projects/lms-bim.webp',
     problem: {
       id: 'Data akademik yang terfragmentasi di berbagai sistem manual menyebabkan inefisiensi pelaporan dan kesulitan manajemen mahasiswa.',
       en: 'Fragmented academic data across multiple manual systems led to reporting inefficiencies and student management difficulties.',
@@ -327,7 +327,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://ela.guruinovatif.id',
-    image: '/img/projects/ela.png',
+    image: '/img/projects/ela.webp',
     problem: {
       id: 'Belum adanya sistem asesuemen siswa yang komprehensif untuk menentukan arah minat, bakat, dan jenjang pendidikan secara konkret.',
       en: 'The absence of a comprehensive student assessment system to concretely determine interests, talents, and educational pathways.',
@@ -357,7 +357,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Livewire', 'Alpine.js', 'Tailwind'],
     url: 'https://zea-rent.spinotek.com',
-    image: '/img/projects/zea-rent.png',
+    image: '/img/projects/zea-rent.webp',
     problem: {
       id: 'Kesulitan dalam pelacakan performa armada secara real-time, kalkulasi Mechanical Availability (MA) yang manual, serta minimnya analisis breakdown yang terintegrasi.',
       en: 'Difficulties in real-time fleet performance tracking, manual Mechanical Availability (MA) calculations, and lack of integrated breakdown analysis.',
@@ -387,7 +387,7 @@ export const PROJECTS: Project[] = [
     year: '2025',
     stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
     url: 'https://board.spinotek.com',
-    image: '/img/projects/board.png',
+    image: '/img/projects/board.webp',
     problem: {
       id: 'Manajemen tugas yang tidak terstruktur sering kali menyebabkan hambatan komunikasi dan penurunan produktivitas tim pada proyek skala besar.',
       en: 'Unstructured task management often leads to communication bottlenecks and decreased team productivity on large-scale projects.',

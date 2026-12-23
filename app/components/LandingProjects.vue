@@ -58,10 +58,10 @@ const { t, localize } = useLang()
         </NuxtLink>
       </div>
 
-      <div class="space-y-12 lg:space-y-4">
+      <div class="space-y-12 lg:space-y-8">
         <template v-for="(project, index) in projects" :key="project.title">
           <div
-            class="flex flex-col gap-8 lg:gap-10 items-center lg:items-stretch group"
+            class="flex flex-col gap-6 lg:gap-10 items-center lg:items-stretch group"
             :class="index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'"
           >
             <!-- Project Image/Visual -->
@@ -73,10 +73,10 @@ const { t, localize } = useLang()
               ></div>
 
               <div
-                class="relative aspect-[16/10] lg:aspect-auto lg:absolute lg:inset-0 bg-white rounded-[28px] overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.10)] transition-all duration-500 group-hover:rotate-0 group-hover:-translate-y-1"
+                class="relative aspect-[16/10] w-full bg-brand-surface-muted rounded-[28px] overflow-hidden shadow-[0_16px_45px_rgba(17,57,45,0.10)] transition-all duration-500 group-hover:rotate-0 group-hover:-translate-y-1"
                 :class="index % 2 === 0 ? '-rotate-1' : 'rotate-1'"
               >
-                <NuxtImg v-if="project.image || project.images?.[0]" :src="project.image || project.images?.[0]" :alt="project.title" loading="lazy" class="w-full h-full object-contain bg-brand-surface-muted" />
+                <NuxtImg v-if="project.image || project.images?.[0]" :src="project.image || project.images?.[0]" :alt="project.title" loading="lazy" class="w-full h-full object-cover" />
                 <div v-else class="absolute inset-0 flex items-center justify-center bg-brand-surface-muted">
                   <i class="devicon-laravel-plain text-[96px] text-brand-primary/15"></i>
                 </div>
@@ -90,13 +90,13 @@ const { t, localize } = useLang()
             </div>
 
             <!-- Project Content (Color-Blocked Story Card) -->
-            <div class="w-full lg:w-1/2 text-outfit">
+            <div class="w-full lg:w-1/2 text-outfit flex">
               <div
-                class="w-full rounded-[28px] p-6 sm:p-8 relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5"
+                class="w-full lg:aspect-[16/10] rounded-[28px] p-6 sm:p-7 relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 flex flex-col justify-between"
                 :class="index % 2 === 0 ? 'bg-brand-primary text-white shadow-[0_16px_45px_rgba(17,57,45,0.14)]' : 'bg-white text-brand-ink shadow-[0_12px_36px_rgba(17,57,45,0.06)]'"
               >
                 <div>
-                  <div class="flex flex-wrap items-center gap-2.5 mb-3.5">
+                  <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
                     <span
                       class="inline-block px-3.5 py-1 rounded-full text-[10px] font-black tracking-widest uppercase"
                       :class="index % 2 === 0 ? 'bg-brand-accent text-brand-ink' : 'bg-brand-accent/45 text-brand-ink'"
@@ -111,23 +111,23 @@ const { t, localize } = useLang()
                     </span>
                   </div>
 
-                  <h3 class="text-2xl sm:text-3xl font-black mb-4 tracking-tight leading-tight">
+                  <h3 class="text-xl sm:text-2xl lg:text-[26px] font-black mb-3 tracking-tight leading-tight">
                     {{ project.title }}
                   </h3>
 
                   <!-- Compact Summary (for /projects) -->
                   <p
                     v-if="compact"
-                    class="text-sm sm:text-[15px] leading-relaxed line-clamp-3 mb-6"
+                    class="text-sm sm:text-[15px] leading-relaxed line-clamp-3 mb-4"
                     :class="index % 2 === 0 ? 'text-white/85' : 'text-brand-ink-muted'"
                   >
                     {{ localize(project.solution) }}
                   </p>
 
                   <!-- Full Challenge & Solution (for Home) -->
-                  <div v-else class="space-y-4 mb-6">
+                  <div v-else class="space-y-3 mb-4">
                     <!-- Challenge -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                       <span
                         class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest"
                         :class="index % 2 === 0 ? 'bg-white/10 text-white/80' : 'bg-brand-surface text-brand-ink-muted'"
@@ -136,7 +136,7 @@ const { t, localize } = useLang()
                         <span>{{ t.projects.challengeLabel }}</span>
                       </span>
                       <p
-                        class="text-sm sm:text-[15px] leading-relaxed"
+                        class="text-xs sm:text-sm leading-relaxed line-clamp-2"
                         :class="index % 2 === 0 ? 'text-white/80' : 'text-brand-ink-muted'"
                       >
                         {{ localize(project.problem) }}
@@ -144,7 +144,7 @@ const { t, localize } = useLang()
                     </div>
 
                     <!-- Solution -->
-                    <div class="space-y-1.5">
+                    <div class="space-y-1">
                       <span
                         class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest"
                         :class="index % 2 === 0 ? 'bg-white/12 text-brand-accent' : 'bg-brand-primary/8 text-brand-primary'"
@@ -153,7 +153,7 @@ const { t, localize } = useLang()
                         <span>{{ t.projects.solutionLabel }}</span>
                       </span>
                       <p
-                        class="text-sm sm:text-[15px] leading-relaxed font-medium"
+                        class="text-xs sm:text-sm leading-relaxed font-medium line-clamp-3"
                         :class="index % 2 === 0 ? 'text-white/95' : 'text-brand-ink'"
                       >
                         {{ localize(project.solution) }}
