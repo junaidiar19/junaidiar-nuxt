@@ -14,8 +14,16 @@ useSeoMeta({
 <template>
   <main>
     <!-- Section 1: Open Editorial Magazine About Me -->
-    <section class="pt-28 pb-20 lg:pt-36 lg:pb-24">
-      <div class="max-w-6xl mx-auto px-6">
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden">
+      <!-- Subtle Tech Monospace Ornaments -->
+      <div class="hidden lg:block absolute top-28 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+        &lt;about_me /&gt;
+      </div>
+      <div class="hidden lg:block absolute bottom-10 left-10 font-mono text-xs text-brand-primary/20 select-none pointer-events-none">
+        { role: &quot;backend_&_leadership&quot; }
+      </div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
         <!-- Top Row: Compact Portrait + Editorial Title & Inline Specs -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pb-14 border-b border-brand-ink/10">
           <!-- Left: Exclusive Layered Portrait Frame (junaidi-new.jpg) -->
@@ -45,6 +53,20 @@ useSeoMeta({
                     {{ yearsOfExperience }}+ YRS
                   </span>
                 </div>
+              </div>
+
+              <!-- Subtle Tech Icon Medallions -->
+              <div
+                class="absolute -top-3 -left-3 w-11 h-11 rounded-2xl bg-white shadow-lg flex items-center justify-center text-brand-primary text-xl -rotate-6 group-hover:rotate-0 transition-transform duration-300"
+                title="Laravel & Backend"
+              >
+                <i class="devicon-laravel-original"></i>
+              </div>
+              <div
+                class="absolute -top-2 -right-3 w-10 h-10 rounded-2xl bg-brand-primary shadow-lg flex items-center justify-center text-brand-accent text-sm rotate-6 group-hover:rotate-0 transition-transform duration-300"
+                title="System Architecture & CLI"
+              >
+                <i class="fa-solid fa-terminal"></i>
               </div>
             </div>
           </div>
@@ -96,10 +118,38 @@ useSeoMeta({
               <span>{{ t.aboutPage.storyHeading }}</span>
             </h2>
 
-            <div class="space-y-5 text-brand-ink-muted text-base sm:text-lg leading-relaxed">
+            <div class="space-y-5 text-brand-ink-muted text-base sm:text-lg leading-relaxed mb-8">
               <p v-for="(paragraph, idx) in t.aboutPage.storyParagraphs" :key="idx">
                 {{ paragraph }}
               </p>
+            </div>
+
+            <!-- Compact Tech Stack Icon Strip -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-laravel-original text-brand-primary"></i>
+                <span>Laravel</span>
+              </span>
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-php-plain text-brand-primary"></i>
+                <span>PHP 8.x</span>
+              </span>
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-vuejs-plain text-brand-primary"></i>
+                <span>Vue / Nuxt</span>
+              </span>
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-docker-plain text-brand-primary"></i>
+                <span>Docker</span>
+              </span>
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-mysql-original text-brand-primary"></i>
+                <span>MySQL</span>
+              </span>
+              <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white shadow-xs text-xs font-bold text-brand-ink">
+                <i class="devicon-redis-plain text-brand-primary"></i>
+                <span>Redis</span>
+              </span>
             </div>
           </div>
 
