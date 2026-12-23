@@ -38,6 +38,8 @@ export interface Award {
 export interface Project {
   title: string
   tag: string
+  featured?: boolean
+  date?: string
   year?: string
   stack?: string[]
   url: string

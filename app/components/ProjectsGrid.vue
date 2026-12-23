@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
+import { formatProjectDate } from '~/utils/date'
 import { getStackIcon } from '~/utils/stackIcons'
 import { getHostname } from '~/utils/url'
 
@@ -11,7 +12,7 @@ const emit = defineEmits<{
   select: [project: Project]
 }>()
 
-const { t, localize } = useLang()
+const { t, lang, localize } = useLang()
 </script>
 
 <template>
@@ -75,8 +76,8 @@ const { t, localize } = useLang()
                 <span class="inline-block px-3 py-0.5 rounded-full bg-brand-accent/45 text-brand-ink text-[10px] font-black tracking-widest uppercase">
                   {{ project.tag }}
                 </span>
-                <span v-if="project.year" class="font-mono text-[11px] font-bold text-brand-primary/55">
-                  {{ project.year }}
+                <span v-if="project.date || project.year" class="font-mono text-[11px] font-bold text-brand-primary/55">
+                  {{ project.date ? formatProjectDate(project.date, lang) : project.year }}
                 </span>
               </div>
 

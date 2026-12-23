@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
+import { formatProjectDate } from '~/utils/date'
 import { getStackIcon } from '~/utils/stackIcons'
 import { getHostname } from '~/utils/url'
 
@@ -11,7 +12,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
-const { t, localize } = useLang()
+const { t, lang, localize } = useLang()
 
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape' && props.project) {
@@ -110,10 +111,10 @@ onBeforeUnmount(() => {
                   {{ project.title }}
                 </h3>
                 <span
-                  v-if="project.year"
+                  v-if="project.date || project.year"
                   class="px-2.5 py-0.5 rounded-full bg-white font-mono text-xs font-black text-brand-primary shadow-2xs"
                 >
-                  {{ project.year }}
+                  {{ project.date ? formatProjectDate(project.date, lang) : project.year }}
                 </span>
               </div>
 

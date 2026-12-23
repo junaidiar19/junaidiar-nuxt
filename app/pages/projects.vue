@@ -13,8 +13,17 @@ const tags = computed(() => {
 })
 
 const filteredProjects = computed(() => {
-  if (selectedTag.value === 'ALL') return projects
-  return projects.filter(p => p.tag === selectedTag.value)
+  const list = selectedTag.value === 'ALL'
+    ? [...projects]
+    : projects.filter(p => p.tag === selectedTag.value)
+
+  return list.sort((a, b) => {
+    const aFeatured = a.featured ? 1 : 0
+    const bFeatured = b.featured ? 1 : 0
+    if (aFeatured !== bFeatured) return bFeatured - aFeatured
+    if (aFeatured && bFeatured) return 0
+    return (b.date ?? '').localeCompare(a.date ?? '')
+  })
 })
 
 usePageSeo({

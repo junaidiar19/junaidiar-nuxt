@@ -290,7 +290,9 @@ export const PROJECTS: Project[] = [
   {
     title: 'LMS BIM University',
     tag: 'Education Ecosystem',
-    year: '2025',
+    featured: true,
+    date: '2026-04-20',
+    year: '2026',
     stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://lms.bim.ac.id',
     image: '/img/projects/lms-bim.png',
@@ -320,7 +322,9 @@ export const PROJECTS: Project[] = [
   {
     title: 'ELA (Entry Level Assessment)',
     tag: 'EdTech Innovation',
-    year: '2025',
+    featured: true,
+    date: '2026-12-10',
+    year: '2026',
     stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://ela.guruinovatif.id',
     image: '/img/projects/ela.png',
@@ -348,6 +352,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'ZEA RENT FLEET SYSTEM',
     tag: 'Industrial Fleet Management',
+    featured: true,
+    date: '2026-12-15',
     year: '2026',
     stack: ['Laravel', 'Livewire', 'Alpine.js', 'Tailwind'],
     url: 'https://zea-rent.spinotek.com',
@@ -376,6 +382,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'Board by Spinotek',
     tag: 'Collaboration Tool',
+    featured: true,
+    date: '2025-12-01',
     year: '2025',
     stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
     url: 'https://board.spinotek.com',
@@ -404,6 +412,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'SolarSolution by WBSTech',
     tag: 'Corporate & Catalog',
+    date: '2026-12-22',
     year: '2026',
     stack: ['Laravel', 'Filament', 'Alpine.js', 'Tailwind'],
     url: 'https://solarsolution.wbstech.id/',
@@ -432,6 +441,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'TalentaTrain',
     tag: 'EdTech Innovation',
+    date: '2026-12-22',
     year: '2026',
     stack: ['Laravel', 'Filament', 'Vue', 'Pinia'],
     url: 'https://talentatrain.com/',
@@ -460,6 +470,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Seva Transport',
     tag: 'Industrial Fleet Management',
+    date: '2026-12-13',
     year: '2026',
     stack: ['Laravel', 'Vue', 'Pinia', 'Leaflet', 'Tailwind'],
     url: 'https://seva.spinotek.com/',
@@ -488,6 +499,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'SIT BKI',
     tag: 'Enterprise System',
+    date: '2026-12-11',
     year: '2026',
     stack: ['Laravel', 'Bootstrap', 'Sass'],
     url: 'https://sit-bki.on-forge.com/login',
@@ -516,6 +528,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Ficons Media',
     tag: 'Media & Commerce',
+    date: '2026-11-20',
     year: '2026',
     stack: ['Laravel', 'React', 'Inertia', 'Tailwind', 'Horizon'],
     url: 'https://ficons-media.com/',
@@ -544,6 +557,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'SpinoStrike',
     tag: 'Interactive Web App',
+    date: '2026-11-07',
     year: '2026',
     stack: ['React', 'TypeScript', 'Three.js', 'Supabase'],
     url: 'https://spinostrike.vercel.app/',
@@ -572,6 +586,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Belajar Bisnis Apotek (BBA)',
     tag: 'EdTech Innovation',
+    date: '2026-12-17',
     year: '2026',
     stack: ['Laravel', 'Alpine.js', 'Tailwind'],
     url: 'https://bba.indahmedikaindonesia.co.id/',
@@ -600,6 +615,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Umroh Bareng EPS Group',
     tag: 'Travel & Booking',
+    date: '2026-05-13',
     year: '2026',
     stack: ['Laravel', 'Tailwind'],
     url: 'https://umrohbarengepsgroup.com/',
@@ -628,6 +644,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'Tambatan Kapal',
     tag: 'Industrial Fleet Management',
+    date: '2026-04-28',
     year: '2026',
     stack: ['Nuxt', 'Vue', 'Supabase', 'Tailwind'],
     url: 'https://tambatan.vercel.app/',
@@ -650,6 +667,354 @@ export const PROJECTS: Project[] = [
         'Installable as a PWA for instant access on field devices.',
         'Real-time vessel mooring data synchronization via Supabase.',
         'Clean, responsive interface designed for field operators.',
+      ],
+    },
+  },
+  {
+    title: 'Spinotek ERP',
+    tag: 'Enterprise System',
+    date: '2026-12-22',
+    year: '2026',
+    stack: ['Laravel', 'Vue', 'Horizon', 'Tailwind'],
+    url: 'https://erp.spinotek.com/',
+    image: '',
+    problem: {
+      id: 'Perusahaan membutuhkan sistem ERP terpadu yang mampu menangani banyak unit bisnis (multi-tenant) dalam satu arsitektur modular yang tetap cepat dan mudah dirawat.',
+      en: 'Enterprises needed a unified ERP system capable of serving multiple business units (multi-tenant) within a fast, maintainable modular architecture.',
+    },
+    solution: {
+      id: 'Merancang Spinotek ERP dengan arsitektur Multi-Tenant Modular Monolith berbasis Laravel dan Vue 3, dilengkapi pemrosesan antrean Horizon serta ekspor dokumen PDF.',
+      en: 'Architected Spinotek ERP as a Multi-Tenant Modular Monolith on Laravel and Vue 3, complete with Laravel Horizon queue processing and automated PDF reporting.',
+    },
+    impact: {
+      id: [
+        'Sentralisasi operasional lintas modul bisnis dalam satu platform multi-tenant.',
+        'Pemrosesan background job skala besar terpantau melalui Laravel Horizon.',
+        'Pelaporan operasional dan dokumen bisnis otomatis berbasis PDF.',
+      ],
+      en: [
+        'Centralized operations across business modules inside one multi-tenant platform.',
+        'High-volume background job processing monitored via Laravel Horizon.',
+        'Automated operational and business PDF document reporting.',
+      ],
+    },
+  },
+  {
+    title: 'Guruinovatif.id 3.0',
+    tag: 'EdTech Innovation',
+    date: '2026-04-22',
+    year: '2024',
+    stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
+    url: 'https://guruinovatif.id/',
+    image: '',
+    problem: {
+      id: 'Platform pembelajaran guru berskala nasional membutuhkan transformasi arsitektur dari versi 2.0 ke 3.0 agar mampu menampung lonjakan trafik, sertifikasi otomatis, dan manajemen sekolah.',
+      en: 'A nationwide teacher learning platform required an architectural transformation from v2.0 to v3.0 to handle traffic growth, automated certification, and school management.',
+    },
+    solution: {
+      id: 'Memimpin transformasi teknis Guruinovatif 3.0 berbasis Laravel, MySQL, dan Vue dengan optimasi performa database, generator sertifikat otomatis, serta integrasi CRM WhatsApp.',
+      en: 'Led the technical transformation of Guruinovatif 3.0 on Laravel, MySQL, and Vue with database optimization, automated certificate generation, and WhatsApp CRM integration.',
+    },
+    impact: {
+      id: [
+        'Berhasil menyelesaikan migrasi penuh dari versi 2.0 ke 3.0 dalam 6 bulan.',
+        'Melayani puluhan ribu guru dan institusi pendidikan di seluruh Indonesia.',
+        'Stabilitas server dan database terjaga pada event webinar & pelatihan besar.',
+      ],
+      en: [
+        'Completed full platform migration from v2.0 to v3.0 within 6 months.',
+        'Served tens of thousands of teachers and educational institutions nationwide.',
+        'Maintained high server and database stability during large-scale webinars.',
+      ],
+    },
+  },
+  {
+    title: 'Spinofy',
+    tag: 'SaaS & POS',
+    date: '2026-10-07',
+    year: '2026',
+    stack: ['Laravel', 'Inertia', 'Vue', 'Horizon'],
+    url: 'https://app.spinofy.id/',
+    image: '',
+    problem: {
+      id: 'Pelaku usaha retail dan F&B membutuhkan sistem kasir (POS) serta manajemen operasional yang responsif, modern, dan mampu memproses transaksi tanpa hambatan.',
+      en: 'Retail and F&B businesses needed a responsive, modern Point of Sale (POS) and operational platform capable of handling fast daily transactions.',
+    },
+    solution: {
+      id: 'Mengembangkan Spinofy menggunakan arsitektur SPA Laravel + Inertia.js + Vue 3 dengan pemrosesan latar belakang Horizon untuk sinkronisasi stok dan laporan transaksi.',
+      en: 'Built Spinofy on a Laravel + Inertia.js + Vue 3 SPA architecture backed by Horizon queues for inventory synchronization and transaction reporting.',
+    },
+    impact: {
+      id: [
+        'Pengalaman kasir SPA yang cepat dan responsif di berbagai perangkat.',
+        'Pencatatan transaksi, stok, dan laporan penjualan tersinkronisasi real-time.',
+        'Arsitektur siap berkembang untuk kebutuhan multi-cabang bisnis.',
+      ],
+      en: [
+        'Fast, responsive SPA cashier workflow across desktop and tablet devices.',
+        'Real-time synchronization of sales transactions, inventory, and reports.',
+        'Scalable architecture ready for multi-branch business expansion.',
+      ],
+    },
+  },
+  {
+    title: 'Kickpreneur',
+    tag: 'EdTech Innovation',
+    date: '2026-09-21',
+    year: '2026',
+    stack: ['Laravel', 'Inertia', 'Vue', 'Tailwind'],
+    url: 'https://kickpreneur.spinotek.com/',
+    image: '',
+    problem: {
+      id: 'Dibutuhkan platform pengembangan kewirausahaan modern dengan pengalaman login aman (termasuk Passkeys) dan antarmuka interaktif untuk para founder maupun peserta program.',
+      en: 'Needed a modern entrepreneurship platform with passwordless Passkey authentication and an interactive SPA interface for founders and program participants.',
+    },
+    solution: {
+      id: 'Membangun Kickpreneur dengan Laravel, Inertia.js, Vue 3, Laravel Fortify, dan dukungan autentikasi Passkeys serta optimasi SEO.',
+      en: 'Developed Kickpreneur using Laravel, Inertia.js, Vue 3, Laravel Fortify, Passkey authentication, and SEO tooling.',
+    },
+    impact: {
+      id: [
+        'Mendukung login modern tanpa kata sandi melalui Passkeys.',
+        'Antarmuka SPA yang mulus untuk materi dan aktivitas kewirausahaan.',
+        'Fondasi autentikasi dan otorisasi yang aman dan terstandar.',
+      ],
+      en: [
+        'Supports modern passwordless sign-in via Passkeys.',
+        'Smooth SPA experience for entrepreneurship modules and activities.',
+        'Secure, standardized authentication and authorization foundation.',
+      ],
+    },
+  },
+  {
+    title: 'Greenville Web',
+    tag: 'Corporate & Catalog',
+    date: '2026-11-10',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Tailwind'],
+    url: 'https://greenville.id/',
+    image: '',
+    problem: {
+      id: 'Diperlukan website resmi dan katalog properti dengan pengelolaan aset media yang rapi serta kontrol SEO untuk meningkatkan konversi calon pembeli.',
+      en: 'Required an official corporate website and property catalog with clean media asset management and SEO controls to drive buyer inquiries.',
+    },
+    solution: {
+      id: 'Membangun platform Greenville berbasis Laravel, panel admin Filament, Spatie Media Library, dan Tailwind CSS.',
+      en: 'Built the Greenville platform using Laravel, Filament admin panel, Spatie Media Library, and Tailwind CSS.',
+    },
+    impact: {
+      id: [
+        'Pengelolaan galeri dan katalog properti lebih mudah lewat Filament.',
+        'Optimasi SEO dan struktur halaman yang ramah pencarian.',
+        'Tampilan visual bersih dan responsif di perangkat mobile.',
+      ],
+      en: [
+        'Effortless property catalog and gallery management through Filament.',
+        'Search-friendly page structure and SEO optimization.',
+        'Clean, mobile-responsive visual presentation.',
+      ],
+    },
+  },
+  {
+    title: 'Innovera',
+    tag: 'Corporate & Catalog',
+    date: '2026-09-05',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Tailwind'],
+    url: 'https://innovera.co.id/',
+    image: '',
+    problem: {
+      id: 'Innovera membutuhkan landing platform korporat yang profesional, cepat dimuat, dan kontennya mudah diperbarui oleh tim internal tanpa bantuan developer.',
+      en: 'Innovera needed a fast, professional corporate landing platform whose content could be updated effortlessly by internal teams.',
+    },
+    solution: {
+      id: 'Mengembangkan website korporat Innovera menggunakan Laravel, Tailwind CSS, dan Filament CMS lengkap dengan manajemen SEO.',
+      en: 'Developed Innovera’s corporate platform with Laravel, Tailwind CSS, and a Filament CMS complete with SEO management.',
+    },
+    impact: {
+      id: [
+        'Tim internal dapat memperbarui konten halaman secara mandiri lewat Filament.',
+        'Performa halaman ringan dengan desain modern.',
+        'Integrasi metadata SEO untuk visibilitas merek.',
+      ],
+      en: [
+        'Internal teams can update landing content independently via Filament.',
+        'Lightweight page performance with a modern visual layout.',
+        'Built-in SEO metadata management for brand visibility.',
+      ],
+    },
+  },
+  {
+    title: 'RekaBisnis',
+    tag: 'Enterprise System',
+    date: '2026-12-13',
+    year: '2026',
+    stack: ['Laravel', 'Vue', 'Tailwind'],
+    url: 'https://rekabisnis.spinotek.com/',
+    image: '',
+    problem: {
+      id: 'Pelaku bisnis dan analis membutuhkan platform yang dapat memetakan potensi serta sebaran data bisnis berdasarkan wilayah di Indonesia secara visual.',
+      en: 'Business operators and analysts needed a platform to visually map business potential and regional distribution across Indonesia.',
+    },
+    solution: {
+      id: 'Membangun RekaBisnis menggunakan Laravel, Vue, dan Tailwind CSS dengan integrasi peta interaktif wilayah Indonesia (`@svg-maps/indonesia`).',
+      en: 'Built RekaBisnis with Laravel, Vue, and Tailwind CSS featuring interactive Indonesian regional map visualization (`@svg-maps/indonesia`).',
+    },
+    impact: {
+      id: [
+        'Visualisasi data bisnis lintas provinsi di Indonesia secara interaktif.',
+        'Memudahkan analisis sebaran pasar dan peluang regional.',
+        'Antarmuka bersih dengan performa rendering peta yang ringan.',
+      ],
+      en: [
+        'Interactive visualization of business data across Indonesian provinces.',
+        'Simplifies regional market distribution and opportunity analysis.',
+        'Clean UI with lightweight client-side map rendering.',
+      ],
+    },
+  },
+  {
+    title: 'Spinotek Official Platform',
+    tag: 'Corporate & Catalog',
+    date: '2026-10-12',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Alpine.js', 'Tailwind'],
+    url: 'https://spinotek.com/',
+    image: '',
+    problem: {
+      id: 'PT Spektrum Inovasi Teknologi membutuhkan hub digital utama untuk memperkenalkan layanan, portofolio produk, serta penawaran solusi digital kepada klien.',
+      en: 'PT Spektrum Inovasi Teknologi needed a central digital hub to showcase services, product suites, and digital solution proposals to clients.',
+    },
+    solution: {
+      id: 'Membangun platform resmi Spinotek menggunakan Laravel, Filament, Alpine.js, Tailwind CSS, dan ekspor dokumen PDF otomatis.',
+      en: 'Built Spinotek’s official platform with Laravel, Filament, Alpine.js, Tailwind CSS, and automated PDF document generation.',
+    },
+    impact: {
+      id: [
+        'Menjadi etalase utama produk ekosistem Spinotek (Board, ERP, Spinofy, ZEA Rent).',
+        'Pengelolaan konten layanan dan portofolio terpusat di Filament.',
+        'Optimasi SEO dan pengalaman interaktif yang ringan.',
+      ],
+      en: [
+        'Serves as the primary showcase for the Spinotek product ecosystem.',
+        'Centralized service and portfolio content management in Filament.',
+        'SEO-optimized pages with lightweight interactive components.',
+      ],
+    },
+  },
+  {
+    title: 'WBSTech Official Web',
+    tag: 'Corporate & Catalog',
+    date: '2026-01-24',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Tailwind'],
+    url: 'https://wbstech.id/',
+    image: '',
+    problem: {
+      id: 'WBSTech memerlukan portal korporat resmi untuk mempresentasikan layanan teknologi, dokumentasi produk, dan profil perusahaan secara terpercaya.',
+      en: 'WBSTech needed an official corporate portal to present its technology services, product documentation, and company profile.',
+    },
+    solution: {
+      id: 'Mengembangkan website resmi WBSTech berbasis Laravel, Filament CMS, Media Library, dan Tailwind CSS.',
+      en: 'Developed WBSTech’s official website on Laravel, Filament CMS, Media Library, and Tailwind CSS.',
+    },
+    impact: {
+      id: [
+        'Manajemen konten korporat dan media terstruktur melalui Filament.',
+        'Tampilan modern dengan fokus kejelasan informasi produk.',
+        'Siap diintegrasikan dengan lini produk turunan seperti SolarSolution.',
+      ],
+      en: [
+        'Structured corporate content and media management via Filament.',
+        'Modern presentation focused on product clarity.',
+        'Seamlessly aligned with spin-off product lines like SolarSolution.',
+      ],
+    },
+  },
+  {
+    title: 'Xcelino Platform',
+    tag: 'Corporate & Catalog',
+    date: '2026-12-18',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Tailwind'],
+    url: 'https://xcelino.com/',
+    image: '',
+    problem: {
+      id: 'Xcelino membutuhkan platform web resmi untuk menampilkan lini produk, layanan, serta informasi perusahaan dengan standar keandalan dan backup data yang baik.',
+      en: 'Xcelino needed an official web platform to showcase its product lines, services, and corporate presence with reliable data backup.',
+    },
+    solution: {
+      id: 'Membangun platform Xcelino menggunakan Laravel, Filament admin, optimasi SEO, serta otomasi backup sistem.',
+      en: 'Built the Xcelino platform using Laravel, Filament admin, SEO optimization, and automated system backups.',
+    },
+    impact: {
+      id: [
+        'Meningkatkan kredibilitas digital merek Xcelino di hadapan klien korporat.',
+        'Pengelolaan katalog produk dan konten cepat melalui Filament.',
+        'Keamanan data terjamin dengan integrasi backup otomatis.',
+      ],
+      en: [
+        'Strengthened Xcelino’s digital credibility for enterprise clients.',
+        'Fast product catalog and content updates through Filament.',
+        'Protected data integrity with automated backup integration.',
+      ],
+    },
+  },
+  {
+    title: 'Xiva — Xcelino After-Sales Service',
+    tag: 'Enterprise System',
+    date: '2026-12-21',
+    year: '2026',
+    stack: ['Laravel', 'Vue', 'Horizon', 'Bootstrap'],
+    url: 'https://service.xcelino.com/login',
+    image: '',
+    problem: {
+      id: 'Layanan purna jual (after-sales) produk Xcelino membutuhkan pelacakan unit pelanggan, penugasan teknisi lapangan, berita acara servis, dan komunikasi real-time yang terpusat.',
+      en: 'Xcelino’s after-sales operations needed centralized tracking for customer units, technician assignments, service reports, and real-time support communication.',
+    },
+    solution: {
+      id: 'Membangun portal after-sales Xiva dengan manajemen unit pelanggan & PIC, sistem tiket & penugasan teknisi, service report, serta live chat real-time berbasis Laravel Reverb & Echo.',
+      en: 'Built the Xiva after-sales portal featuring customer unit & PIC onboarding, ticketing & technician dispatch, service reports, and real-time live chat powered by Laravel Reverb and Echo.',
+    },
+    impact: {
+      id: [
+        'Komunikasi tiket real-time dengan status terkirim/dibaca antara pelanggan dan teknisi.',
+        'Pelacakan riwayat unit pelanggan, wilayah operasional, dan dokumen servis terpusat.',
+        'Dilengkapi floating chat widget dan feedback kepuasan layanan purna jual.',
+      ],
+      en: [
+        'Real-time ticket messaging with delivered/read receipts between clients and technicians.',
+        'Centralized tracking of customer units, operational regions, and service documents.',
+        'Includes a floating support chat widget and post-service customer feedback.',
+      ],
+    },
+  },
+  {
+    title: 'The New You Institute',
+    tag: 'EdTech Innovation',
+    date: '2026-06-01',
+    year: '2026',
+    stack: ['Laravel', 'MySQL'],
+    url: 'https://thenewyou.id/',
+    image: '',
+    problem: {
+      id: 'Individu maupun organisasi membutuhkan satu platform terpadu untuk mengakses pembelajaran video, e-book, webinar, dan pelatihan offline secara terstruktur.',
+      en: 'Individuals and organizations needed a unified learning hub to access video courses, e-books, webinars, and offline workshops in one place.',
+    },
+    solution: {
+      id: 'Mengembangkan platform pembelajaran The New You Institute berbasis Laravel & MySQL dengan modul Video Learning, katalog E-Book, jadwal Webinar, Workshop offline, dan portal Artikel.',
+      en: 'Developed The New You Institute platform on Laravel and MySQL featuring Video Learning modules, an E-Book catalog, Webinar schedules, offline Workshops, and an Articles hub.',
+    },
+    impact: {
+      id: [
+        'Menyatukan pembelajaran mandiri (video & e-book) dengan kelas live (webinar & workshop).',
+        'Memudahkan organisasi dan individu mengembangkan kompetensi dalam satu platform.',
+        'Pengelolaan konten pembelajaran dan artikel terintegrasi di database MySQL.',
+      ],
+      en: [
+        'Unifies self-paced learning (videos & e-books) with live webinars and offline workshops.',
+        'Empowers individuals and organizations to grow competencies from a single hub.',
+        'Integrated course and editorial content management backed by MySQL.',
       ],
     },
   },

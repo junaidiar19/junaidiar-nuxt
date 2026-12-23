@@ -13,3 +13,16 @@ export function formatArticleDate(dateStr: string, locale: Locale = 'en'): strin
     year: 'numeric',
   }).format(parsed)
 }
+
+/**
+ * Formats an ISO date string into Month + Year (e.g. "Dec 2026" / "Des 2026").
+ */
+export function formatProjectDate(dateStr: string, locale: Locale = 'en'): string {
+  const parsed = new Date(dateStr)
+  if (Number.isNaN(parsed.getTime())) return dateStr
+
+  return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', {
+    month: 'short',
+    year: 'numeric',
+  }).format(parsed)
+}
