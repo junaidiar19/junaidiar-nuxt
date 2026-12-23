@@ -46,9 +46,12 @@ export const en: TranslationSchema = {
   journey: {
     badge: 'ABOUT ME',
     title: 'Writing Code, Exploring Ideas, Building Impact.',
-    baseLabel: 'Engineering Base',
-    baseCity: 'Banjarmasin',
-    baseRegion: 'South Kalimantan, Indonesia',
+    coreTag: '<core_expertise />',
+    pillars: {
+      backend: { title: 'Backend Engineering', desc: 'Reliable APIs, business logic & data integrity' },
+      architecture: { title: 'System Architecture', desc: 'Modular, scalable & integrated platforms' },
+      fullstack: { title: 'Full Stack Developer', desc: 'End-to-end delivery from database to UI' },
+    },
     paragraph1:
       'My journey started with writing code to solve real-world problems—and I have never stopped learning since. I enjoy exploring new technologies, refining how systems work, and turning ideas into practical products.',
     paragraph2:

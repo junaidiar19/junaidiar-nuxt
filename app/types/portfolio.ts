@@ -106,9 +106,12 @@ export interface TranslationSchema {
   journey: {
     badge: string
     title: string
-    baseLabel: string
-    baseCity: string
-    baseRegion: string
+    coreTag: string
+    pillars: {
+      backend: { title: string; desc: string }
+      architecture: { title: string; desc: string }
+      fullstack: { title: string; desc: string }
+    }
     paragraph1: string
     paragraph2: string
     quote: string

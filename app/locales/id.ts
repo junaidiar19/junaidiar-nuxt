@@ -46,9 +46,12 @@ export const id: TranslationSchema = {
   journey: {
     badge: 'TENTANG SAYA',
     title: 'Menulis Kode, Mengeksplorasi Ide, Membangun Dampak.',
-    baseLabel: 'Basis Engineering',
-    baseCity: 'Banjarmasin',
-    baseRegion: 'Kalimantan Selatan, Indonesia',
+    coreTag: '<core_expertise />',
+    pillars: {
+      backend: { title: 'Backend Engineering', desc: 'API andal, logika bisnis & integritas data' },
+      architecture: { title: 'System Architecture', desc: 'Struktur modular, skalabel & terintegrasi' },
+      fullstack: { title: 'Full Stack Developer', desc: 'Eksekusi utuh dari database hingga antarmuka' },
+    },
     paragraph1:
       'Perjalanan saya dimulai dari menulis kode untuk menyelesaikan masalah nyata—dan sejak itu saya tidak pernah berhenti belajar. Saya senang mengeksplorasi teknologi baru, menyempurnakan cara kerja sistem, dan mewujudkan ide menjadi produk yang bermanfaat.',
     paragraph2:
