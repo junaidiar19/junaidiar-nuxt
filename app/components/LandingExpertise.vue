@@ -55,8 +55,14 @@ const pillars = computed(() => [
 </script>
 
 <template>
-  <section id="expertise" class="py-24 lg:py-28 bg-white relative">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="expertise" class="py-24 lg:py-28 bg-white relative overflow-hidden">
+    <!-- Subtle Tech Monospace Ornament -->
+    <div class="hidden lg:flex items-center space-x-2 absolute top-10 right-12 font-mono text-xs text-brand-primary/25 select-none pointer-events-none">
+      <i class="fa-solid fa-cubes text-[10px]"></i>
+      <span>&lt;four_pillars /&gt;</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
         <!-- Left Sticky Header -->
         <div class="lg:col-span-4 lg:sticky lg:top-28">
@@ -69,7 +75,7 @@ const pillars = computed(() => [
           </p>
 
           <!-- Compact Stats -->
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 gap-4 mb-6">
             <div class="p-5 bg-brand-surface rounded-3xl">
               <p class="text-3xl font-black text-brand-primary mb-1">{{ years }}+</p>
               <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.yearsLabel }}</p>
@@ -79,6 +85,11 @@ const pillars = computed(() => [
               <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.projectsLabel }}</p>
             </div>
           </div>
+
+          <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full bg-brand-surface-muted/70 font-mono text-[11px] font-bold text-brand-primary/70">
+            <i class="fa-solid fa-terminal text-[10px]"></i>
+            <span>architecture.clean === true</span>
+          </div>
         </div>
 
         <!-- Right: 2x2 Bento Grid -->
@@ -86,10 +97,18 @@ const pillars = computed(() => [
           <div
             v-for="pillar in pillars"
             :key="pillar.key"
-            class="group rounded-[32px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            class="group relative overflow-hidden rounded-[32px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             :class="pillar.cardClass"
           >
-            <div>
+            <!-- Subtle Tech Watermark Icon -->
+            <div
+              class="absolute -right-4 -bottom-4 opacity-[0.06] pointer-events-none select-none transition-transform duration-500 group-hover:scale-110"
+              :class="pillar.key === 'backend' ? 'text-white opacity-[0.08]' : 'text-brand-primary'"
+            >
+              <i :class="pillar.icon" class="!text-[7rem]"></i>
+            </div>
+
+            <div class="relative z-10">
               <div class="flex items-center justify-between gap-4 mb-6">
                 <div
                   class="w-13 h-13 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300"
@@ -110,7 +129,7 @@ const pillars = computed(() => [
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-2">
+            <div class="relative z-10 flex flex-wrap gap-2">
               <span
                 v-for="tag in pillar.data.tags"
                 :key="tag"
