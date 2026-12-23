@@ -290,6 +290,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'LMS BIM University',
     tag: 'Education Ecosystem',
+    year: '2025',
+    stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://lms.bim.ac.id',
     image: '/img/projects/lms-bim.png',
     problem: {
@@ -318,6 +320,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'ELA (Entry Level Assessment)',
     tag: 'EdTech Innovation',
+    year: '2025',
+    stack: ['Laravel', 'MySQL', 'Vue', 'Tailwind'],
     url: 'https://ela.guruinovatif.id',
     image: '/img/projects/ela.png',
     problem: {
@@ -344,6 +348,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'ZEA RENT FLEET SYSTEM',
     tag: 'Industrial Fleet Management',
+    year: '2026',
+    stack: ['Laravel', 'Livewire', 'Alpine.js', 'Tailwind'],
     url: 'https://zea-rent.spinotek.com',
     image: '/img/projects/zea-rent.png',
     problem: {
@@ -370,6 +376,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'Board by Spinotek',
     tag: 'Collaboration Tool',
+    year: '2025',
+    stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
     url: 'https://board.spinotek.com',
     image: '/img/projects/board.png',
     problem: {
@@ -390,6 +398,258 @@ export const PROJECTS: Project[] = [
         'Up to 50% increase in team collaboration speed.',
         'Real-time workflow visualization for full transparency.',
         'Premium task management features for professional teams.',
+      ],
+    },
+  },
+  {
+    title: 'SolarSolution by WBSTech',
+    tag: 'Corporate & Catalog',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Alpine.js', 'Tailwind'],
+    url: 'https://solarsolution.wbstech.id/',
+    image: '',
+    problem: {
+      id: 'PT. Wahana Bangun Sesama membutuhkan platform digital resmi untuk menampilkan katalog produk energi surya serta profil perusahaan secara profesional dan mudah dikelola.',
+      en: 'PT. Wahana Bangun Sesama needed an official digital platform to showcase its solar energy product catalog and company profile with an easy-to-manage CMS.',
+    },
+    solution: {
+      id: 'Membangun website company profile dan katalog produk energi surya berbasis Laravel & Filament dengan manajemen media terstruktur serta optimasi SEO.',
+      en: 'Built an official corporate website and solar energy product catalog powered by Laravel and Filament with structured media management and SEO optimization.',
+    },
+    impact: {
+      id: [
+        'Sentralisasi katalog produk energi surya dengan panel admin Filament.',
+        'Optimasi SEO untuk visibilitas pencarian produk energi terbarukan.',
+        'Tampilan modern dan responsif untuk presentasi B2B.',
+      ],
+      en: [
+        'Centralized solar energy product catalog via a Filament admin panel.',
+        'SEO optimization for renewable energy product discoverability.',
+        'Modern, responsive presentation tailored for B2B clients.',
+      ],
+    },
+  },
+  {
+    title: 'TalentaTrain',
+    tag: 'EdTech Innovation',
+    year: '2026',
+    stack: ['Laravel', 'Filament', 'Vue', 'Pinia'],
+    url: 'https://talentatrain.com/',
+    image: '',
+    problem: {
+      id: 'Kebutuhan platform pelatihan profesional yang mampu mengelola program training, konten artikel interaktif, serta pendaftaran peserta dalam satu ekosistem.',
+      en: 'Need for a professional training platform capable of managing training programs, rich editorial content, and participant workflows in one unified system.',
+    },
+    solution: {
+      id: 'Mengembangkan platform TalentaTrain dengan arsitektur Laravel, panel admin Filament, editor kaya fitur, serta manajemen state Pinia untuk pengalaman pengguna yang cepat.',
+      en: 'Developed TalentaTrain using Laravel, Filament admin panel, rich content editing, and Pinia state management for a fast, seamless user experience.',
+    },
+    impact: {
+      id: [
+        'Pengelolaan program pelatihan dan konten lebih efisien melalui Filament.',
+        'Optimasi cache publik dan SEO untuk menjangkau peserta lebih luas.',
+        'Antarmuka interaktif berbasis Vue 3 dan Pinia.',
+      ],
+      en: [
+        'Streamlined training program and content management via Filament.',
+        'Public caching and SEO optimization for broader reach.',
+        'Interactive user experience powered by Vue 3 and Pinia.',
+      ],
+    },
+  },
+  {
+    title: 'Seva Transport',
+    tag: 'Industrial Fleet Management',
+    year: '2026',
+    stack: ['Laravel', 'Vue', 'Pinia', 'Leaflet', 'Tailwind'],
+    url: 'https://seva.spinotek.com/',
+    image: '',
+    problem: {
+      id: 'Operasional transportasi membutuhkan sistem pemantauan rute, verifikasi dokumen QR, serta pelaporan perjalanan yang terintegrasi dan akurat.',
+      en: 'Transport operations required an integrated system for route mapping, QR-based verification, and automated PDF trip reporting.',
+    },
+    solution: {
+      id: 'Membangun aplikasi manajemen transportasi menggunakan Laravel API, Vue, Pinia, integrasi peta Leaflet, generator QR Code, dan ekspor laporan PDF otomatis.',
+      en: 'Built a transport management platform combining Laravel API, Vue, Pinia, Leaflet interactive maps, QR code generation, and automated PDF reporting.',
+    },
+    impact: {
+      id: [
+        'Visualisasi rute dan titik operasional secara langsung dengan Leaflet.',
+        'Otomatisasi dokumen PDF dan verifikasi berbasis QR Code.',
+        'Autentikasi cepat dengan dukungan Google OAuth.',
+      ],
+      en: [
+        'Direct route and operational point visualization with Leaflet.',
+        'Automated PDF documentation and QR code verification.',
+        'Fast onboarding with Google OAuth support.',
+      ],
+    },
+  },
+  {
+    title: 'SIT BKI',
+    tag: 'Enterprise System',
+    year: '2026',
+    stack: ['Laravel', 'Bootstrap', 'Sass'],
+    url: 'https://sit-bki.on-forge.com/login',
+    image: '',
+    problem: {
+      id: 'Diperlukan sistem informasi terpadu untuk mengelola dokumen, aset media internal, serta pencatatan aktivitas pengguna dengan kontrol akses yang ketat.',
+      en: 'Required an integrated information system to manage internal media assets, documents, and auditable user activity logs with strict access control.',
+    },
+    solution: {
+      id: 'Merancang Sistem Informasi Terpadu (SIT BKI) berbasis Laravel dengan manajemen media terstruktur, pencatatan activity log, dan autentikasi aman.',
+      en: 'Architected the SIT BKI integrated information system on Laravel with structured media library management, comprehensive activity logging, and secure authentication.',
+    },
+    impact: {
+      id: [
+        'Audit trail lengkap atas setiap perubahan data melalui activity log.',
+        'Manajemen file dan media internal yang terorganisir.',
+        'Alur kerja operasional internal yang lebih tertib dan terukur.',
+      ],
+      en: [
+        'Full audit trail across data mutations via activity logging.',
+        'Organized internal file and media asset management.',
+        'More structured and measurable internal operational workflows.',
+      ],
+    },
+  },
+  {
+    title: 'Ficons Media',
+    tag: 'Media & Commerce',
+    year: '2026',
+    stack: ['Laravel', 'React', 'Inertia', 'Tailwind', 'Horizon'],
+    url: 'https://ficons-media.com/',
+    image: '',
+    problem: {
+      id: 'Kebutuhan portal publikasi majalah digital sekaligus etalase produk dengan performa tinggi dan pemrosesan tugas latar belakang yang andal.',
+      en: 'Needed a unified digital magazine portal and product showcase capable of high-speed rendering and reliable background job processing.',
+    },
+    solution: {
+      id: 'Mengembangkan Ficons Media menggunakan arsitektur modern Laravel + Inertia.js + React, didukung Tailwind CSS serta Laravel Horizon untuk antrean proses.',
+      en: 'Built Ficons Media on a modern Laravel + Inertia.js + React stack, styled with Tailwind CSS and backed by Laravel Horizon for background queue management.',
+    },
+    impact: {
+      id: [
+        'Navigasi SPA yang mulus antara konten majalah dan katalog produk.',
+        'Pemrosesan background job terpantau rapi melalui Laravel Horizon.',
+        'Dukungan QR Code terintegrasi untuk distribusi konten.',
+      ],
+      en: [
+        'Seamless SPA navigation across magazine issues and product catalog.',
+        'Monitored background job processing powered by Laravel Horizon.',
+        'Integrated QR code support for content distribution.',
+      ],
+    },
+  },
+  {
+    title: 'SpinoStrike',
+    tag: 'Interactive Web App',
+    year: '2026',
+    stack: ['React', 'TypeScript', 'Three.js', 'Supabase'],
+    url: 'https://spinostrike.vercel.app/',
+    image: '',
+    problem: {
+      id: 'Mengeksplorasi pengalaman aplikasi web 3D interaktif dengan fisika real-time yang ringan dijalankan langsung di browser maupun sebagai PWA.',
+      en: 'Exploring an interactive 3D web experience with real-time physics that runs smoothly in the browser and installs cleanly as a PWA.',
+    },
+    solution: {
+      id: 'Membangun SpinoStrike menggunakan React, TypeScript, engine 3D Three.js, fisika Rapier3D, state Zustand, dan backend Supabase.',
+      en: 'Built SpinoStrike with React, TypeScript, Three.js 3D rendering, Rapier3D physics simulation, Zustand state management, and Supabase backend.',
+    },
+    impact: {
+      id: [
+        'Simulasi fisika 3D real-time langsung di browser tanpa plugin tambahan.',
+        'Mendukung mode instalasi Progressive Web App (PWA).',
+        'Integrasi data dan skor berbasis Supabase.',
+      ],
+      en: [
+        'Real-time 3D physics simulation directly in the browser.',
+        'Installable Progressive Web App (PWA) support.',
+        'Cloud persistence and leaderboard integration via Supabase.',
+      ],
+    },
+  },
+  {
+    title: 'Belajar Bisnis Apotek (BBA)',
+    tag: 'EdTech Innovation',
+    year: '2026',
+    stack: ['Laravel', 'Alpine.js', 'Tailwind'],
+    url: 'https://bba.indahmedikaindonesia.co.id/',
+    image: '',
+    problem: {
+      id: 'Para praktisi dan pemilik apotek membutuhkan platform belajar terstruktur untuk meningkatkan keterampilan bisnis, manajemen operasional, dan karir di industri farmasi.',
+      en: 'Pharmacy practitioners and owners needed a structured learning platform to grow their business, operational management, and career skills.',
+    },
+    solution: {
+      id: 'Membangun platform Belajar Bisnis Apotek dengan modul kelas daring, bank soal evaluasi, manajemen peserta & peran sales, serta notifikasi otomatis via WhatsApp.',
+      en: 'Built the Belajar Bisnis Apotek platform featuring online class modules, evaluation question banks, sales & participant management, and automated WhatsApp notifications.',
+    },
+    impact: {
+      id: [
+        'Sentralisasi kelas dan materi bisnis apotek untuk peserta di berbagai daerah.',
+        'Otomatisasi notifikasi pendaftaran dan pengingat kelas via WhatsApp.',
+        'Evaluasi pembelajaran terukur melalui modul bank soal.',
+      ],
+      en: [
+        'Centralized pharmacy business courses for learners nationwide.',
+        'Automated enrollment and class reminders via WhatsApp.',
+        'Measurable learning outcomes through integrated question banks.',
+      ],
+    },
+  },
+  {
+    title: 'Umroh Bareng EPS Group',
+    tag: 'Travel & Booking',
+    year: '2026',
+    stack: ['Laravel', 'Tailwind'],
+    url: 'https://umrohbarengepsgroup.com/',
+    image: '',
+    problem: {
+      id: 'Agen perjalanan Umroh membutuhkan platform web yang memudahkan calon jamaah memilih paket sekaligus melacak konversi leads dari tim agen via WhatsApp.',
+      en: 'An Umrah travel agency needed a web platform that simplifies package discovery for pilgrims while tracking agent WhatsApp lead conversions.',
+    },
+    solution: {
+      id: 'Mengembangkan platform Umroh Bareng EPS Group menggunakan Laravel & Tailwind CSS dengan halaman paket terstruktur, tracking klik WhatsApp per agen, dan optimasi SEO.',
+      en: 'Developed Umroh Bareng EPS Group with Laravel & Tailwind CSS featuring structured package pages, per-agent WhatsApp lead tracking, and SEO optimization.',
+    },
+    impact: {
+      id: [
+        'Pelacakan performa leads WhatsApp per agen secara akurat.',
+        'Informasi paket perjalanan Umroh yang jelas dan mobile-friendly.',
+        'Kemudahan pengelolaan konten dan data wilayah Indonesia.',
+      ],
+      en: [
+        'Accurate per-agent WhatsApp lead conversion tracking.',
+        'Clear, mobile-friendly Umrah package discovery.',
+        'Streamlined regional data and content management.',
+      ],
+    },
+  },
+  {
+    title: 'Tambatan Kapal',
+    tag: 'Industrial Fleet Management',
+    year: '2026',
+    stack: ['Nuxt', 'Vue', 'Supabase', 'Tailwind'],
+    url: 'https://tambatan.vercel.app/',
+    image: '',
+    problem: {
+      id: 'Pencatatan aktivitas tambatan kapal di lapangan sering terkendala akses dan membutuhkan aplikasi yang ringan, cepat, serta bisa dipakai seperti aplikasi native.',
+      en: 'Field recording of vessel mooring operations needed a fast, lightweight application with native-like offline/PWA usability.',
+    },
+    solution: {
+      id: 'Membangun aplikasi web PWA Tambatan Kapal menggunakan Nuxt, Vue, Tailwind CSS, dan database Supabase untuk sinkronisasi data lapangan secara cepat.',
+      en: 'Built the Tambatan Kapal PWA using Nuxt, Vue, Tailwind CSS, and Supabase for fast, reliable field data synchronization.',
+    },
+    impact: {
+      id: [
+        'Dapat diinstal sebagai PWA untuk akses cepat langsung dari perangkat lapangan.',
+        'Sinkronisasi data operasional kapal secara real-time dengan Supabase.',
+        'Antarmuka ringkas dan responsif untuk penggunaan di lapangan.',
+      ],
+      en: [
+        'Installable as a PWA for instant access on field devices.',
+        'Real-time vessel mooring data synchronization via Supabase.',
+        'Clean, responsive interface designed for field operators.',
       ],
     },
   },

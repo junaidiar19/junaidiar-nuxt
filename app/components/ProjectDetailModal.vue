@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
+import { getStackIcon } from '~/utils/stackIcons'
 import { getHostname } from '~/utils/url'
 
 const props = defineProps<{
@@ -65,8 +66,26 @@ onBeforeUnmount(() => {
               :alt="project.title"
               class="w-full h-full object-cover"
             />
-            <div v-else class="absolute inset-0 flex items-center justify-center">
-              <i class="devicon-laravel-plain text-[72px] sm:text-[88px] text-brand-primary/15"></i>
+            <div
+              v-else
+              class="absolute inset-0 bg-brand-primary flex flex-col items-center justify-center p-6 text-center overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 opacity-15 pointer-events-none"
+                style="background-image: radial-gradient(var(--color-brand-accent) 1.5px, transparent 1.5px); background-size: 16px 16px;"
+              ></div>
+              <div class="relative z-10 flex items-center justify-center gap-3 mb-3">
+                <span
+                  v-for="tech in (project.stack ?? []).slice(0, 5)"
+                  :key="tech"
+                  class="w-11 h-11 rounded-2xl bg-white/12 text-brand-accent flex items-center justify-center text-xl"
+                >
+                  <i :class="getStackIcon(tech)"></i>
+                </span>
+              </div>
+              <span class="relative z-10 font-black text-white text-lg tracking-tight">
+                {{ project.title }}
+              </span>
             </div>
 
             <span class="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 px-3 py-1 rounded-full bg-brand-accent text-brand-ink text-[10px] font-black tracking-widest uppercase shadow-sm">
@@ -85,9 +104,30 @@ onBeforeUnmount(() => {
 
           <!-- Scrollable Modal Body -->
           <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-5">
-            <h3 class="text-xl sm:text-3xl font-black text-brand-ink tracking-tight leading-tight">
-              {{ project.title }}
-            </h3>
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <h3 class="text-xl sm:text-3xl font-black text-brand-ink tracking-tight leading-tight">
+                  {{ project.title }}
+                </h3>
+                <span
+                  v-if="project.year"
+                  class="px-2.5 py-0.5 rounded-full bg-white font-mono text-xs font-black text-brand-primary shadow-2xs"
+                >
+                  {{ project.year }}
+                </span>
+              </div>
+
+              <div v-if="project.stack?.length" class="flex flex-wrap gap-1.5 mt-3">
+                <span
+                  v-for="tech in project.stack"
+                  :key="tech"
+                  class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white text-xs font-bold text-brand-ink-muted shadow-2xs"
+                >
+                  <i :class="[getStackIcon(tech), 'text-xs text-brand-primary']"></i>
+                  <span>{{ tech }}</span>
+                </span>
+              </div>
+            </div>
 
             <!-- Challenge -->
             <div class="space-y-1.5">

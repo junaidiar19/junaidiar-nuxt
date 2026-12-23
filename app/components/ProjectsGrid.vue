@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
+import { getStackIcon } from '~/utils/stackIcons'
 import { getHostname } from '~/utils/url'
 
 defineProps<{
@@ -36,8 +37,26 @@ const { t, localize } = useLang()
               loading="lazy"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div v-else class="absolute inset-0 flex items-center justify-center">
-              <i class="devicon-laravel-plain text-[64px] text-brand-primary/15"></i>
+            <div
+              v-else
+              class="absolute inset-0 bg-brand-primary flex flex-col items-center justify-center p-6 text-center overflow-hidden"
+            >
+              <div
+                class="absolute inset-0 opacity-15 pointer-events-none"
+                style="background-image: radial-gradient(var(--color-brand-accent) 1.5px, transparent 1.5px); background-size: 14px 14px;"
+              ></div>
+              <div class="relative z-10 flex items-center justify-center gap-3 mb-3">
+                <span
+                  v-for="tech in (project.stack ?? []).slice(0, 4)"
+                  :key="tech"
+                  class="w-9 h-9 rounded-xl bg-white/12 text-brand-accent flex items-center justify-center text-base"
+                >
+                  <i :class="getStackIcon(tech)"></i>
+                </span>
+              </div>
+              <span class="relative z-10 font-black text-white text-sm tracking-tight line-clamp-1 px-2">
+                {{ project.title }}
+              </span>
             </div>
 
             <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 text-brand-ink font-mono font-black text-[11px] flex items-center justify-center shadow-sm">
@@ -56,8 +75,8 @@ const { t, localize } = useLang()
                 <span class="inline-block px-3 py-0.5 rounded-full bg-brand-accent/45 text-brand-ink text-[10px] font-black tracking-widest uppercase">
                   {{ project.tag }}
                 </span>
-                <span class="font-mono text-[10px] text-brand-primary/40">
-                  // case_{{ String(index + 1).padStart(2, '0') }}
+                <span v-if="project.year" class="font-mono text-[11px] font-bold text-brand-primary/55">
+                  {{ project.year }}
                 </span>
               </div>
 
@@ -65,9 +84,21 @@ const { t, localize } = useLang()
                 {{ project.title }}
               </h3>
 
-              <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-2 mb-5">
+              <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-2 mb-4">
                 {{ localize(project.solution) }}
               </p>
+
+              <!-- Compact Stack Pills -->
+              <div v-if="project.stack?.length" class="flex flex-wrap gap-1.5 mb-4">
+                <span
+                  v-for="tech in project.stack.slice(0, 3)"
+                  :key="tech"
+                  class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full bg-brand-surface text-[10px] font-bold text-brand-ink-muted"
+                >
+                  <i :class="[getStackIcon(tech), 'text-[10px] text-brand-primary/70']"></i>
+                  <span>{{ tech }}</span>
+                </span>
+              </div>
             </div>
 
             <!-- Card Footer -->

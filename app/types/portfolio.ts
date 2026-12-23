@@ -38,6 +38,8 @@ export interface Award {
 export interface Project {
   title: string
   tag: string
+  year?: string
+  stack?: string[]
   url: string
   image: string
   problem: Localized<string>
