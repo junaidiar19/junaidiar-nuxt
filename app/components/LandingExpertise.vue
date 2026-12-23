@@ -2,94 +2,123 @@
 defineProps<{ years: number }>()
 const { t } = useLang()
 
-const standardPillars = computed(() => [
+const pillars = computed(() => [
   {
     key: 'backend',
+    num: '01',
     data: t.value.expertise.backend,
-    iconBg: 'bg-brand-primary/10 text-brand-primary',
-    iconClass: 'devicon-laravel-plain text-3xl',
+    cardClass: 'bg-brand-primary text-white shadow-[0_18px_45px_rgba(17,57,45,0.14)]',
+    iconClass: 'bg-brand-accent text-brand-ink',
+    numClass: 'text-brand-accent/70',
+    titleClass: 'text-white',
+    descClass: 'text-white/80',
+    tagClass: 'bg-white/10 text-white/90',
+    icon: 'devicon-laravel-plain text-2xl',
   },
   {
     key: 'architecture',
+    num: '02',
     data: t.value.expertise.architecture,
-    iconBg: 'bg-brand-accent/35 text-brand-ink',
-    iconClass: 'fa-solid fa-sitemap text-2xl',
+    cardClass: 'bg-brand-surface text-brand-ink',
+    iconClass: 'bg-white text-brand-primary shadow-xs',
+    numClass: 'text-brand-ink/25',
+    titleClass: 'text-brand-ink',
+    descClass: 'text-brand-ink-muted',
+    tagClass: 'bg-white text-brand-ink-muted',
+    icon: 'fa-solid fa-sitemap text-xl',
   },
   {
     key: 'frontend',
+    num: '03',
     data: t.value.expertise.frontend,
-    iconBg: 'bg-brand-primary/10 text-brand-primary',
-    iconClass: 'devicon-vuejs-plain text-3xl',
+    cardClass: 'bg-brand-surface text-brand-ink',
+    iconClass: 'bg-white text-brand-primary shadow-xs',
+    numClass: 'text-brand-ink/25',
+    titleClass: 'text-brand-ink',
+    descClass: 'text-brand-ink-muted',
+    tagClass: 'bg-white text-brand-ink-muted',
+    icon: 'devicon-vuejs-plain text-2xl',
   },
   {
     key: 'leadership',
+    num: '04',
     data: t.value.expertise.leadership,
-    iconBg: 'bg-brand-accent/35 text-brand-ink',
-    iconClass: 'fa-solid fa-users-gear text-2xl',
+    cardClass: 'bg-brand-accent/35 text-brand-ink',
+    iconClass: 'bg-brand-primary text-brand-accent',
+    numClass: 'text-brand-primary/40',
+    titleClass: 'text-brand-ink',
+    descClass: 'text-brand-ink/80',
+    tagClass: 'bg-white/85 text-brand-ink',
+    icon: 'fa-solid fa-users-gear text-xl',
   },
 ])
 </script>
 
 <template>
-  <section id="expertise" class="py-28 bg-white relative">
+  <section id="expertise" class="py-24 lg:py-28 bg-white relative">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col lg:flex-row gap-16 lg:gap-20">
-        <!-- Left Header Section -->
-        <div class="lg:w-1/3">
-          <div class="sticky top-28">
-            <UiSectionBadge :label="t.expertise.badge" variant="primary" class="mb-6" />
-            <h2 class="text-4xl lg:text-5xl font-black text-brand-ink mb-6 tracking-tight leading-tight">
-              {{ t.expertise.title }}
-            </h2>
-            <p class="text-brand-ink-muted text-lg leading-relaxed mb-10">
-              {{ t.expertise.subtitle }}
-            </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <!-- Left Sticky Header -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28">
+          <UiSectionBadge :label="t.expertise.badge" variant="primary" class="mb-5" />
+          <h2 class="text-4xl lg:text-5xl font-black text-brand-ink mb-5 tracking-tight leading-tight">
+            {{ t.expertise.title }}
+          </h2>
+          <p class="text-brand-ink-muted text-base sm:text-lg leading-relaxed mb-8">
+            {{ t.expertise.subtitle }}
+          </p>
 
-            <!-- Stats -->
-            <div class="grid grid-cols-2 gap-4">
-              <div class="p-6 bg-brand-surface rounded-3xl">
-                <p class="text-3xl font-black text-brand-primary mb-1">{{ years }}+</p>
-                <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.yearsLabel }}</p>
-              </div>
-              <div class="p-6 bg-brand-surface rounded-3xl">
-                <p class="text-3xl font-black text-brand-primary mb-1">30+</p>
-                <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.projectsLabel }}</p>
-              </div>
+          <!-- Compact Stats -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-5 bg-brand-surface rounded-3xl">
+              <p class="text-3xl font-black text-brand-primary mb-1">{{ years }}+</p>
+              <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.yearsLabel }}</p>
+            </div>
+            <div class="p-5 bg-brand-surface rounded-3xl">
+              <p class="text-3xl font-black text-brand-primary mb-1">30+</p>
+              <p class="text-[11px] font-bold text-brand-ink-muted uppercase tracking-widest">{{ t.expertise.projectsLabel }}</p>
             </div>
           </div>
         </div>
 
-        <!-- Right Content: Pillars -->
-        <div class="lg:w-2/3 space-y-6 text-outfit">
+        <!-- Right: 2x2 Bento Grid -->
+        <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5 text-outfit">
           <div
-            v-for="pillar in standardPillars"
+            v-for="pillar in pillars"
             :key="pillar.key"
-            class="group p-8 lg:p-10 bg-brand-surface rounded-[36px] border border-brand-ink/5 hover:bg-white hover:border-brand-primary/30 transition-all duration-300 hover:shadow-xl"
+            class="group rounded-[32px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            :class="pillar.cardClass"
           >
-            <div class="flex flex-col md:flex-row md:items-start gap-6">
-              <div
-                class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300"
-                :class="pillar.iconBg"
-              >
-                <i :class="pillar.iconClass"></i>
-              </div>
-              <div>
-                <h3 class="text-2xl lg:text-3xl font-black text-brand-ink mb-3 tracking-tight group-hover:text-brand-primary transition-colors">
-                  {{ pillar.data.title }}
-                </h3>
-                <p class="text-brand-ink-muted text-base lg:text-lg leading-relaxed mb-6">
-                  {{ pillar.data.description }}
-                </p>
-                <div class="flex flex-wrap gap-2">
-                  <span
-                    v-for="tag in pillar.data.tags"
-                    :key="tag"
-                    class="px-4 py-1.5 bg-white rounded-full text-[11px] font-bold text-brand-ink-muted uppercase tracking-wider"
-                  >
-                    {{ tag }}
-                  </span>
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div
+                  class="w-13 h-13 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300"
+                  :class="pillar.iconClass"
+                >
+                  <i :class="pillar.icon"></i>
                 </div>
+                <span class="font-mono text-2xl font-black" :class="pillar.numClass">
+                  {{ pillar.num }}
+                </span>
               </div>
+
+              <h3 class="text-2xl font-black mb-3 tracking-tight" :class="pillar.titleClass">
+                {{ pillar.data.title }}
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed mb-6" :class="pillar.descClass">
+                {{ pillar.data.description }}
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <span
+                v-for="tag in pillar.data.tags"
+                :key="tag"
+                class="px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider"
+                :class="pillar.tagClass"
+              >
+                {{ tag }}
+              </span>
             </div>
           </div>
         </div>
