@@ -33,8 +33,13 @@ export default defineNuxtConfig({
       },
     },
   },
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/about', '/projects', '/tools', '/articles', '/contact', '/sitemap.xml'],
+    },
+  },
   app: {
-    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'en' },
       link: [

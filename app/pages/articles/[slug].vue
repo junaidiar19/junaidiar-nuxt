@@ -12,8 +12,12 @@ const route = useRoute()
 const { t, lang } = useLang()
 const { contact } = usePortfolio()
 
-const { data: article } = await useAsyncData(`article-${route.path}`, () =>
-  queryCollection('articles').path(route.path).first(),
+const { data: article } = await useAsyncData(
+  `article-${route.path}`,
+  () => queryCollection('articles').path(route.path).first(),
+  {
+    getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  },
 )
 
 if (!article.value) {

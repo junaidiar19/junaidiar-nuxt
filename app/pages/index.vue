@@ -2,12 +2,17 @@
 const { t } = useLang()
 const { contact, yearsOfExperience, projects } = usePortfolio()
 
-const { data: latestArticles } = await useAsyncData('home-latest-articles', () =>
-  queryCollection('articles')
-    .where('published', '=', true)
-    .order('date', 'DESC')
-    .limit(3)
-    .all(),
+const { data: latestArticles } = await useAsyncData(
+  'home-latest-articles',
+  () =>
+    queryCollection('articles')
+      .where('published', '=', true)
+      .order('date', 'DESC')
+      .limit(3)
+      .all(),
+  {
+    getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
+  },
 )
 
 const featuredProjects = computed(() => projects.slice(0, 2))
