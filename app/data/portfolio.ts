@@ -416,23 +416,30 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Filament', 'Alpine.js', 'Tailwind'],
     url: 'https://solarsolution.wbstech.id/',
-    image: '',
+    image: '/img/projects/solarsolution-1.webp',
+    images: [
+      '/img/projects/solarsolution-1.webp',
+      '/img/projects/solarsolution-2.webp',
+      '/img/projects/solarsolution-3.webp',
+    ],
     problem: {
       id: 'PT. Wahana Bangun Sesama membutuhkan platform digital resmi untuk menampilkan katalog produk energi surya serta profil perusahaan secara profesional dan mudah dikelola.',
       en: 'PT. Wahana Bangun Sesama needed an official digital platform to showcase its solar energy product catalog and company profile with an easy-to-manage CMS.',
     },
     solution: {
-      id: 'Membangun website company profile dan katalog produk energi surya berbasis Laravel & Filament dengan manajemen media terstruktur serta optimasi SEO.',
-      en: 'Built an official corporate website and solar energy product catalog powered by Laravel and Filament with structured media management and SEO optimization.',
+      id: 'Membangun website company profile dan katalog produk energi surya berbasis Laravel & Filament dengan manajemen media terstruktur, optimasi SEO, serta dukungan offline mode.',
+      en: 'Built an official corporate website and solar energy product catalog powered by Laravel and Filament with structured media management, SEO optimization, and offline mode support.',
     },
     impact: {
       id: [
         'Sentralisasi katalog produk energi surya dengan panel admin Filament.',
+        'Mendukung offline mode sehingga katalog dan informasi produk tetap dapat diakses saat koneksi terbatas.',
         'Optimasi SEO untuk visibilitas pencarian produk energi terbarukan.',
         'Tampilan modern dan responsif untuk presentasi B2B.',
       ],
       en: [
         'Centralized solar energy product catalog via a Filament admin panel.',
+        'Offline mode support so the catalog and product details remain accessible under limited connectivity.',
         'SEO optimization for renewable energy product discoverability.',
         'Modern, responsive presentation tailored for B2B clients.',
       ],
@@ -592,8 +599,8 @@ export const PROJECTS: Project[] = [
   {
     title: 'Belajar Bisnis Apotek (BBA)',
     tag: 'EdTech Innovation',
-    date: '2026-12-17',
-    year: '2026',
+    date: '2025-11-01',
+    year: '2025',
     stack: ['Laravel', 'Alpine.js', 'Tailwind'],
     url: 'https://bba.indahmedikaindonesia.co.id/',
     image: '',
