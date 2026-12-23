@@ -28,9 +28,9 @@ export const id: TranslationSchema = {
     slides: [
       {
         title: 'Pengembang Web & Sistem',
-        desc: 'Ubah Ide Bisnis Jadi ',
-        accent: 'Aplikasi Web',
-        suffix: ' yang Siap Menaikkan Omzet',
+        desc: 'Software Engineer yang siap bantu bikin ',
+        accent: 'Web & App',
+        suffix: ' sesuai kebutuhan Anda',
       },
     ],
     intro:

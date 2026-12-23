@@ -28,9 +28,9 @@ export const en: TranslationSchema = {
     slides: [
       {
         title: 'Web Developer & System Builder',
-        desc: 'Turning Business Ideas Into ',
-        accent: 'Web Apps',
-        suffix: ' Built to Grow Revenue',
+        desc: 'Software Engineer ready to build ',
+        accent: 'Web & App',
+        suffix: ' tailored to your needs',
       },
     ],
     intro:
