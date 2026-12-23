@@ -269,13 +269,13 @@ usePageSeo({
             </div>
           </div>
 
-          <!-- Category Filter Pills with Counts -->
-          <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Category Filter Pills with Counts (Single-Row Horizontal Scroll) -->
+          <div class="flex items-center gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button
               v-for="tag in tags"
               :key="tag"
               type="button"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer"
+              class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap"
               :class="selectedTag === tag ? 'bg-brand-primary text-white shadow-sm' : 'bg-white text-brand-ink-muted hover:text-brand-ink shadow-2xs'"
               @click="selectedTag = tag"
             >
