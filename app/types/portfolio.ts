@@ -244,6 +244,8 @@ export interface TranslationSchema {
     seoDescription: string
     badge: string
     title: string
+    titlePrefix: string
+    titleHighlight: string
     subtitle: string
     searchPlaceholder: string
     allCategories: string
@@ -251,6 +253,16 @@ export interface TranslationSchema {
     emptyState: string
     backToArticles: string
     publishedOn: string
+    featuredBadge: string
+    sortNewest: string
+    sortOldest: string
+    pageLabel: string
+    ofLabel: string
+    tocTitle: string
+    copyLink: string
+    linkCopied: string
+    prevArticle: string
+    nextArticle: string
   }
   toolsPage: {
     seoTitle: string
