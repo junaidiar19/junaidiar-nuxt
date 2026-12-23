@@ -135,9 +135,17 @@ export const TYPOGRAPHY_PRESETS: TypographyPreset[] = [
   {
     id: 'editorial-clean',
     name: 'Editorial Clean',
-    desc: 'DM Sans + Plus Jakarta Sans + Instrument Serif',
-    heading: "'DM Sans', sans-serif",
+    desc: 'Inter + Plus Jakarta Sans + Instrument Serif',
+    heading: "'Inter', sans-serif",
     body: "'Plus Jakarta Sans', sans-serif",
+    editorial: "'Instrument Serif', Georgia, serif",
+  },
+  {
+    id: 'modern-editorial',
+    name: 'Modern Editorial',
+    desc: 'Poppins + DM Sans + Instrument Serif',
+    heading: "'Poppins', sans-serif",
+    body: "'DM Sans', sans-serif",
     editorial: "'Instrument Serif', Georgia, serif",
   },
 ]

@@ -14,11 +14,12 @@
   --color-brand-surface-muted: #E9EFF8;
   --color-brand-ink: #0F172A;
   --color-brand-ink-muted: #475569;
+  --font-weight-black: 800;
 }
 
 :root {
   --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-heading: 'DM Sans', sans-serif;
+  --font-heading: 'Inter', sans-serif;
   --font-editorial: 'Instrument Serif', Georgia, serif;
 }
 
@@ -34,7 +35,10 @@ body {
   background-size: 26px 26px;
 }
 
-h1, h2, h3, .text-outfit {
+h1,
+h2,
+h3,
+.text-outfit {
   font-family: var(--font-heading);
 }
 
@@ -67,6 +71,7 @@ h1, h2, h3, .text-outfit {
 .scrollbar-thin::-webkit-scrollbar {
   width: 4px;
 }
+
 .scrollbar-thin::-webkit-scrollbar-thumb {
   background: #d6d0c4;
   border-radius: 10px;
@@ -76,6 +81,7 @@ h1, h2, h3, .text-outfit {
   0% {
     transform: translateY(0);
   }
+
   100% {
     transform: translateY(-50%);
   }
@@ -85,6 +91,7 @@ h1, h2, h3, .text-outfit {
   0% {
     transform: translateY(-50%);
   }
+
   100% {
     transform: translateY(0);
   }
@@ -102,6 +109,7 @@ h1, h2, h3, .text-outfit {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -111,6 +119,7 @@ h1, h2, h3, .text-outfit {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -123,4 +132,3 @@ h1, h2, h3, .text-outfit {
 .animate-marquee-right {
   animation: marquee-right 40s linear infinite;
 }
-
