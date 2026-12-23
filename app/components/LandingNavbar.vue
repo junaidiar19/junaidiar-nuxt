@@ -136,48 +136,62 @@ onUnmounted(() => {
     >
       <div
         v-if="mobileMenuOpen"
-        class="fixed inset-0 min-h-screen w-full bg-brand-surface/98 backdrop-blur-xl z-[80] flex flex-col justify-center items-center lg:hidden"
+        class="fixed inset-0 min-h-screen w-full bg-brand-surface z-[80] flex flex-col justify-between pt-24 pb-10 px-6 lg:hidden overflow-y-auto"
       >
-        <div class="flex flex-col items-center space-y-5">
+        <!-- Navigation Items -->
+        <div class="flex flex-col space-y-2 max-w-md w-full mx-auto">
           <NuxtLink
-            v-for="item in t.nav.items"
+            v-for="(item, index) in t.nav.items"
             :key="item.to"
             :to="item.to"
-            class="px-6 py-2 rounded-full text-xl font-black transition-all tracking-tight"
-            :class="isActiveRoute(item.to) ? 'bg-brand-primary text-white' : 'text-brand-ink hover:text-brand-primary'"
+            class="flex items-center justify-between px-5 py-3.5 rounded-2xl transition-all"
+            :class="
+              isActiveRoute(item.to)
+                ? 'bg-brand-primary text-white shadow-sm'
+                : 'text-brand-ink hover:bg-white/80'
+            "
             @click="mobileMenuOpen = false"
           >
-            {{ item.label }}
-          </NuxtLink>
-
-          <NuxtLink
-            to="/contact"
-            class="mt-2 inline-flex items-center space-x-2.5 pl-6 pr-2.5 py-2.5 bg-brand-primary text-white rounded-full text-xs font-bold uppercase tracking-widest"
-            @click="mobileMenuOpen = false"
-          >
-            <span>{{ t.nav.hireMe }}</span>
-            <span class="w-7 h-7 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
-              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            <span class="flex items-center space-x-3.5">
+              <span
+                class="font-mono text-xs font-bold"
+                :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted'"
+              >
+                {{ String(index + 1).padStart(2, '0') }}
+              </span>
+              <span class="text-lg font-black tracking-tight">{{ item.label }}</span>
             </span>
+            <i
+              class="fa-solid fa-arrow-right text-xs"
+              :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted/40'"
+            ></i>
           </NuxtLink>
+        </div>
 
-          <div class="pt-6 flex items-center space-x-2 bg-brand-surface-muted p-1.5 rounded-full">
-            <button
-              type="button"
-              :class="lang === 'id' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-              class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all"
-              @click="setLang('id')"
-            >
-              {{ t.nav.langId }}
-            </button>
-            <button
-              type="button"
-              :class="lang === 'en' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-              class="px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all"
-              @click="setLang('en')"
-            >
-              {{ t.nav.langEn }}
-            </button>
+        <!-- Bottom Bar: Language Switcher + CTA -->
+        <div class="max-w-md w-full mx-auto pt-8 flex flex-col gap-4">
+          <div class="flex items-center justify-between bg-white rounded-2xl p-3 shadow-xs">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-brand-ink-muted pl-2">
+              Language
+            </span>
+            <div class="flex items-center space-x-1 bg-brand-surface-muted p-1 rounded-full">
+              <button
+                type="button"
+                :class="lang === 'id' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
+                class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all"
+                @click="setLang('id')"
+              >
+                {{ t.nav.langId }}
+              </button>
+              <button
+                type="button"
+                :class="lang === 'en' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
+                class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all"
+                @click="setLang('en')"
+              >
+                {{ t.nav.langEn }}
+              </button>
+            </div>
           </div>
         </div>
       </div>
