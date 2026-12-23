@@ -683,7 +683,12 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Vue', 'Horizon', 'Tailwind'],
     url: 'https://erp.spinotek.com/',
-    image: '',
+    image: '/img/projects/spinotek-erp-1.webp',
+    images: [
+      '/img/projects/spinotek-erp-1.webp',
+      '/img/projects/spinotek-erp-2.webp',
+      '/img/projects/spinotek-erp-3.webp',
+    ],
     problem: {
       id: 'Perusahaan membutuhkan sistem ERP terpadu yang mampu menangani banyak unit bisnis (multi-tenant) dalam satu arsitektur modular yang tetap cepat dan mudah dirawat.',
       en: 'Enterprises needed a unified ERP system capable of serving multiple business units (multi-tenant) within a fast, maintainable modular architecture.',
