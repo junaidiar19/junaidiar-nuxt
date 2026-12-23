@@ -132,6 +132,7 @@ export const en: TranslationSchema = {
     title: 'Work Experiences',
     subtitle: 'My professional journey in building systems and leading teams.',
     presentLabel: 'Current',
+    awardsBadge: 'HONORS & AWARDS',
   },
   projects: {
     badge: 'CASE STUDIES',

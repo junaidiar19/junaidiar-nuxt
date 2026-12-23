@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { t } = useLang()
-const { yearsOfExperience, experiences, activities, books, contact } = usePortfolio()
+const { yearsOfExperience, experiences, awards, activities, books, contact } = usePortfolio()
 
 useSeoMeta({
   title: () => t.value.aboutPage.seoTitle,
@@ -152,7 +152,7 @@ useSeoMeta({
     </section>
 
     <!-- Section 2: Vertical Work Experience Timeline -->
-    <LandingExperiences :experiences="experiences" />
+    <LandingExperiences :experiences="experiences" :awards="awards" />
 
     <!-- Section 3: Left Info + Right 3-Column Marquee Gallery -->
     <LandingActivities :activities="activities" />

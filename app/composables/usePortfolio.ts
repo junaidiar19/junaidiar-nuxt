@@ -1,5 +1,6 @@
 import {
   ACTIVITIES,
+  AWARDS,
   BOOKS,
   CONTACT,
   EXPERIENCES,
@@ -14,6 +15,7 @@ export const usePortfolio = () => {
     contact: CONTACT,
     yearsOfExperience,
     experiences: EXPERIENCES,
+    awards: AWARDS,
     projects: PROJECTS,
     activities: ACTIVITIES,
     books: BOOKS,

@@ -14,13 +14,25 @@ export interface ContactInfo {
   github: string
 }
 
-export interface Experience {
+export interface ExperienceRole {
   title: string
-  company: string
-  period: string
-  logo: string
-  companyDesc: Localized<string>
+  period: Localized<string>
   points: Localized<string[]>
+}
+
+export interface Experience {
+  company: string
+  companyDesc?: Localized<string>
+  period: Localized<string>
+  location?: Localized<string>
+  logo: string
+  roles: ExperienceRole[]
+}
+
+export interface Award {
+  title: Localized<string>
+  issuer: string
+  year: string
 }
 
 export interface Project {
@@ -146,6 +158,7 @@ export interface TranslationSchema {
     title: string
     subtitle: string
     presentLabel: string
+    awardsBadge: string
   }
   projects: {
     badge: string

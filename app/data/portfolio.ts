@@ -1,4 +1,4 @@
-import type { Activity, Book, ContactInfo, Experience, Project } from '~/types/portfolio'
+import type { Activity, Award, Book, ContactInfo, Experience, Project } from '~/types/portfolio'
 
 export const PORTFOLIO_START_YEAR = 2018
 
@@ -13,194 +13,276 @@ export const CONTACT: ContactInfo = {
 
 export const EXPERIENCES: Experience[] = [
   {
-    title: 'General Manager',
-    company: 'Spinotek',
-    period: '2025 – Present',
+    company: 'PT Spektrum Inovasi Teknologi (Spinotek)',
+    companyDesc: {
+      id: 'Software House & Solusi Digital Berbasis Data',
+      en: 'Technology Startup & Data-Driven Digital Solutions',
+    },
+    period: {
+      id: 'Agustus 2025 – Desember 2026 (1 tahun 5 bulan)',
+      en: 'Aug 2025 – Dec 2026 (1 yr 5 mos)',
+    },
+    location: {
+      id: 'Yogyakarta',
+      en: 'Yogyakarta',
+    },
     logo: '/img/logo/spinotek.png',
-    companyDesc: {
-      id: 'Software House & Digital Solution Partner',
-      en: 'Software House & Digital Solution Partner',
-    },
-    points: {
-      id: [
-        'Memimpin startup berfokus teknologi yang menyediakan solusi digital dan sistem berbasis data.',
-        'Bertanggung jawab atas strategi bisnis, arah produk, dan operasional keseluruhan.',
-        'Menjembatani kebutuhan bisnis dengan implementasi teknis.',
-        'Mendorong inisiatif dalam pengembangan sistem, otomasi, dan solusi analitik data.',
-        'Mengelola tanggung jawab lintas fungsi termasuk akuisisi klien dan koordinasi tim.',
-      ],
-      en: [
-        'Leading a technology-focused startup delivering digital solutions and data-driven systems for businesses.',
-        'Responsible for business strategy, product direction, and overall operations.',
-        'Bridging the gap between business needs and technical implementation.',
-        'Driving initiatives in system development, automation, and data analytics solutions.',
-        'Managing cross-functional responsibilities including client acquisition, project delivery, and team coordination.',
-      ],
-    },
+    roles: [
+      {
+        title: 'General Manager',
+        period: {
+          id: 'Agustus 2025 – Desember 2026 · 1 tahun 5 bulan',
+          en: 'Aug 2025 – Dec 2026 · 1 yr 5 mos',
+        },
+        points: {
+          id: [
+            'Memimpin startup teknologi penyedia solusi digital dan sistem berbasis data untuk kebutuhan bisnis.',
+            'Bertanggung jawab atas strategi bisnis, arah pengembangan produk, akuisisi klien, hingga manajemen operasional tim.',
+            'Menginisiasi dan mengembangkan produk aplikasi web seperti Board (manajemen proyek), Flow, Spinofy (sistem POS), dan platform Company Profile.',
+            'Mendorong otomatisasi proses bisnis, solusi analitik data, serta memastikan keselarasan antara kebutuhan klien dan eksekusi teknis.',
+          ],
+          en: [
+            'Led a technology startup delivering digital solutions and data-driven systems for business needs.',
+            'Owned business strategy, product direction, client acquisition, and end-to-end team operations.',
+            'Initiated and built web products including Board (project management), Flow, Spinofy (POS system), and Company Profile platforms.',
+            'Drove business process automation, data analytics solutions, and alignment between client requirements and technical execution.',
+          ],
+        },
+      },
+    ],
   },
   {
-    title: 'Technical Leader',
-    company: 'guruinovatif.id',
-    period: 'Apr 2020 – 2023',
-    logo: '/img/logo/guruinovatif.ico',
+    company: 'Digitaliz Yayasan Hasnur Centre',
     companyDesc: {
-      id: 'Startup Teknologi Edukasi (EdTech)',
-      en: 'Education Technology (EdTech) Startup',
+      id: 'Digital Support & Software Engineering Organization',
+      en: 'Digital Support & Software Engineering Organization',
     },
-    points: {
-      id: [
-        'Memimpin pengembangan platform Guruinovatif (v3.0).',
-        'Merancang arsitektur sistem yang skalabel dan solusi teknis.',
-        'Bertindak sebagai konsultan teknis untuk kebutuhan produk dan bisnis.',
-        'Mengimplementasikan fitur utama termasuk payment gateway dan otomasi WhatsApp.',
-        'Tech stack: Laravel, Tailwind CSS, Alpine.js, Livewire.',
-      ],
-      en: [
-        'Led the development of Guruinovatif platform (v3.0).',
-        'Designed scalable system architecture and technical solutions.',
-        'Acted as a technical consultant for product and business needs.',
-        'Implemented key features including payment gateway and WhatsApp automation.',
-        'Tech stack: Laravel, Tailwind CSS, Alpine.js, Livewire.',
-      ],
+    period: {
+      id: 'April 2019 – Desember 2026 (7 tahun 9 bulan)',
+      en: 'Apr 2019 – Dec 2026 (7 yrs 9 mos)',
     },
-  },
-  {
-    title: 'Head of Programmer',
-    company: 'Digitaliz (Yayasan Hasnur Centre)',
-    period: 'Oct 2019 – Present',
+    location: {
+      id: 'Banjarmasin & Yogyakarta',
+      en: 'Banjarmasin & Yogyakarta',
+    },
     logo: '/img/logo/digitaliz.png',
-    companyDesc: {
-      id: 'Yayasan Pendidikan dan Sosial berbasis di Kalimantan Selatan',
-      en: 'Educational and Social Foundation based in South Kalimantan',
-    },
-    points: {
-      id: [
-        'Memimpin dan mengelola tim pengembang dalam memberikan berbagai sistem berbasis web.',
-        'Menetapkan standar pengembangan, alur kerja, dan SOP untuk tim engineering.',
-        'Melakukan riset & pengembangan untuk perbaikan dan inovasi sistem.',
-        'Merancang program pelatihan internal untuk meningkatkan kapabilitas tim.',
-        'Tech stack: Laravel, Vue.js, Tailwind CSS, Livewire, Inertia.js, MySQL.',
-      ],
-      en: [
-        'Led and managed the development team in delivering multiple web-based systems.',
-        'Defined development standards, workflows, and SOPs for engineering team.',
-        'Conducted research & development for system improvements and innovation.',
-        'Designed internal training programs to improve team capability.',
-        'Tech stack: Laravel, Vue.js, Tailwind CSS, Livewire, Inertia.js, MySQL.',
-      ],
-    },
+    roles: [
+      {
+        title: 'DevOps Manager & ELA Developer',
+        period: {
+          id: 'Januari 2025 – Desember 2026 · 2 tahun',
+          en: 'Jan 2025 – Dec 2026 · 2 yrs',
+        },
+        points: {
+          id: [
+            'Mengelola infrastruktur cloud, otomatisasi deployment (CI/CD), keamanan sistem, dan keandalan server untuk aplikasi skala besar.',
+            'Memimpin pengembangan platform ELA (Entry Level Assessment) by Guruinovatif, mulai dari arsitektur asesmen hingga optimasi performa.',
+          ],
+          en: [
+            'Managed cloud infrastructure, deployment automation (CI/CD), system security, and server reliability for large-scale applications.',
+            'Led development of the ELA (Entry Level Assessment) platform by Guruinovatif, from assessment architecture to performance optimization.',
+          ],
+        },
+      },
+      {
+        title: 'Head of Programmer',
+        period: {
+          id: 'November 2021 – Desember 2026 · 5 tahun 2 bulan',
+          en: 'Nov 2021 – Dec 2026 · 5 yrs 2 mos',
+        },
+        points: {
+          id: [
+            'Memimpin tim developer, merancang arsitektur perangkat lunak, dan memberikan konsultasi TI untuk meningkatkan kualitas proyek.',
+            'Mengelola riset & pengembangan (R&D), otomatisasi proses, serta infrastruktur (GCP, AWS, Docker, GitHub Actions, Laravel, Vue, MySQL, MongoDB).',
+          ],
+          en: [
+            'Led the developer team, designed software architecture, and provided IT consulting to elevate project quality.',
+            'Managed R&D initiatives, process automation, and infrastructure (GCP, AWS, Docker, GitHub Actions, Laravel, Vue, MySQL, MongoDB).',
+          ],
+        },
+      },
+      {
+        title: 'Programmer',
+        period: {
+          id: 'November 2019 – Oktober 2021 · 2 tahun',
+          en: 'Nov 2019 – Oct 2021 · 2 yrs',
+        },
+        points: {
+          id: [
+            'Merancang, membangun, dan memelihara berbagai aplikasi web skala institusi menggunakan Laravel dan MySQL.',
+            'Meraih penghargaan Best Employee 2021 di Yayasan Hasnur Centre atas dedikasi dan kontribusi kinerja.',
+          ],
+          en: [
+            'Designed, built, and maintained institutional-scale web applications using Laravel and MySQL.',
+            'Awarded Best Employee 2021 at Yayasan Hasnur Centre for dedication and performance impact.',
+          ],
+        },
+      },
+      {
+        title: 'Web Developer Internship',
+        period: {
+          id: 'April 2019 – Oktober 2019 · 7 bulan',
+          en: 'Apr 2019 – Oct 2019 · 7 mos',
+        },
+        points: {
+          id: [
+            'Membangun dan memelihara situs web resmi untuk Digitaliz, Politeknik Hasnur, dan Global Islamic Boarding School (GIBS) menggunakan CodeIgniter dan MySQL.',
+          ],
+          en: [
+            'Built and maintained official websites for Digitaliz, Politeknik Hasnur, and Global Islamic Boarding School (GIBS) using CodeIgniter and MySQL.',
+          ],
+        },
+      },
+    ],
   },
   {
-    title: 'Mentor Web Developer',
-    company: 'MSIB Kemendikbud RI',
-    period: 'Aug 2021 – 2024',
-    logo: '/img/logo/msib.jpeg',
+    company: 'Guruinovatif.id',
     companyDesc: {
-      id: 'Program Magang Merdeka dari Kemendikbudristek',
-      en: 'Merdeka Internship Program by the Ministry of Education & Culture',
+      id: 'Platform EdTech & Pengembangan Kompetensi Guru',
+      en: 'EdTech & Teacher Competency Platform',
     },
-    points: {
-      id: [
-        'Mementor mahasiswa dalam pengembangan web (Laravel & modern stack) di berbagai batch program.',
-        'Membimbing peserta dalam praktik pengkodean dan manajemen proyek.',
-        'Mengembangkan modul pembelajaran terstruktur untuk kurikulum pengembangan web.',
-        'Dipercaya sebagai mentor dari Batch 1 hingga Batch 7.',
-      ],
-      en: [
-        'Mentored students in web development (Laravel & modern stack) across multiple program batches.',
-        'Guided participants in both coding and project management practices.',
-        'Developed structured learning modules for web development curriculum.',
-        'Trusted as a mentor from Batch 1 to Batch 7, consistently supporting student success.',
-      ],
+    period: {
+      id: 'Maret 2020 – Desember 2024 (4 tahun 10 bulan)',
+      en: 'Mar 2020 – Dec 2024 (4 yrs 10 mos)',
     },
+    location: {
+      id: 'Yogyakarta',
+      en: 'Yogyakarta',
+    },
+    logo: '/img/logo/guruinovatif.ico',
+    roles: [
+      {
+        title: 'Technical Leader',
+        period: {
+          id: 'Maret 2020 – Desember 2024 · 4 tahun 10 bulan',
+          en: 'Mar 2020 – Dec 2024 · 4 yrs 10 mos',
+        },
+        points: {
+          id: [
+            'Memimpin tim teknis dalam transformasi platform pembelajaran daring dari versi Guruinovatif 2.0 ke 3.0 dalam waktu 6 bulan.',
+            'Merancang arsitektur teknologi yang skalabel (Laravel & MySQL) serta mengelola server dan database untuk menjaga stabilitas pengguna.',
+            'Mengimplementasikan sistem otomatisasi WhatsApp untuk kebutuhan CRM (Customer Relationship Management).',
+          ],
+          en: [
+            'Led the technical team in transforming the online learning platform from Guruinovatif 2.0 to 3.0 within 6 months.',
+            'Designed scalable architecture (Laravel & MySQL) and managed servers and databases to maintain high user stability.',
+            'Implemented WhatsApp automation workflows for Customer Relationship Management (CRM).',
+          ],
+        },
+      },
+    ],
   },
   {
-    title: 'Technical Writer & Educator',
-    company: 'bariskoding.com',
-    period: 'Feb 2023 – Present',
-    logo: '/img/logo/bariskoding.jpg',
+    company: 'PT Goldenmulia Abadi Persada (Goldenmulia.com)',
     companyDesc: {
-      id: 'Platform Edukasi Pemrograman & Belajar Coding',
-      en: 'Programming Education & Coding Learning Platform',
+      id: 'Platform E-Commerce & Transaksi Emas Digital',
+      en: 'Gold E-Commerce & Mobile Transaction Platform',
     },
-    points: {
-      id: [
-        'Membuat artikel teknis yang berfokus pada pengembangan web dan pemrograman.',
-        'Penulis beberapa e-book & artikel: Laravel Fundamental, Bootstrap, Livewire.',
-        'Memproduksi konten edukatif untuk membantu developer meningkatkan keterampilan praktis.',
-      ],
-      en: [
-        'Created technical articles focused on web development and programming.',
-        'Authored multiple e-books & articles, including: Laravel Fundamental, Bootstrap, Livewire.',
-        'Produced educational content to help developers improve practical skills.',
-      ],
+    period: {
+      id: 'September 2023 – Agustus 2024 (1 tahun)',
+      en: 'Sep 2023 – Aug 2024 (1 yr)',
     },
+    location: {
+      id: 'Yogyakarta',
+      en: 'Yogyakarta',
+    },
+    logo: '',
+    roles: [
+      {
+        title: 'Backend Developer',
+        period: {
+          id: 'September 2023 – Agustus 2024 · 1 tahun',
+          en: 'Sep 2023 – Aug 2024 · 1 yr',
+        },
+        points: {
+          id: [
+            'Merancang arsitektur backend dan RESTful API yang aman untuk platform e-commerce dan aplikasi mobile transaksi emas.',
+            'Berkolaborasi dengan tim Mobile, UI/UX Designer, serta berdiskusi langsung dengan CEO dalam perancangan fitur aplikasi.',
+            'Membangun dasbor manajemen kartu emas (gold card) dan situs web resmi goldenmulia.com menggunakan Laravel dan Vue.js.',
+          ],
+          en: [
+            'Designed secure backend architecture and RESTful APIs for the e-commerce platform and gold transaction mobile app.',
+            'Collaborated closely with Mobile, UI/UX Designers, and directly with the CEO on product feature design.',
+            'Built the gold card management dashboard and official goldenmulia.com website using Laravel and Vue.js.',
+          ],
+        },
+      },
+    ],
   },
   {
-    title: 'Project Leader & Content Creator',
-    company: 'veldeva.id',
-    period: 'Jan 2023 – Jun 2023',
-    logo: '/img/logo/veldeva.svg',
-    companyDesc: {
-      id: 'Startup Teknologi Edukasi (EdTech)',
-      en: 'Education Technology (EdTech) Startup',
-    },
-    points: {
-      id: [
-        'Memimpin pengembangan platform pembelajaran online.',
-        'Membuat dan memberikan kursus lengkap: "Membangun Website Donasi Online dengan Laravel".',
-        'Mengadakan dan mempresentasikan sesi mini-class tentang topik Laravel.',
-      ],
-      en: [
-        'Led the development of an online learning platform.',
-        'Created and delivered a full course: "Membangun Website Donasi Online dengan Laravel".',
-        'Hosted and presented mini-class sessions on Laravel topics.',
-      ],
-    },
-  },
-  {
-    title: 'Freelance Web Developer',
-    company: 'The New You Institute (TNYI)',
-    period: 'Jan 2021 – Apr 2022',
-    logo: '/img/logo/tnyi.png',
+    company: 'The New You Institute',
     companyDesc: {
       id: 'Perusahaan Pengembangan Budaya & Kepemimpinan',
       en: 'Culture & Leadership Development Company',
     },
-    points: {
-      id: [
-        'Mengembangkan platform Learning Management System (LMS).',
-        'Berkolaborasi dengan tim pengembang terdistribusi.',
-        'Memberikan fitur frontend dan backend menggunakan Laravel.',
-      ],
-      en: [
-        'Developed a Learning Management System (LMS) platform.',
-        'Collaborated with a distributed development team.',
-        'Delivered both frontend and backend features using Laravel.',
-      ],
+    period: {
+      id: 'Desember 2021 – Juli 2024 (2 tahun 8 bulan)',
+      en: 'Dec 2021 – Jul 2024 (2 yrs 8 mos)',
     },
+    location: {
+      id: 'Banjarmasin (Remote)',
+      en: 'Banjarmasin (Remote)',
+    },
+    logo: '/img/logo/tnyi.png',
+    roles: [
+      {
+        title: 'Web Developer (Part-Time)',
+        period: {
+          id: 'Desember 2021 – Juli 2024 · 2 tahun 8 bulan',
+          en: 'Dec 2021 – Jul 2024 · 2 yrs 8 mos',
+        },
+        points: {
+          id: [
+            'Mengembangkan dan memelihara platform Learning Management System (TNYI LMS) menggunakan Laravel dan Bootstrap.',
+          ],
+          en: [
+            'Developed and maintained the Learning Management System (TNYI LMS) platform using Laravel and Bootstrap.',
+          ],
+        },
+      },
+    ],
   },
   {
-    title: 'Web Developer',
-    company: 'Digitaliz',
-    period: 'Oct 2019 – Oct 2021',
-    logo: '/img/logo/digitaliz.png',
+    company: 'Kemendikbud RI',
     companyDesc: {
-      id: 'Digital Support Organization untuk Yayasan Hasnur Centre',
-      en: 'Digital Support Organization for Yayasan Hasnur Centre',
+      id: 'Program Magang & Studi Independen Bersertifikat (MSIB)',
+      en: 'Certified Internship & Independent Study Program (MSIB)',
     },
-    points: {
-      id: [
-        'Mengembangkan sistem berbasis web untuk berbagai unit di bawah Yayasan Hasnur Centre.',
-        'Berkontribusi dalam pengembangan platform guruinovatif.id.',
-        'Dianugerahi Best Employee of the Year 2021.',
-      ],
-      en: [
-        'Developed web-based systems for multiple units under Yayasan Hasnur Centre.',
-        'Contributed to the development of guruinovatif.id platform.',
-        'Awarded Best Employee of the Year 2021.',
-      ],
+    period: {
+      id: '2021 – 2024 (4 tahun)',
+      en: '2021 – 2024 (4 yrs)',
     },
+    logo: '/img/logo/msib.jpeg',
+    roles: [
+      {
+        title: 'Mentor Program MSIB',
+        period: {
+          id: '2021 – 2024 · Batch 1 – 6',
+          en: '2021 – 2024 · Batch 1 – 6',
+        },
+        points: {
+          id: [
+            'Membimbing mahasiswa peserta Program Web Developer MSIB angkatan (batch) 1 hingga 6 melalui pelatihan praktis dan lokakarya.',
+            'Memberikan umpan balik personal untuk menjembatani kesenjangan keterampilan industri dan mempersiapkan peserta menuju dunia kerja.',
+          ],
+          en: [
+            'Mentored university students in the MSIB Web Developer Program from Batch 1 through Batch 6 via hands-on training and workshops.',
+            'Provided personalized feedback to bridge industry skill gaps and prepare participants for engineering careers.',
+          ],
+        },
+      },
+    ],
+  },
+]
+
+export const AWARDS: Award[] = [
+  {
+    title: {
+      id: 'Best Employee 2021',
+      en: 'Best Employee 2021',
+    },
+    issuer: 'Yayasan Hasnur Centre',
+    year: '2021',
   },
 ]
 

@@ -132,6 +132,7 @@ export const id: TranslationSchema = {
     title: 'Pengalaman Kerja',
     subtitle: 'Perjalanan profesional saya dalam membangun sistem dan memimpin tim.',
     presentLabel: 'Saat Ini',
+    awardsBadge: 'PENGHARGAAN',
   },
   projects: {
     badge: 'STUDI KASUS',
