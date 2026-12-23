@@ -578,7 +578,7 @@ export const PROJECTS: Project[] = [
     year: '2025',
     stack: ['Laravel', 'Alpine.js', 'Tailwind'],
     url: 'https://bba.indahmedikaindonesia.co.id/',
-    image: '',
+    image: '/img/projects/bba.webp',
     problem: {
       id: 'Para praktisi dan pemilik apotek membutuhkan platform belajar terstruktur untuk meningkatkan keterampilan bisnis, manajemen operasional, dan karir di industri farmasi.',
       en: 'Pharmacy practitioners and owners needed a structured learning platform to grow their business, operational management, and career skills.',
@@ -670,7 +670,7 @@ export const PROJECTS: Project[] = [
     year: '2024',
     stack: ['Laravel', 'Vue', 'MySQL', 'Tailwind'],
     url: 'https://guruinovatif.id/',
-    image: '',
+    image: '/img/projects/guruinovatif.webp',
     problem: {
       id: 'Platform pembelajaran guru berskala nasional membutuhkan transformasi arsitektur dari versi 2.0 ke 3.0 agar mampu menampung lonjakan trafik, sertifikasi otomatis, dan manajemen sekolah.',
       en: 'A nationwide teacher learning platform required an architectural transformation from v2.0 to v3.0 to handle traffic growth, automated certification, and school management.',
