@@ -90,34 +90,34 @@ export const en: TranslationSchema = {
   },
   aiWorkflow: {
     badge: 'AI-Assisted Productivity',
-    titlePrefix: 'Boost Engineering ',
-    titleHighlight: 'Productivity ',
-    titleSuffix: 'with AI.',
+    titlePrefix: 'Work Smarter & Faster ',
+    titleHighlight: 'with AI',
+    titleSuffix: '.',
     subtitle:
-      'I leverage AI as a productivity multiplier in my daily workflow—accelerating research, boilerplate generation, debugging, and documentation while keeping full engineering control.',
+      'I use AI as a daily coding partner—helping speed up research, repetitive boilerplate, debugging, and documentation while keeping full control over the final code.',
     cards: {
-      productivity: { title: 'Productivity', desc: 'Tasks completed 2x faster.' },
-      cleanCode: { title: 'Clean Code', desc: 'Style and documentation consistency.' },
-      fastLearner: { title: 'Fast Learner', desc: 'Adopt new tech in hours.' },
+      productivity: { title: 'Faster Delivery', desc: 'Spend less time on repetitive tasks.' },
+      cleanCode: { title: 'Consistent Docs', desc: 'Cleaner structure and documentation.' },
+      fastLearner: { title: 'Quick Exploration', desc: 'Pick up new tools and APIs faster.' },
     },
-    principlesBadge: 'Human-in-the-Loop Principles',
+    principlesBadge: 'Quality Control & Testing',
     principlesQuote:
-      'AI generates suggestions, but the Engineer holds full control. I never trust 100% without rigorous verification.',
+      'AI accelerates implementation, while disciplined quality control and testing ensure the system is actually reliable.',
     pillars: {
       security: {
-        title: 'Security',
-        desc: 'Ensuring code is free from security vulnerabilities, injections, and credential leaks.',
+        title: 'Security Checks',
+        desc: 'Make sure there are no vulnerabilities, injection risks, or leaked secrets.',
       },
       bestPractice: {
-        title: 'Best Practice',
-        desc: 'Validating that DRY, SOLID, and Clean Architecture principles are strictly maintained.',
+        title: 'Code Quality',
+        desc: 'Keep the architecture clean, readable, and easy to maintain.',
       },
       optimization: {
-        title: 'Optimization',
-        desc: 'Auditing database queries, frontend performance, and algorithm logic efficiency.',
+        title: 'Performance',
+        desc: 'Check database queries, app speed, and logic efficiency.',
       },
     },
-    footerNote: 'Always performing manual Code Reviews on every line of AI-generated code.',
+    footerNote: 'Focused on strict quality control, testing, and real-world edge cases before shipping.',
   },
   activities: {
     badge: 'BEYOND THE CODE',

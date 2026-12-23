@@ -89,35 +89,35 @@ export const id: TranslationSchema = {
     },
   },
   aiWorkflow: {
-    badge: 'Produktivitas Berbasis AI',
-    titlePrefix: 'Tingkatkan ',
-    titleHighlight: 'Produktivitas ',
-    titleSuffix: 'Engineering dengan AI.',
+    badge: 'Produktivitas dengan AI',
+    titlePrefix: 'Bekerja Lebih Cepat & Rapi ',
+    titleHighlight: 'dengan AI',
+    titleSuffix: '.',
     subtitle:
-      'Saya memanfaatkan AI sebagai akselerator produktivitas dalam workflow harian—mempercepat riset, pembuatan boilerplate, debugging, hingga dokumentasi tanpa melepas kendali penuh sebagai engineer.',
+      'Saya memakai AI sebagai partner kerja harian—membantu mempercepat riset, penulisan kode berulang, debugging, dan dokumentasi, sementara kendali penuh tetap di tangan saya.',
     cards: {
-      productivity: { title: 'Produktivitas', desc: 'Penyelesaian tugas 2x lebih cepat.' },
-      cleanCode: { title: 'Kode Rapi', desc: 'Konsistensi gaya dan dokumentasi.' },
-      fastLearner: { title: 'Pembelajar Cepat', desc: 'Adopsi teknologi baru dalam hitungan jam.' },
+      productivity: { title: 'Eksekusi Lebih Cepat', desc: 'Hemat waktu untuk tugas yang berulang.' },
+      cleanCode: { title: 'Kode & Dokumen Rapi', desc: 'Struktur dan dokumentasi lebih konsisten.' },
+      fastLearner: { title: 'Eksplorasi Cepat', desc: 'Lebih cepat memahami API atau tools baru.' },
     },
-    principlesBadge: 'Prinsip Anti-Blind-Trust',
+    principlesBadge: 'Quality Control & Testing',
     principlesQuote:
-      'AI menghasilkan saran, tapi Engineer yang memegang kendali penuh. Saya tidak pernah percaya 100% tanpa verifikasi ketat.',
+      'AI mempercepat implementasi, sementara quality control dan testing yang disiplin memastikan sistem benar-benar andal.',
     pillars: {
       security: {
-        title: 'Keamanan (Security)',
-        desc: 'Memastikan kode bebas dari celah keamanan, injeksi, dan kebocoran kredensial.',
+        title: 'Cek Keamanan',
+        desc: 'Memastikan tidak ada celah keamanan, injeksi, atau data sensitif bocor.',
       },
       bestPractice: {
-        title: 'Best Practice',
-        desc: 'Memvalidasi prinsip DRY, SOLID, dan Clean Architecture tetap terjaga dengan baik.',
+        title: 'Kualitas Kode',
+        desc: 'Menjaga struktur kode tetap rapi, jelas, dan mudah dirawat tim.',
       },
       optimization: {
-        title: 'Optimasi (Optimization)',
-        desc: 'Melakukan audit pada query database, performa frontend, dan efisiensi logika algoritma.',
+        title: 'Performa',
+        desc: 'Memeriksa efisiensi query database, kecepatan web, dan alur logika.',
       },
     },
-    footerNote: 'Selalu melakukan Code Review manual pada setiap baris kode hasil AI.',
+    footerNote: 'Fokus pada quality control, testing, dan pengujian skenario nyata sebelum rilis.',
   },
   activities: {
     badge: 'DI LUAR DUNIA CODING',
