@@ -111,10 +111,8 @@ useSeoMeta({
       </div>
     </section>
 
-    <LandingProjects
+    <ProjectsGrid
       :projects="filteredProjects"
-      :show-header="false"
-      compact
       @select="selectedProject = $event"
     />
     <LandingCta :contact="contact" />

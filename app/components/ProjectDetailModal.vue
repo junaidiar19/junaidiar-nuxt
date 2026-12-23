@@ -48,9 +48,9 @@ onBeforeUnmount(() => {
         :aria-label="project.title"
         class="fixed inset-0 z-[120] flex items-stretch sm:items-center justify-center p-0 sm:p-6 overflow-hidden"
       >
-        <!-- Backdrop (no blur for smooth scrolling) -->
+        <!-- Backdrop -->
         <div
-          class="modal-backdrop fixed inset-0 bg-brand-ink/60"
+          class="modal-backdrop fixed inset-0 bg-brand-ink/60 backdrop-blur-sm"
           aria-hidden="true"
           @click="emit('close')"
         ></div>
