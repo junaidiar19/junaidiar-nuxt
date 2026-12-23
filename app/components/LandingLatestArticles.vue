@@ -69,7 +69,7 @@ const { t } = useLang()
               </span>
             </div>
 
-            <h3 class="text-xl font-black text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
+            <h3 class="text-xl font-bold text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
               {{ article.title }}
             </h3>
             <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-3 mb-8">

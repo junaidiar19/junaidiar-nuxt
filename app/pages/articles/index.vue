@@ -11,17 +11,21 @@ const selectedCategory = ref('ALL')
 const sortOrder = ref<'desc' | 'asc'>('desc')
 const currentPage = ref(1)
 
-const { data: articles } = await useAsyncData(
+const { data: rawArticles } = await useAsyncData(
   'all-articles',
   () =>
     queryCollection('articles')
-      .select('path', 'title', 'description', 'category', 'tags', 'date', 'readTime', 'published')
+      .select('path', 'title', 'description', 'category', 'tags', 'date', 'readTime', 'lang', 'translationKey', 'published')
       .where('published', '=', true)
       .order('date', 'DESC')
       .all(),
   {
     getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
   },
+)
+
+const articles = computed(() =>
+  (rawArticles.value ?? []).filter(a => (a.lang ?? 'id') === lang.value),
 )
 
 const categories = computed(() => {
@@ -86,7 +90,7 @@ const visiblePages = computed<(number | '...')[]>(() => {
   return pages
 })
 
-watch([searchQuery, selectedCategory, sortOrder], () => {
+watch([searchQuery, selectedCategory, sortOrder, lang], () => {
   currentPage.value = 1
 })
 
@@ -178,7 +182,7 @@ usePageSeo({
                 </span>
               </div>
 
-              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight mb-3 group-hover:text-brand-accent transition-colors">
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight mb-3 group-hover:text-brand-accent transition-colors">
                 {{ featuredArticle.title }}
               </h2>
               <p class="text-white/80 text-sm sm:text-base leading-relaxed">
@@ -213,7 +217,7 @@ usePageSeo({
                 <span class="text-[11px] font-semibold text-brand-ink-muted">{{ article.readTime }}</span>
               </div>
 
-              <h2 class="text-xl font-black text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
+              <h2 class="text-xl font-bold text-brand-ink mb-3 tracking-tight leading-snug group-hover:text-brand-primary transition-colors">
                 {{ article.title }}
               </h2>
               <p class="text-brand-ink-muted text-sm leading-relaxed line-clamp-3 mb-4">

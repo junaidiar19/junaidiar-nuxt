@@ -1,0 +1,56 @@
+<svg viewBox="0 0 900 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="360" rx="24" fill="#F5F8FC"/>
+  <text x="450" y="44" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Laravel Defense-in-Depth Request Lifecycle</text>
+  <text x="450" y="66" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#475569">Setiap layer menyaring request sebelum menyentuh database</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="110" width="145" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="112" cy="146" r="18" fill="#1E3A8A"/>
+  <text x="112" y="151" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">1</text>
+  <text x="112" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Rate Limiter</text>
+  <text x="112" y="206" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Cegah brute force</text>
+  <text x="112" y="222" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">&amp; spam request</text>
+
+  <path d="M192 185H214" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="212,179 222,185 212,191" fill="#1E3A8A"/>
+
+  <!-- Step 2 -->
+  <rect x="225" y="110" width="145" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="297" cy="146" r="18" fill="#1E3A8A"/>
+  <text x="297" y="151" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">2</text>
+  <text x="297" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Auth &amp; CSRF</text>
+  <text x="297" y="206" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Validasi sesi &amp;</text>
+  <text x="297" y="222" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">asal request</text>
+
+  <path d="M377 185H399" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="397,179 407,185 397,191" fill="#1E3A8A"/>
+
+  <!-- Step 3 -->
+  <rect x="410" y="110" width="145" height="150" rx="18" fill="#1E3A8A"/>
+  <circle cx="482" cy="146" r="18" fill="#F5C947"/>
+  <text x="482" y="151" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">3</text>
+  <text x="482" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Policy / Gate</text>
+  <text x="482" y="206" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#E2E8F0">Cek kepemilikan</text>
+  <text x="482" y="222" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#E2E8F0">data (anti-IDOR)</text>
+
+  <path d="M562 185H584" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="582,179 592,185 582,191" fill="#1E3A8A"/>
+
+  <!-- Step 4 -->
+  <rect x="595" y="110" width="145" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="667" cy="146" r="18" fill="#1E3A8A"/>
+  <text x="667" y="151" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">4</text>
+  <text x="667" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">FormRequest</text>
+  <text x="667" y="206" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Whitelist field &amp;</text>
+  <text x="667" y="222" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">validasi tipe</text>
+
+  <path d="M747 185H769" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="767,179 777,185 767,191" fill="#1E3A8A"/>
+
+  <!-- DB -->
+  <rect x="780" y="132" width="82" height="106" rx="16" fill="#0F172A"/>
+  <text x="821" y="180" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#F5C947">DB</text>
+  <text x="821" y="200" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#CBD5E1">Aman</text>
+
+  <text x="450" y="318" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#64748B">Request yang gagal di salah satu layer langsung ditolak (401 / 403 / 422 / 429)</text>
+</svg>

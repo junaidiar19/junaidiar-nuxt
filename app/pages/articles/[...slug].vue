@@ -31,7 +31,7 @@ const { data: allArticles } = await useAsyncData(
   'article-nav-list',
   () =>
     queryCollection('articles')
-      .select('path', 'title', 'category', 'readTime', 'date')
+      .select('path', 'title', 'category', 'readTime', 'date', 'lang', 'translationKey')
       .where('published', '=', true)
       .order('date', 'DESC')
       .all(),
@@ -40,20 +40,34 @@ const { data: allArticles } = await useAsyncData(
   },
 )
 
-const currentIndex = computed(() =>
-  (allArticles.value ?? []).findIndex(item => item.path === route.path),
-)
-
-const prevArticle = computed(() => {
-  const list = allArticles.value ?? []
-  return currentIndex.value > 0 ? list[currentIndex.value - 1] : null
+const sameLangArticles = computed(() => {
+  const currentLang = article.value?.lang ?? 'id'
+  return (allArticles.value ?? []).filter(item => (item.lang ?? 'id') === currentLang)
 })
 
-const nextArticle = computed(() => {
-  const list = allArticles.value ?? []
-  return currentIndex.value >= 0 && currentIndex.value < list.length - 1
-    ? list[currentIndex.value + 1]
-    : null
+const currentIndex = computed(() =>
+  sameLangArticles.value.findIndex(item => item.path === route.path),
+)
+
+const prevArticle = computed(() =>
+  currentIndex.value > 0 ? sameLangArticles.value[currentIndex.value - 1] : null,
+)
+
+const nextArticle = computed(() =>
+  currentIndex.value >= 0 && currentIndex.value < sameLangArticles.value.length - 1
+    ? sameLangArticles.value[currentIndex.value + 1]
+    : null,
+)
+
+watch(lang, async (newLang) => {
+  const tKey = article.value?.translationKey
+  if (!tKey || (article.value?.lang ?? 'id') === newLang) return
+  const target = (allArticles.value ?? []).find(
+    item => item.translationKey === tKey && (item.lang ?? 'id') === newLang,
+  )
+  if (target?.path && target.path !== route.path) {
+    await navigateTo(target.path)
+  }
 })
 
 const tocLinks = computed<TocLink[]>(() => {
@@ -353,6 +367,7 @@ usePageSeo({
   font-size: 1.075rem;
   line-height: 1.85;
   color: rgba(22, 27, 24, 0.86);
+  margin-bottom: 1.25rem;
 }
 
 .article-prose :deep(strong) {
@@ -377,6 +392,8 @@ usePageSeo({
 .article-prose :deep(ul),
 .article-prose :deep(ol) {
   padding-left: 1.5rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .article-prose :deep(ul) {
@@ -399,28 +416,42 @@ usePageSeo({
 }
 
 .article-prose :deep(pre) {
-  background-color: var(--color-brand-primary);
-  color: #f8fafc;
-  padding: 1.35rem 1.5rem;
-  border-radius: 1.25rem;
+  background-color: #282c34;
+  color: #abb2bf;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.7;
-  box-shadow: 0 12px 30px rgba(17, 57, 45, 0.1);
+  margin-top: 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.article-prose :deep(pre code) {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .article-prose :deep(code) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.88em;
+  font-style: normal;
 }
 
 .article-prose :deep(:not(pre) > code) {
-  background-color: #ffffff;
+  background-color: #f1f5f9;
   color: var(--color-brand-primary);
-  padding: 0.15rem 0.45rem;
-  border-radius: 0.45rem;
+  padding: 0.15rem 0.42rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(17, 57, 45, 0.06);
+  font-size: 0.85em;
+  font-style: normal;
 }
 
 .article-prose :deep(blockquote) {
@@ -428,6 +459,8 @@ usePageSeo({
   border-left: 4px solid var(--color-brand-accent);
   border-radius: 0 1rem 1rem 0;
   padding: 1.15rem 1.4rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
   font-family: 'Instrument Serif', serif;
   font-size: 1.28rem;
   font-style: italic;

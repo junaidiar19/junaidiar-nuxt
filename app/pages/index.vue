@@ -1,18 +1,23 @@
 <script setup lang="ts">
-const { t } = useLang()
+const { lang, t } = useLang()
 const { contact, yearsOfExperience, projects } = usePortfolio()
 
-const { data: latestArticles } = await useAsyncData(
+const { data: allPublishedArticles } = await useAsyncData(
   'home-latest-articles',
   () =>
     queryCollection('articles')
       .where('published', '=', true)
       .order('date', 'DESC')
-      .limit(3)
       .all(),
   {
     getCachedData: (key, nuxtApp) => nuxtApp.payload.data[key] ?? nuxtApp.static.data[key],
   },
+)
+
+const latestArticles = computed(() =>
+  (allPublishedArticles.value ?? [])
+    .filter(a => (a.lang ?? 'id') === lang.value)
+    .slice(0, 3),
 )
 
 const featuredProjects = computed(() => projects.filter(p => p.featured).slice(0, 3))

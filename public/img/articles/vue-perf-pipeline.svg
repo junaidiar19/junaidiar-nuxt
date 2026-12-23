@@ -1,0 +1,28 @@
+<svg viewBox="0 0 900 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="330" rx="24" fill="#F5F8FC"/>
+  <text x="450" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Vue 3 &amp; Nuxt Performance Optimization Pillars</text>
+
+  <rect x="44" y="84" width="250" height="196" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="66" y="106" width="110" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="121" y="122" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#1E3A8A">1. BUNDLE SIZE</text>
+  <text x="66" y="158" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Lazy Load Komponen</text>
+  <text x="66" y="182" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Gunakan defineAsyncComponent</text>
+  <text x="66" y="200" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">untuk modal, chart, atau editor</text>
+  <text x="66" y="218" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">yang tidak langsung tampil.</text>
+
+  <rect x="325" y="84" width="250" height="196" rx="18" fill="#1E3A8A"/>
+  <rect x="347" y="106" width="120" height="24" rx="12" fill="#F5C947"/>
+  <text x="407" y="122" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#0F172A">2. REACTIVITY</text>
+  <text x="347" y="158" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Computed &amp; shallowRef</text>
+  <text x="347" y="182" font-family="-apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">Andalkan cache computed()</text>
+  <text x="347" y="200" font-family="-apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">dan shallowRef untuk list</text>
+  <text x="347" y="218" font-family="-apple-system, sans-serif" font-size="11.5" fill="#E2E8F0">data besar agar anti-lag.</text>
+
+  <rect x="606" y="84" width="250" height="196" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="628" y="106" width="115" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="685" y="122" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#1E3A8A">3. ASSETS &amp; UX</text>
+  <text x="628" y="158" font-family="-apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">WebP &amp; Debounce</text>
+  <text x="628" y="182" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Lazy load gambar WebP dan</text>
+  <text x="628" y="200" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">debounce input search agar</text>
+  <text x="628" y="218" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">request API tidak banjir.</text>
+</svg>

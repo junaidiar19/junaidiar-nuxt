@@ -1,0 +1,35 @@
+<svg viewBox="0 0 900 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="340" rx="24" fill="#F5F8FC"/>
+  <text x="450" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Clean Laravel Layering (Skinny Controller Pattern)</text>
+
+  <rect x="45" y="96" width="175" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="132" y="140" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1E3A8A">FormRequest</text>
+  <text x="132" y="168" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Validasi input &amp;</text>
+  <text x="132" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">otorisasi awal</text>
+
+  <path d="M228 171H254" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="252,165 262,171 252,177" fill="#1E3A8A"/>
+
+  <rect x="265" y="96" width="175" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="352" y="140" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1E3A8A">Controller</text>
+  <text x="352" y="168" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Terima request &amp;</text>
+  <text x="352" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">panggil Action</text>
+
+  <path d="M448 171H474" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="472,165 482,171 472,177" fill="#1E3A8A"/>
+
+  <rect x="485" y="96" width="175" height="150" rx="18" fill="#1E3A8A"/>
+  <text x="572" y="140" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#F5C947">Action / Service</text>
+  <text x="572" y="168" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#FFFFFF">Business logic +</text>
+  <text x="572" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#FFFFFF">DB::transaction</text>
+
+  <path d="M668 171H694" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="692,165 702,171 692,177" fill="#1E3A8A"/>
+
+  <rect x="705" y="96" width="150" height="150" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="780" y="140" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#0F172A">API Resource</text>
+  <text x="780" y="168" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Format response</text>
+  <text x="780" y="186" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">yang konsisten</text>
+
+  <text x="450" y="294" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" font-weight="600" fill="#475569">Setiap class punya satu tanggung jawab jelas — mudah di-test dan dipakai ulang di Web, API, maupun Queue Job</text>
+</svg>

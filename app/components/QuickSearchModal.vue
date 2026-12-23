@@ -19,7 +19,7 @@ const { data: articles } = await useAsyncData(
   'quick-search-articles',
   () =>
     queryCollection('articles')
-      .select('path', 'title', 'category', 'readTime', 'date')
+      .select('path', 'title', 'category', 'readTime', 'date', 'lang')
       .where('published', '=', true)
       .order('date', 'DESC')
       .all(),
@@ -65,7 +65,9 @@ const allItems = computed<SearchItem[]>(() => {
     icon: 'fa-solid fa-layer-group',
   }))
 
-  const articleItems: SearchItem[] = (articles.value ?? []).map(a => ({
+  const articleItems: SearchItem[] = (articles.value ?? [])
+    .filter(a => (a.lang ?? 'id') === lang.value)
+    .map(a => ({
     id: `art-${a.path}`,
     group: lang.value === 'id' ? 'Artikel' : 'Articles',
     title: a.title,

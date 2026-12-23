@@ -14,6 +14,16 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/image',
   ],
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          theme: 'one-dark-pro',
+          langs: ['php', 'vue', 'ts', 'js', 'json', 'bash', 'sql', 'html', 'css', 'yaml', 'markdown'],
+        },
+      },
+    },
+  },
   image: {
     provider: 'none',
   },

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 900 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="330" rx="24" fill="#F5F8FC"/>
+  <text x="450" y="42" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="800" fill="#0F172A">Vue 3 Composable &amp; Component Separation</text>
+
+  <rect x="60" y="88" width="220" height="175" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="170" y="128" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1E3A8A">Component (.vue)</text>
+  <text x="170" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Fokus pada tampilan UI,</text>
+  <text x="170" y="176" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Props &amp; Emits yang jelas</text>
+  <text x="170" y="194" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">tanpa logika bisnis berat</text>
+
+  <path d="M290 175H330" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="328,169 338,175 328,181" fill="#1E3A8A"/>
+
+  <rect x="340" y="88" width="220" height="175" rx="18" fill="#1E3A8A"/>
+  <text x="450" y="128" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#F5C947">Composable (use*.ts)</text>
+  <text x="450" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#FFFFFF">State reaktif (ref/computed),</text>
+  <text x="450" y="176" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#FFFFFF">fetch API, &amp; lifecycle</text>
+  <text x="450" y="194" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#FFFFFF">yang bisa dipakai ulang</text>
+
+  <path d="M570 175H610" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="608,169 618,175 608,181" fill="#1E3A8A"/>
+
+  <rect x="620" y="88" width="220" height="175" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="730" y="128" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#0F172A">Pure Utils (.ts)</text>
+  <text x="730" y="158" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">Fungsi murni (format,</text>
+  <text x="730" y="176" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">kalkulasi, validasi) yang</text>
+  <text x="730" y="194" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" fill="#475569">mudah di-unit test</text>
+</svg>
