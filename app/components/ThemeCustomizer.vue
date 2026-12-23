@@ -10,8 +10,13 @@ const {
   resetAll,
 } = useThemeCustomizer()
 
+const route = useRoute()
 const isOpen = ref(false)
 const containerRef = ref<HTMLElement | null>(null)
+
+watch(() => route.fullPath, () => {
+  isOpen.value = false
+})
 
 const handleClickOutside = (e: MouseEvent) => {
   if (isOpen.value && containerRef.value && !containerRef.value.contains(e.target as Node)) {
@@ -64,7 +69,7 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="isOpen"
-        class="fixed sm:absolute right-4 sm:right-0 top-16 sm:top-full sm:mt-3 w-[calc(100vw-2rem)] sm:w-80 max-w-sm bg-white rounded-[24px] p-5 shadow-[0_20px_50px_rgba(17,57,45,0.18)] border border-black/5 space-y-5 z-[120]"
+        class="fixed sm:absolute right-4 sm:right-0 top-[4.75rem] sm:top-full sm:mt-3 w-[calc(100vw-2rem)] sm:w-80 max-w-sm max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain bg-white rounded-[24px] p-5 shadow-[0_20px_50px_rgba(17,57,45,0.18)] border border-black/5 space-y-5 z-[120]"
       >
         <!-- Header -->
         <div class="flex items-center justify-between">

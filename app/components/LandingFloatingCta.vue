@@ -42,7 +42,7 @@ onUnmounted(() => {
   >
     <div
       v-if="show"
-      class="fixed bottom-8 right-6 z-[100] lg:hidden"
+      class="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-4 sm:bottom-8 sm:right-6 z-40 lg:hidden"
       :class="{ 'translate-y-0 opacity-100': visible, 'translate-y-20 opacity-0': !visible }"
       style="transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"
     >

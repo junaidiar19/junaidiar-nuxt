@@ -14,6 +14,11 @@ const handleScroll = () => {
   scrolled.value = window.scrollY > 24
 }
 
+const openQuickSearch = () => {
+  mobileMenuOpen.value = false
+  quickSearchOpen.value = true
+}
+
 const handleKeydown = (event: KeyboardEvent) => {
   if ((event.metaKey || event.ctrlKey) && event.key === '/') {
     event.preventDefault()
@@ -51,12 +56,18 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed top-0 inset-x-0 z-50 transition-[padding,background-color,box-shadow] duration-200"
-    :class="scrolled ? 'bg-brand-surface/95 py-3 shadow-[0_8px_30px_rgba(22,27,24,0.06)]' : 'bg-transparent py-5'"
+    class="fixed top-0 inset-x-0 z-[60] transition-[padding,background-color,box-shadow] duration-200"
+    :class="
+      mobileMenuOpen
+        ? 'bg-brand-surface py-3'
+        : scrolled
+          ? 'bg-brand-surface/95 backdrop-blur-md py-3 shadow-[0_8px_30px_rgba(22,27,24,0.06)]'
+          : 'bg-transparent py-4 sm:py-5'
+    "
   >
-    <nav aria-label="Primary" class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <nav aria-label="Primary" class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
       <!-- Brand Logo -->
-      <NuxtLink to="/" class="relative z-[100]">
+      <NuxtLink to="/" class="relative z-[100] shrink-0" @click="mobileMenuOpen = false">
         <BrandLogo />
       </NuxtLink>
 
@@ -82,13 +93,13 @@ onUnmounted(() => {
       </div>
 
       <!-- Unified Utility Capsule, Pill CTA & Mobile Trigger -->
-      <div class="flex items-center space-x-2.5 relative z-[100]">
+      <div class="flex items-center space-x-1.5 sm:space-x-2.5 relative z-[100] shrink-0">
         <div class="inline-flex items-center h-10 p-1 rounded-full bg-white/85 shadow-2xs gap-0.5">
           <button
             type="button"
             aria-label="Quick Search (Ctrl+/)"
             class="inline-flex items-center space-x-1.5 px-2.5 h-8 rounded-full hover:bg-brand-surface text-brand-ink-muted hover:text-brand-primary transition-colors cursor-pointer"
-            @click="quickSearchOpen = true"
+            @click="openQuickSearch"
           >
             <i class="fa-solid fa-magnifying-glass text-xs"></i>
             <span class="hidden md:inline text-[10px] font-bold text-brand-ink-muted/80 bg-brand-surface px-1.5 py-0.5 rounded">
@@ -133,12 +144,22 @@ onUnmounted(() => {
           type="button"
           :aria-label="t.nav.toggleMenu"
           :aria-expanded="mobileMenuOpen"
-          class="lg:hidden w-10 h-10 rounded-full bg-white/90 shadow-sm flex flex-col items-center justify-center space-y-1.5"
+          aria-controls="mobile-nav-menu"
+          class="lg:hidden relative w-10 h-10 rounded-full bg-white/90 shadow-sm flex items-center justify-center cursor-pointer shrink-0"
           @click="mobileMenuOpen = !mobileMenuOpen"
         >
-          <span class="w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300" :class="mobileMenuOpen ? 'rotate-45 translate-y-2' : ''"></span>
-          <span class="w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300" :class="mobileMenuOpen ? 'opacity-0' : ''"></span>
-          <span class="w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300" :class="mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''"></span>
+          <span
+            class="absolute w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300"
+            :class="mobileMenuOpen ? 'rotate-45 translate-y-0' : '-translate-y-[6px]'"
+          ></span>
+          <span
+            class="absolute w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300"
+            :class="mobileMenuOpen ? 'opacity-0 scale-x-0' : 'opacity-100'"
+          ></span>
+          <span
+            class="absolute w-5 h-0.5 bg-brand-ink rounded-full transition-all duration-300"
+            :class="mobileMenuOpen ? '-rotate-45 translate-y-0' : 'translate-y-[6px]'"
+          ></span>
         </button>
       </div>
     </nav>
@@ -146,70 +167,87 @@ onUnmounted(() => {
     <!-- Mobile Menu Overlay -->
     <Transition
       enter-active-class="transition ease-out duration-300"
-      enter-from-class="opacity-0 -translate-y-6"
+      enter-from-class="opacity-0 -translate-y-4"
       enter-to-class="opacity-100 translate-y-0"
       leave-active-class="transition ease-in duration-200"
       leave-from-class="opacity-100 translate-y-0"
-      leave-to-class="opacity-0 -translate-y-6"
+      leave-to-class="opacity-0 -translate-y-4"
     >
       <div
         v-if="mobileMenuOpen"
-        class="fixed inset-0 min-h-screen w-full bg-brand-surface z-[80] flex flex-col justify-between pt-24 pb-10 px-6 lg:hidden overflow-y-auto"
+        id="mobile-nav-menu"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="t.nav.toggleMenu"
+        class="fixed inset-0 h-dvh w-full bg-brand-surface z-[80] flex flex-col pt-16 sm:pt-20 lg:hidden"
       >
-        <!-- Navigation Items -->
-        <div class="flex flex-col space-y-2 max-w-md w-full mx-auto">
-          <NuxtLink
-            v-for="(item, index) in t.nav.items"
-            :key="item.to"
-            :to="item.to"
-            class="flex items-center justify-between px-5 py-3.5 rounded-2xl transition-all"
-            :class="
-              isActiveRoute(item.to)
-                ? 'bg-brand-primary text-white shadow-sm'
-                : 'text-brand-ink hover:bg-white/80'
-            "
-            @click="mobileMenuOpen = false"
-          >
-            <span class="flex items-center space-x-3.5">
-              <span
-                class="text-xs font-bold"
-                :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted'"
-              >
-                {{ String(index + 1).padStart(2, '0') }}
+        <div class="flex-1 overflow-y-auto overscroll-contain flex flex-col justify-between pt-4 pb-[max(2rem,env(safe-area-inset-bottom))] px-4 sm:px-6">
+          <!-- Navigation Items -->
+          <div class="flex flex-col space-y-1.5 sm:space-y-2 max-w-md w-full mx-auto">
+            <NuxtLink
+              v-for="(item, index) in t.nav.items"
+              :key="item.to"
+              :to="item.to"
+              class="flex items-center justify-between px-5 py-3 sm:py-3.5 rounded-2xl transition-all"
+              :class="
+                isActiveRoute(item.to)
+                  ? 'bg-brand-primary text-white shadow-sm'
+                  : 'text-brand-ink hover:bg-white/80'
+              "
+              @click="mobileMenuOpen = false"
+            >
+              <span class="flex items-center space-x-3.5">
+                <span
+                  class="text-xs font-bold"
+                  :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted'"
+                >
+                  {{ String(index + 1).padStart(2, '0') }}
+                </span>
+                <span class="text-lg font-black tracking-tight">{{ item.label }}</span>
               </span>
-              <span class="text-lg font-black tracking-tight">{{ item.label }}</span>
-            </span>
-            <i
-              class="fa-solid fa-arrow-right text-xs"
-              :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted/40'"
-            ></i>
-          </NuxtLink>
-        </div>
+              <i
+                class="fa-solid fa-arrow-right text-xs"
+                :class="isActiveRoute(item.to) ? 'text-brand-accent' : 'text-brand-ink-muted/40'"
+              ></i>
+            </NuxtLink>
+          </div>
 
-        <!-- Bottom Bar: Language Switcher + CTA -->
-        <div class="max-w-md w-full mx-auto pt-8 flex flex-col gap-4">
-          <div class="flex items-center justify-between bg-white rounded-2xl p-3 shadow-xs">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ink-muted pl-2">
-              Language
-            </span>
-            <div class="flex items-center space-x-1 bg-brand-surface-muted p-1 rounded-full">
-              <button
-                type="button"
-                :class="lang === 'id' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-                class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all"
-                @click="setLang('id')"
-              >
-                {{ t.nav.langId }}
-              </button>
-              <button
-                type="button"
-                :class="lang === 'en' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-                class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all"
-                @click="setLang('en')"
-              >
-                {{ t.nav.langEn }}
-              </button>
+          <!-- Bottom Bar: Language Switcher + CTA -->
+          <div class="max-w-md w-full mx-auto pt-6 flex flex-col gap-3">
+            <div class="flex sm:hidden items-center justify-between bg-white rounded-2xl p-3 shadow-xs">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ink-muted pl-2">
+                {{ lang === 'id' ? 'Bahasa' : 'Language' }}
+              </span>
+              <div class="flex items-center space-x-1 bg-brand-surface-muted p-1 rounded-full">
+                <button
+                  type="button"
+                  :class="lang === 'id' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
+                  class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                  @click="setLang('id')"
+                >
+                  {{ t.nav.langId }}
+                </button>
+                <button
+                  type="button"
+                  :class="lang === 'en' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
+                  class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                  @click="setLang('en')"
+                >
+                  {{ t.nav.langEn }}
+                </button>
+              </div>
             </div>
+
+            <NuxtLink
+              to="/contact"
+              class="flex items-center justify-between w-full h-12 pl-6 pr-2 bg-brand-primary hover:bg-brand-primary-hover text-white rounded-full text-sm font-bold tracking-wide transition-all shadow-sm active:scale-[0.98]"
+              @click="mobileMenuOpen = false"
+            >
+              <span>{{ t.nav.hireMe }}</span>
+              <span class="w-8 h-8 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </span>
+            </NuxtLink>
           </div>
         </div>
       </div>
