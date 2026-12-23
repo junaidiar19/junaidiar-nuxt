@@ -699,7 +699,11 @@ export const PROJECTS: Project[] = [
     year: '2026',
     stack: ['Laravel', 'Inertia', 'Vue', 'Horizon'],
     url: 'https://app.spinofy.id/',
-    image: '',
+    image: '/img/projects/spinofy-1.webp',
+    images: [
+      '/img/projects/spinofy-1.webp',
+      '/img/projects/spinofy-2.webp',
+    ],
     problem: {
       id: 'Pelaku usaha retail dan F&B membutuhkan sistem kasir (POS) serta manajemen operasional yang responsif, modern, dan mampu memproses transaksi tanpa hambatan.',
       en: 'Retail and F&B businesses needed a responsive, modern Point of Sale (POS) and operational platform capable of handling fast daily transactions.',
