@@ -49,13 +49,12 @@ onBeforeUnmount(() => {
       type="button"
       aria-label="Toggle Style Switcher"
       title="Style Switcher"
-      class="inline-flex items-center space-x-1.5 px-2.5 h-8 rounded-full hover:bg-brand-surface text-brand-ink-muted hover:text-brand-primary transition-colors cursor-pointer"
+      class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-brand-surface text-brand-ink-muted hover:text-brand-primary transition-colors cursor-pointer"
       @click.stop="isOpen = !isOpen"
     >
-      <span class="w-4 h-4 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
+      <span class="w-4.5 h-4.5 rounded-full bg-brand-accent text-brand-ink flex items-center justify-center">
         <i class="fa-solid fa-palette text-[9px]"></i>
       </span>
-      <span class="hidden xl:inline text-[11px] font-bold">Style</span>
     </button>
 
     <!-- Dropdown Popover -->

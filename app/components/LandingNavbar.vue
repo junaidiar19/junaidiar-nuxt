@@ -113,18 +113,29 @@ onUnmounted(() => {
             <button
               type="button"
               :class="lang === 'id' ? 'bg-white shadow-2xs text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
-              class="px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
+              class="inline-flex items-center space-x-1.5 px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
               @click="setLang('id')"
             >
-              ID
+              <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-black/10" aria-hidden="true">
+                <rect width="20" height="10" fill="#CE1126" />
+                <rect y="10" width="20" height="10" fill="#FFFFFF" />
+              </svg>
+              <span>ID</span>
             </button>
             <button
               type="button"
               :class="lang === 'en' ? 'bg-white shadow-2xs text-brand-primary' : 'text-brand-ink-muted hover:text-brand-ink'"
-              class="px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
+              class="inline-flex items-center space-x-1.5 px-2.5 h-7 rounded-full text-[10px] font-bold transition-all uppercase tracking-wider cursor-pointer"
               @click="setLang('en')"
             >
-              EN
+              <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-black/10" aria-hidden="true">
+                <rect width="20" height="20" fill="#012169" />
+                <path d="M0 0L20 20M20 0L0 20" stroke="#FFFFFF" stroke-width="3.2" />
+                <path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+                <path d="M10 0V20M0 10H20" stroke="#FFFFFF" stroke-width="5.2" />
+                <path d="M10 0V20M0 10H20" stroke="#C8102E" stroke-width="3" />
+              </svg>
+              <span>EN</span>
             </button>
           </div>
         </div>
@@ -222,18 +233,29 @@ onUnmounted(() => {
                 <button
                   type="button"
                   :class="lang === 'id' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-                  class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                  class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
                   @click="setLang('id')"
                 >
-                  {{ t.nav.langId }}
+                  <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-black/10" aria-hidden="true">
+                    <rect width="20" height="10" fill="#CE1126" />
+                    <rect y="10" width="20" height="10" fill="#FFFFFF" />
+                  </svg>
+                  <span>{{ t.nav.langId }}</span>
                 </button>
                 <button
                   type="button"
                   :class="lang === 'en' ? 'bg-white text-brand-primary shadow-sm' : 'text-brand-ink-muted'"
-                  class="px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
+                  class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
                   @click="setLang('en')"
                 >
-                  {{ t.nav.langEn }}
+                  <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 rounded-full shrink-0 ring-1 ring-black/10" aria-hidden="true">
+                    <rect width="20" height="20" fill="#012169" />
+                    <path d="M0 0L20 20M20 0L0 20" stroke="#FFFFFF" stroke-width="3.2" />
+                    <path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+                    <path d="M10 0V20M0 10H20" stroke="#FFFFFF" stroke-width="5.2" />
+                    <path d="M10 0V20M0 10H20" stroke="#C8102E" stroke-width="3" />
+                  </svg>
+                  <span>{{ t.nav.langEn }}</span>
                 </button>
               </div>
             </div>
