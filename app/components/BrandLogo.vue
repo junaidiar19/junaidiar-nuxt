@@ -1,45 +1,21 @@
 <script setup lang="ts">
-import type { LogoVariantId } from '~/composables/useLogo'
-
 const props = withDefaults(
   defineProps<{
     size?: 'sm' | 'md' | 'lg'
     showText?: boolean
     inverted?: boolean
-    variant?: LogoVariantId
   }>(),
   {
     size: 'md',
     showText: true,
     inverted: false,
-    variant: undefined,
   },
 )
-
-const { activeLogoId, initLogoFromStorage } = useLogo()
-
-onMounted(() => {
-  initLogoFromStorage()
-})
-
-const currentVariant = computed<LogoVariantId>(() => props.variant ?? activeLogoId.value)
 
 const boxSizeClass = computed(() => {
   if (props.size === 'sm') return 'w-8 h-8 rounded-lg'
   if (props.size === 'lg') return 'w-16 h-16 rounded-2xl'
   return 'w-9 h-9 rounded-xl'
-})
-
-const monogramTextClass = computed(() => {
-  if (props.size === 'sm') return 'text-base'
-  if (props.size === 'lg') return 'text-3xl'
-  return 'text-lg'
-})
-
-const iconSvgClass = computed(() => {
-  if (props.size === 'sm') return 'w-4 h-4'
-  if (props.size === 'lg') return 'w-8 h-8'
-  return 'w-5 h-5'
 })
 
 const textSizeClass = computed(() => {
@@ -51,70 +27,76 @@ const textSizeClass = computed(() => {
 
 <template>
   <span class="inline-flex items-center space-x-2.5 group select-none">
-    <!-- Option 1: Vector Face Replica -->
+    <!-- Abstract Line Silhouette (1-color dynamic SVG, follows Theme Switcher) -->
     <span
-      v-if="currentVariant === 'face-replica'"
-      :class="boxSizeClass"
-      class="relative shrink-0 overflow-hidden bg-brand-primary shadow-sm ring-1 ring-black/5 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center"
-    >
-      <img
-        src="/img/logo-face.jpg"
-        alt="Junaidi A. Rahman"
-        class="w-full h-full object-cover object-center scale-105"
-      >
-    </span>
-
-    <!-- Option 2: Monogram J. -->
-    <span
-      v-else-if="currentVariant === 'monogram-j'"
       :class="[
         boxSizeClass,
         inverted ? 'bg-white text-brand-primary' : 'bg-brand-primary text-white',
       ]"
-      class="relative shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300 flex items-center justify-center font-black leading-none"
+      class="relative shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300 flex items-center justify-center overflow-hidden"
     >
-      <span :class="monogramTextClass">J</span>
-      <span
-        class="absolute bottom-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-brand-accent"
+      <svg
+        viewBox="0 0 256 256"
+        class="w-full h-full"
+        fill="none"
         aria-hidden="true"
-      ></span>
-    </span>
-
-    <!-- Option 3: Geometric Code Mark -->
-    <span
-      v-else-if="currentVariant === 'code-mark'"
-      :class="[
-        boxSizeClass,
-        inverted ? 'bg-white text-brand-primary' : 'bg-brand-primary text-white',
-      ]"
-      class="relative shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-300 flex items-center justify-center"
-    >
-      <svg :class="iconSvgClass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 7L3 12l5 5" />
-        <path d="M16 7l5 5-5 5" />
-        <path d="M13.5 5.5l-3 13" class="stroke-brand-accent" />
+      >
+        <path
+          d="M 74 109 L 72 86 C 70 72 72 56 81 46 C 87 39 98 35 109 31 C 120 27 137 26 151 31 C 159 34 166 40 170 47 C 177 48 184 53 185 60 C 186 67 185 78 182 91 L 179 109 C 175 102 172 92 169 82 C 167 74 163 66 157 61 C 149 56 138 58 127 59 C 113 60 100 62 93 70 C 88 76 85 88 83 97 C 80 103 77 107 74 109 Z"
+          fill="currentColor"
+        />
+        <path
+          d="M 76 109 C 66 108 64 119 67 130 C 70 140 75 145 79 144"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 179 109 C 189 108 191 119 188 130 C 185 140 180 145 176 144"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 79 142 C 80 154 84 166 95 175 C 105 184 117 189 128 189 C 139 189 151 184 161 175 C 172 166 176 154 177 142"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+        <path d="M 96 179 L 94 201" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+        <path d="M 160 179 L 162 201" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+        <path
+          d="M 86 201 C 103 218 153 218 170 201"
+          stroke="currentColor"
+          stroke-width="8.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 8 256 C 18 229 44 214 86 201"
+          stroke="currentColor"
+          stroke-width="8.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 248 256 C 238 229 212 214 170 201"
+          stroke="currentColor"
+          stroke-width="8.5"
+          stroke-linecap="round"
+        />
       </svg>
     </span>
 
-    <!-- Wordmark -->
     <span
       v-if="showText"
-      class="relative inline-flex flex-col"
+      :class="[
+        textSizeClass,
+        inverted ? 'text-white' : 'text-brand-ink',
+      ]"
+      class="font-bold tracking-tight transition-colors leading-none"
     >
-      <span
-        :class="[
-          textSizeClass,
-          inverted ? 'text-white' : 'text-brand-ink',
-        ]"
-        class="font-bold tracking-tight transition-colors leading-none"
-      >
-        Junaidi<span :class="currentVariant === 'minimal-signature' ? 'text-brand-accent' : 'text-brand-primary'">.</span>
-      </span>
-      <span
-        v-if="currentVariant === 'minimal-signature'"
-        class="block h-[2.5px] w-full mt-1 rounded-full bg-brand-accent/90 origin-left transition-transform duration-300 group-hover:scale-x-105"
-        aria-hidden="true"
-      ></span>
+      Junaidi<span class="text-brand-primary">.</span>
     </span>
   </span>
 </template>
